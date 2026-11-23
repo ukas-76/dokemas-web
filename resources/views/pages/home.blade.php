@@ -115,7 +115,8 @@
 <div class="category-grid-7 mb-5">
     @foreach($categories ?? [] as $category)
         @php
-            $iconClass = $iconMap[$category['icon'] ?? ''] ?? ($iconMap[$category['slug'] ?? ''] ?? 'bi-grid-fill');
+            $rawIcon = $category['icon'] ?? '';
+            $iconClass = str_starts_with($rawIcon, 'bi-') ? $rawIcon : ($iconMap[$rawIcon] ?? ($iconMap[$category['slug'] ?? ''] ?? 'bi-grid-fill'));
         @endphp
         <a href="{{ route('destinasi.index', ['kategori' => $category['slug'] ?? '']) }}" class="text-decoration-none d-block h-100">
             <div class="card border-0 shadow-sm rounded-4 h-100 p-3 text-center card-hover bg-white transition-all">

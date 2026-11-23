@@ -46,7 +46,13 @@
                 <span>•</span>
                 <div class="d-flex align-items-center gap-1">
                     <span class="d-inline-block rounded-circle bg-success me-1" style="width: 8px; height: 8px;"></span>
-                    <span class="text-success fw-semibold">Buka Hari Ini: {{ $destination->open_hours ?? '07.30 - 17.00 WIB' }}</span>
+                    <span class="text-success fw-semibold">
+                        @if($destination->is_24_hours)
+                            Buka 24 Jam Nonstop
+                        @else
+                            Buka Hari Ini: {{ $destination->open_hours ?? '07.30 - 17.00 WIB' }}
+                        @endif
+                    </span>
                 </div>
             </div>
         </div>
@@ -354,10 +360,10 @@
                             <div class="p-3 rounded-4 bg-light border border-slate-100 h-100">
                                 <div class="d-flex align-items-center gap-2 mb-2">
                                     <i class="bi bi-car-front-fill text-navy fs-5"></i>
-                                    <h6 class="fw-bold text-navy mb-0">Kendaraan Pribadi</h6>
+                                    <h6 class="fw-bold text-navy mb-0">Kendaraan Pribadi & Rute Jalan</h6>
                                 </div>
                                 <p class="text-muted small mb-0" style="line-height: 1.6; font-size: 0.8rem;">
-                                    Akses jalan aspal mulus dan tertata. Tersedia penunjuk arah resmi di setiap simpang utama Banyumas.
+                                    {{ $destination->access_directions ?: 'Akses jalan aspal mulus dan tertata. Tersedia penunjuk arah resmi di setiap simpang utama Banyumas.' }}
                                 </p>
                             </div>
                         </div>
@@ -366,10 +372,13 @@
                             <div class="p-3 rounded-4 bg-light border border-slate-100 h-100">
                                 <div class="d-flex align-items-center gap-2 mb-2">
                                     <i class="bi bi-bus-front-fill text-navy fs-5"></i>
-                                    <h6 class="fw-bold text-navy mb-0">Transportasi Umum</h6>
+                                    <h6 class="fw-bold text-navy mb-0">Transportasi Umum & Kontak CS</h6>
                                 </div>
                                 <p class="text-muted small mb-0" style="line-height: 1.6; font-size: 0.8rem;">
                                     Dapat diakses menggunakan Trans Banyumas koridor terdekat atau angkutan wisata dari terminal Purwokerto.
+                                    @if(!empty($destination->cs_phone))
+                                        <br><span class="text-success fw-semibold"><i class="bi bi-whatsapp me-1"></i> CS Wisata: +62 {{ ltrim($destination->cs_phone, '0+') }}</span>
+                                    @endif
                                 </p>
                             </div>
                         </div>

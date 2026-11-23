@@ -32,10 +32,21 @@ class Destination extends Model
         'button_label',
         'button_class',
         'is_featured',
+        'status',
+        'remote_destination_id',
         'open_hours',
         'temperature',
         'latitude',
         'longitude',
+        'access_directions',
+        'maps_url',
+        'is_24_hours',
+        'phone',
+        'cs_phone',
+        'npwp',
+        'environmental_permit',
+        'land_status',
+        'file_supporting',
     ];
 
     protected $casts = [
@@ -43,9 +54,12 @@ class Destination extends Model
         'facilities' => 'array',
         'highlights' => 'array',
         'is_featured' => 'boolean',
+        'is_24_hours' => 'boolean',
         'price' => 'integer',
         'rating' => 'float',
         'reviews_count' => 'integer',
+        'latitude' => 'float',
+        'longitude' => 'float',
     ];
 
     public function category()

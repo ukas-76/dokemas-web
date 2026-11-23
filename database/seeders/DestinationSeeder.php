@@ -21,20 +21,6 @@ class DestinationSeeder extends Seeder
                 'description' => 'Wisata alam dan air terjun alami lereng Gunung Slamet Banyumas.'
             ],
             [
-                'id' => 14,
-                'name' => 'Alam Bebas',
-                'slug' => 'alam-bebas',
-                'icon' => 'beach_access',
-                'description' => 'Eksplorasi alam terbuka dan panorama pegunungan.'
-            ],
-            [
-                'id' => 12,
-                'name' => 'Hidden Gem',
-                'slug' => 'hidden-gem',
-                'icon' => 'diamond',
-                'description' => 'Destinasi tersembunyi yang eksotis dan mempesona.'
-            ],
-            [
                 'id' => 11,
                 'name' => 'Keluarga',
                 'slug' => 'keluarga',
@@ -66,7 +52,8 @@ class DestinationSeeder extends Seeder
 
         // Coba sinkronisasi kategori langsung dari API jika server aktif
         try {
-            $catApiRes = Http::timeout(4)->get('https://porto-backend-dokemas.rryxja.easypanel.host/api/categories');
+            $apiBase = rtrim(env('API_BASE_URL', 'https://nomadically-premethodical-bobbye.ngrok-free.dev/api'), '/');
+            $catApiRes = Http::withHeaders(['ngrok-skip-browser-warning' => 'true', 'Accept' => 'application/json'])->timeout(8)->get($apiBase . '/categories');
             if ($catApiRes->successful() && is_array($catApiRes->json())) {
                 $categoriesData = $catApiRes->json();
             }
@@ -76,10 +63,9 @@ class DestinationSeeder extends Seeder
 
         foreach ($categoriesData as $c) {
             Category::updateOrCreate(
-                ['id' => $c['id']],
+                ['slug' => $c['slug']],
                 [
                     'name' => $c['name'],
-                    'slug' => $c['slug'],
                     'icon' => $c['icon'] ?? 'bi-grid-fill',
                     'description' => $c['description'] ?? null,
                 ]
@@ -361,7 +347,8 @@ class DestinationSeeder extends Seeder
 
         // Sinkronisasi data dari API bila ada data tambahan
         try {
-            $destApiRes = Http::timeout(4)->get('https://porto-backend-dokemas.rryxja.easypanel.host/api/destinations?limit=100');
+            $apiBase = rtrim(env('API_BASE_URL', 'https://nomadically-premethodical-bobbye.ngrok-free.dev/api'), '/');
+            $destApiRes = Http::withHeaders(['ngrok-skip-browser-warning' => 'true', 'Accept' => 'application/json'])->timeout(8)->get($apiBase . '/destinations?limit=100');
             if ($destApiRes->successful() && isset($destApiRes->json()['data'])) {
                 foreach ($destApiRes->json()['data'] as $apiDest) {
                     $foundKey = null;

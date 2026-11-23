@@ -131,33 +131,52 @@
                     <span id="modalAuthAlertText">{{ session('login_required') ?? 'Silakan masuk (login) terlebih dahulu untuk mengakses Pendaftaran Kemitraan DOKEMAS Banyumas.' }}</span>
                 </div>
 
+                <!-- Notifikasi Error Login Gagal -->
+                @if(session('login_error'))
+                <div class="alert alert-danger small rounded-3 p-3 mb-3 d-flex align-items-center gap-2 border-0 bg-danger bg-opacity-10 text-danger shadow-xs">
+                    <i class="bi bi-exclamation-triangle-fill fs-5 flex-shrink-0"></i>
+                    <span>{{ session('login_error') }}</span>
+                </div>
+                @endif
+
+                <!-- Notifikasi Error Pendaftaran Gagal -->
+                @if(session('register_error'))
+                <div class="alert alert-danger small rounded-3 p-3 mb-3 d-flex align-items-center gap-2 border-0 bg-danger bg-opacity-10 text-danger shadow-xs">
+                    <i class="bi bi-exclamation-triangle-fill fs-5 flex-shrink-0"></i>
+                    <span>{{ session('register_error') }}</span>
+                </div>
+                @endif
+
                 <!-- Nav Tabs Masuk & Daftar -->
                 <ul class="nav nav-pills nav-fill bg-light p-1 rounded-pill mb-4" id="authTab" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active rounded-pill fw-bold small py-2 text-navy" id="login-tab" data-bs-toggle="tab" data-bs-target="#tabLogin" type="button" role="tab">Masuk</button>
+                        <button class="nav-link {{ session('register_error') ? '' : 'active' }} rounded-pill fw-bold small py-2 text-navy" id="login-tab" data-bs-toggle="tab" data-bs-target="#tabLogin" type="button" role="tab">Masuk</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link rounded-pill fw-bold small py-2 text-navy" id="register-tab" data-bs-toggle="tab" data-bs-target="#tabRegister" type="button" role="tab">Daftar Akun</button>
+                        <button class="nav-link {{ session('register_error') ? 'active' : '' }} rounded-pill fw-bold small py-2 text-navy" id="register-tab" data-bs-toggle="tab" data-bs-target="#tabRegister" type="button" role="tab">Daftar Akun</button>
                     </li>
                 </ul>
 
                 <div class="tab-content">
                     <!-- Form Masuk -->
-                    <div class="tab-pane fade show active" id="tabLogin" role="tabpanel">
+                    <div class="tab-pane fade {{ session('register_error') ? '' : 'show active' }}" id="tabLogin" role="tabpanel">
                         <form action="{{ route('login') }}" method="POST">
                             @csrf
                             <div class="mb-3">
-                                <label class="form-label text-navy fw-semibold small mb-1">Email</label>
+                                <label class="form-label text-navy fw-semibold small mb-1">Email atau Username</label>
                                 <div class="input-group">
-                                    <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
-                                    <input type="email" name="email" class="form-control border-start-0" placeholder="nama@email.com" value="wisatawan@dokemas.id" required>
+                                    <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-person"></i></span>
+                                    <input type="text" name="login" class="form-control border-start-0" placeholder="nama@email.com atau username" value="{{ old('login') }}" required autocomplete="username">
                                 </div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label text-navy fw-semibold small mb-1">Kata Sandi</label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-key"></i></span>
-                                    <input type="password" name="password" class="form-control border-start-0" placeholder="Kata sandi akun" value="password123" required>
+                                    <input type="password" name="password" id="loginPasswordInput" class="form-control border-start-0 border-end-0" placeholder="Masukkan kata sandi akun" required autocomplete="current-password">
+                                    <button class="btn btn-light border border-start-0 text-muted" type="button" onclick="togglePasswordVisibility('loginPasswordInput', 'loginEyeIcon')" title="Lihat/Sembunyikan Kata Sandi">
+                                        <i class="bi bi-eye" id="loginEyeIcon"></i>
+                                    </button>
                                 </div>
                             </div>
                             <div class="d-flex align-items-center justify-content-between mb-4">
@@ -193,20 +212,46 @@
                     </div>
 
                     <!-- Form Daftar -->
-                    <div class="tab-pane fade" id="tabRegister" role="tabpanel">
-                        <form action="{{ route('login') }}" method="POST">
+                    <div class="tab-pane fade {{ session('register_error') ? 'show active' : '' }}" id="tabRegister" role="tabpanel">
+                        <form action="{{ route('register') }}" method="POST" id="formRegisterUser" onsubmit="return validateRegisterForm(event)">
                             @csrf
                             <div class="mb-3">
                                 <label class="form-label text-navy fw-semibold small mb-1">Nama Lengkap</label>
-                                <input type="text" name="name" class="form-control" placeholder="Contoh: Budi Santoso" required>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-person"></i></span>
+                                    <input type="text" name="name" class="form-control border-start-0" placeholder="Contoh: Budi Santoso" value="{{ old('name') }}" required autocomplete="name">
+                                </div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label text-navy fw-semibold small mb-1">Alamat Email</label>
-                                <input type="email" name="email" class="form-control" placeholder="nama@email.com" required>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" name="email" class="form-control border-start-0" placeholder="nama@email.com" value="{{ old('email') }}" required autocomplete="email">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-navy fw-semibold small mb-1">Kata Sandi</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-key"></i></span>
+                                    <input type="password" name="password" id="regPasswordInput" class="form-control border-start-0 border-end-0" placeholder="Minimal 6 karakter" minlength="6" required autocomplete="new-password">
+                                    <button class="btn btn-light border border-start-0 text-muted" type="button" onclick="togglePasswordVisibility('regPasswordInput', 'regPasswordEyeIcon')" title="Lihat/Sembunyikan Kata Sandi">
+                                        <i class="bi bi-eye" id="regPasswordEyeIcon"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text text-muted small" style="font-size: 0.73rem;">Gunakan minimal 6 karakter.</div>
                             </div>
                             <div class="mb-4">
-                                <label class="form-label text-navy fw-semibold small mb-1">Kata Sandi</label>
-                                <input type="password" name="password" class="form-control" placeholder="Minimal 8 karakter" required>
+                                <label class="form-label text-navy fw-semibold small mb-1">Konfirmasi Kata Sandi</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-shield-check"></i></span>
+                                    <input type="password" name="password_confirmation" id="regPasswordConfirmInput" class="form-control border-start-0 border-end-0" placeholder="Ulangi kata sandi Anda" minlength="6" required autocomplete="new-password">
+                                    <button class="btn btn-light border border-start-0 text-muted" type="button" onclick="togglePasswordVisibility('regPasswordConfirmInput', 'regConfirmEyeIcon')" title="Lihat/Sembunyikan Konfirmasi Kata Sandi">
+                                        <i class="bi bi-eye" id="regConfirmEyeIcon"></i>
+                                    </button>
+                                </div>
+                                <div id="passwordMismatchMsg" class="text-danger small mt-1 d-none" style="font-size: 0.75rem;">
+                                    <i class="bi bi-x-circle me-1"></i> Konfirmasi kata sandi tidak cocok.
+                                </div>
                             </div>
                             <button type="submit" class="btn btn-green w-100 rounded-pill py-2 fw-bold text-white shadow-sm mb-2">
                                 <i class="bi bi-person-plus me-1"></i> Buat Akun DOKEMAS
@@ -530,4 +575,79 @@
             toast.show();
         }
     }
+
+    // Toggle Lihat/Sembunyikan Kata Sandi
+    function togglePasswordVisibility(inputId, iconId) {
+        var input = document.getElementById(inputId);
+        var icon = document.getElementById(iconId);
+        if (!input) return;
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            if (icon) {
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            }
+        } else {
+            input.type = 'password';
+            if (icon) {
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        }
+    }
+
+    // Validasi Cocoknya Konfirmasi Kata Sandi saat Submit Pendaftaran
+    function validateRegisterForm(e) {
+        var p1 = document.getElementById('regPasswordInput');
+        var p2 = document.getElementById('regPasswordConfirmInput');
+        var msg = document.getElementById('passwordMismatchMsg');
+
+        if (p1 && p2 && p1.value !== p2.value) {
+            if (e) e.preventDefault();
+            if (msg) msg.classList.remove('d-none');
+            p2.classList.add('is-invalid');
+            p2.focus();
+            return false;
+        }
+
+        if (msg) msg.classList.add('d-none');
+        if (p2) p2.classList.remove('is-invalid');
+        return true;
+    }
+
+    // Pemantauan Real-time Kecocokan Konfirmasi Kata Sandi
+    document.addEventListener('DOMContentLoaded', function() {
+        var p1 = document.getElementById('regPasswordInput');
+        var p2 = document.getElementById('regPasswordConfirmInput');
+        var msg = document.getElementById('passwordMismatchMsg');
+
+        if (p1 && p2) {
+            [p1, p2].forEach(function(el) {
+                el.addEventListener('input', function() {
+                    if (p2.value.length > 0) {
+                        if (p1.value !== p2.value) {
+                            if (msg) msg.classList.remove('d-none');
+                            p2.classList.add('is-invalid');
+                            p2.classList.remove('is-valid');
+                        } else {
+                            if (msg) msg.classList.add('d-none');
+                            p2.classList.remove('is-invalid');
+                            p2.classList.add('is-valid');
+                        }
+                    } else {
+                        if (msg) msg.classList.add('d-none');
+                        p2.classList.remove('is-invalid', 'is-valid');
+                    }
+                });
+            });
+        }
+    });
+
+    // Otomatis buka modal otentikasi jika terdapat error login / registrasi
+    @if(session('login_error') || session('register_error'))
+    document.addEventListener('DOMContentLoaded', function() {
+        openModalDirectly('modalAuth');
+    });
+    @endif
 </script>
