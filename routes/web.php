@@ -342,6 +342,13 @@ Route::get('/clear-cache', function () {
             }
         }
 
+        $bootstrapCache = base_path('bootstrap/cache');
+        if (is_dir($bootstrapCache)) {
+            foreach (glob($bootstrapCache . '/*.php') as $file) {
+                @unlink($file);
+            }
+        }
+
         return response('<div style="font-family:sans-serif; text-align:center; padding:50px;">' .
             '<h2 style="color:#16a34a;">✔ Berhasil Membersihkan Seluruh Cache Web DOKEMAS!</h2>' .
             '<p style="color:#64748b;">Compiled views, application cache, dan routes telah di-reset ke versi terbaru.</p>' .
