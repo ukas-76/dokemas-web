@@ -347,12 +347,6 @@
                                 <i class="bi bi-arrow-left me-1"></i> Batal
                             </a>
                             <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-end">
-                                <button type="button" class="btn btn-outline-danger border-0 rounded-pill px-3 py-2 fw-semibold small" onclick="resetFormDraft()" title="Kosongkan seluruh isian formulir">
-                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Kosongkan Formulir
-                                </button>
-                                <button type="button" class="btn btn-light border border-slate-200 rounded-pill px-4 py-2 fw-semibold text-secondary small" onclick="saveDraft(true)">
-                                    <i class="bi bi-bookmark me-1"></i> Simpan Draf
-                                </button>
                                 <button type="button" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small shadow-sm" onclick="goToStep(2)">
                                     Lanjutkan ke Langkah 2 <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -682,9 +676,6 @@
                                 <i class="bi bi-arrow-left me-1"></i> Kembali
                             </button>
                             <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-end">
-                                <button type="button" class="btn btn-light border border-slate-200 rounded-pill px-4 py-2 fw-semibold text-secondary small" onclick="saveDraft(true)">
-                                    <i class="bi bi-bookmark me-1"></i> Simpan Draf
-                                </button>
                                 <button type="button" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small shadow-sm" onclick="goToStep(3)">
                                     Lanjutkan ke Langkah 3 <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -892,9 +883,6 @@
                                 <i class="bi bi-arrow-left me-1"></i> Kembali
                             </button>
                             <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-end">
-                                <button type="button" class="btn btn-light border border-slate-200 rounded-pill px-4 py-2 fw-semibold text-secondary small" onclick="saveDraft(true)">
-                                    <i class="bi bi-bookmark me-1"></i> Simpan Draf
-                                </button>
                                 <button type="button" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small shadow-sm" onclick="goToStep(4)">
                                     Lanjutkan ke Langkah 4 <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -1108,9 +1096,6 @@
                                 <i class="bi bi-arrow-left me-1"></i> Kembali
                             </button>
                             <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-end">
-                                <button type="button" class="btn btn-light border border-slate-200 rounded-pill px-4 py-2 fw-semibold text-secondary small" onclick="saveDraft(true)">
-                                    <i class="bi bi-bookmark me-1"></i> Simpan Draf
-                                </button>
                                 <button type="button" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small shadow-sm" onclick="submitPendaftaranMitra()" id="btnSubmitPendaftaran">
                                     <i class="bi bi-check2-circle me-1"></i> Kirim Pendaftaran
                                 </button>
@@ -1318,9 +1303,6 @@
         const url = new URL(window.location);
         url.searchParams.set('step', stepNum);
         window.history.pushState({}, '', url);
-
-        // Simpan otomatis ke draf lokal setiap navigasi langkah
-        saveDraft(false);
 
         // Scroll halus ke atas formulir
         window.scrollTo({ top: 120, behavior: 'smooth' });
@@ -1787,227 +1769,6 @@
         });
     }
 
-    // ==============================================================
-    // MANAJEMEN SIMPAN & MUAT DRAF PENDAFTARAN MITRA (LOCALSTORAGE SAJA / UI ONLY)
-    // ==============================================================
-    function saveDraft(showAlert = true) {
-        const form = document.getElementById('formOnboardingMitra');
-        if (!form) return;
-
-        const draft = {};
-        const inputs = form.querySelectorAll('input, select, textarea');
-        inputs.forEach(input => {
-            // Jangan simpan file, password, dan CSRF token ke localStorage
-            if (!input.name || input.type === 'file' || input.type === 'password' || input.name === '_token') return;
-
-            if (input.type === 'checkbox') {
-                if (input.name.endsWith('[]')) {
-                    if (!draft[input.name]) draft[input.name] = [];
-                    if (input.checked) draft[input.name].push(input.value);
-                } else {
-                    draft[input.name] = input.checked;
-                }
-            } else if (input.type === 'radio') {
-                if (input.checked) {
-                    draft[input.name] = input.value;
-                }
-            } else {
-                draft[input.name] = input.value;
-            }
-        });
-
-        // Simpan juga checkbox persetujuan berdasarkan ID
-        ['checkAgreeTerms', 'agreeRule1', 'agreeRule2', 'agreeRule3'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) draft['_id_' + id] = el.checked;
-        });
-
-        // Simpan informasi langkah saat ini dan tanggal simpan
-        const urlParams = new URLSearchParams(window.location.search);
-        draft['_saved_step'] = urlParams.get('step') || 1;
-        const now = new Date();
-        draft['_saved_at'] = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' pukul ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-
-        localStorage.setItem('dokemas_mitra_draft', JSON.stringify(draft));
-
-        if (showAlert) {
-            // Visual feedback pada semua tombol Simpan Draf
-            const draftBtns = document.querySelectorAll('button[onclick*="saveDraft"]');
-            draftBtns.forEach(btn => {
-                const origHtml = btn.innerHTML;
-                btn.innerHTML = '<i class="bi bi-check2 text-success me-1"></i> Draf Tersimpan!';
-                btn.classList.add('border-success');
-                setTimeout(() => {
-                    btn.innerHTML = origHtml;
-                    btn.classList.remove('border-success');
-                }, 2200);
-            });
-
-            showDraftToast('Draf formulir Anda berhasil disimpan di browser (UI). Data belum masuk ke database sebelum Anda menekan tombol "Kirim Pendaftaran".');
-        }
-    }
-
-    function loadDraft() {
-        // Otomatis bersihkan draf contoh demo lama dari browser pengguna (migrasi ke formulir transparan v5)
-        if (!localStorage.getItem('dokemas_draft_clean_v5')) {
-            localStorage.removeItem('dokemas_mitra_draft');
-            localStorage.setItem('dokemas_draft_clean_v5', 'true');
-            return;
-        }
-
-        const saved = localStorage.getItem('dokemas_mitra_draft');
-        if (!saved) return;
-
-        try {
-            const draft = JSON.parse(saved);
-            const form = document.getElementById('formOnboardingMitra');
-            if (!form) return;
-
-            // Pastikan token CSRF tidak pernah disimpan atau direstorasi dari draf
-            if (draft['_token']) {
-                delete draft['_token'];
-                localStorage.setItem('dokemas_mitra_draft', JSON.stringify(draft));
-            }
-
-            // Nilai demo statis lama yang tidak boleh dimuat ke input
-            const legacyDemoValues = [
-                '3302198765430001',
-                'Ketua Tim Pengelola',
-                '813-9090-4421',
-                'mitra@dokemas.banyumaskab.go.id',
-                'DokemasBanyumas2026!',
-                'Hutan Pinus Limpakuwus Baturraden',
-                '15.000 / orang',
-                '08:00 - 17:00 WIB (Setiap Hari)',
-                'https://maps.app.goo.gl/BanyumasTourism',
-                'Jl. Raya Baturraden Timur KM 12, Karangsalam, Baturraden. Masuk gapura sebelah barat 100 meter, jalan beraspal halus dan muat papasan dua bus besar.',
-                '1289000451234',
-                '08.123.456.7-521.000',
-                '1002-3948-2819',
-                'Rizko Afryan Santoso'
-            ];
-
-            // Jika draf terdeteksi masih mengandung data demo lama, bersihkan
-            if (legacyDemoValues.includes(draft['owner_nik']) || legacyDemoValues.includes(draft['name'])) {
-                localStorage.removeItem('dokemas_mitra_draft');
-                return;
-            }
-
-            let loadedAny = false;
-            Object.keys(draft).forEach(key => {
-                if (key === '_token' || key.startsWith('_saved_')) return;
-                if (legacyDemoValues.includes(draft[key])) return;
-
-                if (key.startsWith('_id_')) {
-                    const id = key.replace('_id_', '');
-                    const el = document.getElementById(id);
-                    if (el && el.type === 'checkbox') el.checked = Boolean(draft[key]);
-                    return;
-                }
-
-                if (key.endsWith('[]')) {
-                    const checkboxes = form.querySelectorAll(`input[name="${key}"]`);
-                    const values = Array.isArray(draft[key]) ? draft[key] : [];
-                    checkboxes.forEach(cb => {
-                        cb.checked = values.includes(cb.value);
-                    });
-                } else {
-                    const field = form.querySelector(`[name="${key}"]`);
-                    if (field) {
-                        if (field.type === 'password') return;
-
-                        if (field.type === 'checkbox') {
-                            field.checked = Boolean(draft[key]);
-                        } else if (field.type === 'radio') {
-                            const radio = form.querySelector(`input[name="${key}"][value="${draft[key]}"]`);
-                            if (radio) radio.checked = true;
-                        } else {
-                            if (draft[key]) {
-                                field.value = draft[key];
-                                loadedAny = true;
-                            }
-                        }
-                    }
-                }
-            });
-
-            // Sinkronkan review data langkah 4
-            syncReviewData();
-
-            // Tampilkan notifikasi draf berhasil dimuat kembali hanya jika ada data yang dimuat
-            if (loadedAny && draft['_saved_at']) {
-                showDraftToast(`Draf formulir Anda sebelumnya dimuat (${draft['_saved_at']}).`, false);
-            }
-        } catch (e) {
-            console.error('Gagal memuat draf:', e);
-        }
-    }
-
-    function resetFormDraft(skipConfirm = false) {
-        if (skipConfirm || confirm('Kosongkan semua isian formulir dan mulai dari awal dengan panduan teks transparan?')) {
-            localStorage.removeItem('dokemas_mitra_draft');
-            const form = document.getElementById('formOnboardingMitra');
-            if (form) {
-                // Bersihkan semua input teks, email, number, url, tel, textarea
-                form.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), textarea').forEach(el => {
-                    el.value = '';
-                });
-                // Uncheck semua fasilitas
-                form.querySelectorAll('input[name="facilities[]"]').forEach(el => {
-                    el.checked = false;
-                });
-                // Uncheck switch 24 jam
-                const check24 = document.getElementById('check24Hours');
-                if (check24) check24.checked = false;
-            }
-            destinationPhotosDT = new DataTransfer();
-            clearNibFile();
-            clearSupportingFile();
-            renderPhotoPreviews();
-            syncReviewData();
-            showDraftToast('Isian formulir berhasil dikosongkan. Teks panduan transparan siap memandu pengisian Anda.', true);
-        }
-    }
-
-    function showDraftToast(message, isSuccess = true) {
-        let toastContainer = document.getElementById('draftToastContainer');
-        if (!toastContainer) {
-            toastContainer = document.createElement('div');
-            toastContainer.id = 'draftToastContainer';
-            toastContainer.style.cssText = 'position: fixed; bottom: 24px; right: 24px; z-index: 10050; max-width: 390px; pointer-events: none;';
-            document.body.appendChild(toastContainer);
-        }
-
-        const toastId = 'draftToast_' + Date.now();
-        const toastItem = document.createElement('div');
-        toastItem.id = toastId;
-        toastItem.className = 'toast align-items-center text-bg-white border-0 shadow-lg show mb-2 rounded-4 p-1';
-        toastItem.style.cssText = 'background: #ffffff; border: 1px solid #cbd5e1 !important; pointer-events: auto;';
-        toastItem.innerHTML = `
-            <div class="d-flex p-3 align-items-center gap-3">
-                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background-color: ${isSuccess ? '#e0f2fe' : '#f1f5f9'}; color: ${isSuccess ? '#1967d2' : '#0d233a'};">
-                    <i class="bi ${isSuccess ? 'bi-bookmark-check-fill' : 'bi-arrow-clockwise'} fs-5"></i>
-                </div>
-                <div class="flex-grow-1">
-                    <strong class="d-block text-navy small fw-bold">${isSuccess ? 'Draf Berhasil Disimpan' : 'Draf Dimuat Kembali'}</strong>
-                    <span class="text-secondary small" style="font-size: 0.78rem; line-height: 1.35;">${message}</span>
-                    ${!isSuccess ? '<div class="mt-1"><button type="button" class="btn btn-sm btn-link text-danger p-0 text-decoration-none fw-semibold" style="font-size: 0.75rem;" onclick="resetFormDraft()"><i class="bi bi-trash3 me-1"></i> Kosongkan / Reset Formulir</button></div>' : ''}
-                </div>
-                <button type="button" class="btn-close me-1 m-auto" onclick="document.getElementById('${toastId}').remove()"></button>
-            </div>
-        `;
-        toastContainer.appendChild(toastItem);
-
-        setTimeout(() => {
-            const el = document.getElementById(toastId);
-            if (el) {
-                el.style.opacity = '0';
-                el.style.transition = 'opacity 0.4s ease';
-                setTimeout(() => el.remove(), 400);
-            }
-        }, 4500);
-    }
-
     // Toggle Tampilkan/Sembunyikan Password
     function togglePasswordVisibility() {
         const passwordInput = document.getElementById('portalPassword');
@@ -2025,7 +1786,8 @@
 
     // Inisialisasi saat Halaman Siap
     document.addEventListener('DOMContentLoaded', function() {
-        loadDraft();
+        // Bersihkan data draf dari localStorage
+        localStorage.removeItem('dokemas_mitra_draft');
 
         // Listener otomatis: setiap ada perubahan input apapun di formulir mitra, perbarui review langkah 4
         const formEl = document.getElementById('formOnboardingMitra');

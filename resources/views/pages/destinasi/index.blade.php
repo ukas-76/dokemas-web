@@ -268,7 +268,7 @@
                             <div class="destination-card">
                                 <!-- Card Image & Badges -->
                                 <div class="card-img-wrapper">
-                                    <img src="{{ $dest['image'] }}" alt="{{ $dest['name'] }}" loading="lazy">
+                                    <img src="{{ $dest['image'] }}" alt="{{ $dest['name'] }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/gunung-selamet.jpg') }}';">
                                     
                                     <!-- Category Badge Top-Left -->
                                     <div class="card-img-badge">
@@ -276,11 +276,18 @@
                                     </div>
 
                                     <!-- Rating Badge Bottom-Left -->
-                                    <div class="card-rating-badge">
-                                        <i class="bi bi-star-fill text-warning"></i>
-                                        <span>{{ number_format($dest['rating'], 1) }}</span>
-                                        <span class="opacity-75" style="font-size: 0.68rem;">({{ $dest['reviews_count'] }} ulasan)</span>
-                                    </div>
+                                    @if(($dest['reviews_count'] ?? 0) > 0 && ($dest['rating'] ?? 0) > 0)
+                                        <div class="card-rating-badge">
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <span>{{ number_format($dest['rating'], 1) }}</span>
+                                            <span class="opacity-75" style="font-size: 0.68rem;">({{ $dest['reviews_count'] }} ulasan)</span>
+                                        </div>
+                                    @else
+                                        <div class="card-rating-badge" style="background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px);">
+                                            <i class="bi bi-star text-white opacity-50"></i>
+                                            <span style="font-size: 0.72rem; color: #e2e8f0;">Belum Ada Ulasan</span>
+                                        </div>
+                                    @endif
                                 </div>
 
                                 <!-- Card Content -->

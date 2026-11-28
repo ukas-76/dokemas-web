@@ -33,7 +33,6 @@
                 <h6 class="fw-bold text-white mb-3">Kemitraan</h6>
                 <ul class="list-unstyled d-flex flex-column gap-2 small text-white-50">
                     <li><a href="{{ route('mitra.register') }}" class="text-white-50 text-decoration-none">Daftar Menjadi Mitra</a></li>
-                    <li><a href="{{ route('mitra.dashboard') }}" class="text-white-50 text-decoration-none">Portal Pengelola</a></li>
                 </ul>
             </div>
 

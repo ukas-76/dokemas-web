@@ -320,11 +320,13 @@ class MitraController extends Controller
             $remoteFacilityIds = [1, 2, 3];
         }
 
-        $apiBaseUrl = env('API_BASE_URL');
-        if (!$apiBaseUrl || str_contains($apiBaseUrl, 'easypanel.host') || str_contains($apiBaseUrl, 'trycloudflare.com')) {
-            $apiBaseUrl = 'https://nomadically-premethodical-bobbye.ngrok-free.dev/api';
+        $apiBaseUrl = rtrim((string) env('API_BASE_URL', 'https://dokemas-mobile-production.up.railway.app/api'), '/');
+        if (empty($apiBaseUrl)) {
+            $apiBaseUrl = 'https://dokemas-mobile-production.up.railway.app/api';
         }
-        $apiBaseUrl = rtrim($apiBaseUrl, '/');
+        if (!str_ends_with($apiBaseUrl, '/api')) {
+            $apiBaseUrl .= '/api';
+        }
 
         try {
             $pdfStub = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Count 1/Kids[3 0 R]>>endobj\n3 0 obj<</Type/Page/MediaBox[0 0 612 792]/Parent 2 0 R/Resources<<>>>>endobj\nxref\n0 4\n0000000000 65535 f \n0000000009 00000 n \n0000000052 00000 n \n0000000101 00000 n \ntrailer<</Size 4/Root 1 0 R>>\nstartxref\n178\n%%EOF";
@@ -333,10 +335,11 @@ class MitraController extends Controller
             $ownerName = $request->input('owner_name', $request->name);
 
             $sendToApi = function ($targetEmail) use ($apiBaseUrl, $request, $destination, $remoteCatId, $subdistrict, $price, $ownerName, $ownerPhone, $csPhone, $pdfStub, $remoteFacilityIds) {
-                $client = Http::withHeaders([
+                $client = Http::withoutVerifying()->withHeaders([
                     'ngrok-skip-browser-warning' => 'true',
                     'Accept' => 'application/json',
-                ])->timeout(12);
+                    'User-Agent' => 'DOKEMAS-Web/1.0',
+                ])->timeout(15);
 
                 // Lampirkan file NIB
                 if ($request->hasFile('file_nib') && $request->file('file_nib')->isValid()) {
@@ -468,21 +471,24 @@ class MitraController extends Controller
         // Cek sinkronisasi status kurasi terbaru dari API Backend Pusat jika terhubung
         if ($activeDestination && !empty($activeDestination->remote_destination_id)) {
             try {
-                $apiBaseUrl = env('API_BASE_URL');
-                if (!$apiBaseUrl || str_contains($apiBaseUrl, 'easypanel.host') || str_contains($apiBaseUrl, 'trycloudflare.com')) {
-                    $apiBaseUrl = 'https://nomadically-premethodical-bobbye.ngrok-free.dev/api';
+                $apiBaseUrl = rtrim((string) env('API_BASE_URL', 'https://dokemas-mobile-production.up.railway.app/api'), '/');
+                if (empty($apiBaseUrl)) {
+                    $apiBaseUrl = 'https://dokemas-mobile-production.up.railway.app/api';
                 }
-                $apiBaseUrl = rtrim($apiBaseUrl, '/');
+                if (!str_ends_with($apiBaseUrl, '/api')) {
+                    $apiBaseUrl .= '/api';
+                }
 
                 $headers = [
                     'ngrok-skip-browser-warning' => 'true',
                     'Accept' => 'application/json',
+                    'User-Agent' => 'DOKEMAS-Web/1.0',
                 ];
                 if (session()->has('mitra_api_token')) {
                     $headers['Authorization'] = 'Bearer ' . session('mitra_api_token');
                 }
 
-                $res = Http::withHeaders($headers)->timeout(3)->get("{$apiBaseUrl}/destinations");
+                $res = Http::withoutVerifying()->withHeaders($headers)->timeout(6)->get("{$apiBaseUrl}/destinations");
                 if ($res->successful() && isset($res->json()['data'])) {
                     foreach ($res->json()['data'] as $item) {
                         if (($item['id'] ?? 0) == $activeDestination->remote_destination_id || ($item['slug'] ?? '') === $activeDestination->slug) {
@@ -736,21 +742,24 @@ class MitraController extends Controller
         // 5. Kirim pembaruan ke Backend API jika terhubung (PUT /api/mitra/destinations/{id})
         if (!empty($destination->remote_destination_id)) {
             try {
-                $apiBaseUrl = env('API_BASE_URL');
-                if (!$apiBaseUrl || str_contains($apiBaseUrl, 'easypanel.host') || str_contains($apiBaseUrl, 'trycloudflare.com')) {
-                    $apiBaseUrl = 'https://nomadically-premethodical-bobbye.ngrok-free.dev/api';
+                $apiBaseUrl = rtrim((string) env('API_BASE_URL', 'https://dokemas-mobile-production.up.railway.app/api'), '/');
+                if (empty($apiBaseUrl)) {
+                    $apiBaseUrl = 'https://dokemas-mobile-production.up.railway.app/api';
                 }
-                $apiBaseUrl = rtrim($apiBaseUrl, '/');
+                if (!str_ends_with($apiBaseUrl, '/api')) {
+                    $apiBaseUrl .= '/api';
+                }
 
                 $headers = [
                     'ngrok-skip-browser-warning' => 'true',
                     'Accept' => 'application/json',
+                    'User-Agent' => 'DOKEMAS-Web/1.0',
                 ];
                 if (session()->has('mitra_api_token')) {
                     $headers['Authorization'] = 'Bearer ' . session('mitra_api_token');
                 }
 
-                Http::withHeaders($headers)->timeout(6)->put("{$apiBaseUrl}/mitra/destinations/{$destination->remote_destination_id}", [
+                Http::withoutVerifying()->withHeaders($headers)->timeout(12)->put("{$apiBaseUrl}/mitra/destinations/{$destination->remote_destination_id}", [
                     'name' => $destination->name,
                     'price' => $destination->price,
                     'open_hours' => $destination->open_hours,

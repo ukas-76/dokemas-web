@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 use App\Models\Category;
 use App\Models\Destination;
+use App\Models\Review;
 
 class DestinationController extends Controller
 {
@@ -13,6 +17,9 @@ class DestinationController extends Controller
      */
     public function index(Request $request)
     {
+        // 0. Sinkronisasi data otomatis dengan Backend Ngrok jika server online
+        $this->syncDestinationsFromApi();
+
         // 1. Ambil Kategori dari Database beserta jumlah destinasi masing-masing
         $categories = Category::withCount('destinations')->get();
 
@@ -224,18 +231,92 @@ class DestinationController extends Controller
      */
     public function show($slug)
     {
-        // 1. Ambil data destinasi dari database berdasarkan slug atau id
-        $destination = Destination::with('category')
+        // 1. Ambil data destinasi dari database berdasarkan slug atau id beserta relasi ulasan
+        $destination = Destination::with([
+            'category',
+            'reviews' => function ($q) {
+                $q->where('status', 'public')->latest();
+            },
+            'reviews.user'
+        ])
             ->where('slug', $slug)
             ->orWhere('id', is_numeric($slug) ? (int)$slug : 0)
             ->first();
 
         // Fallback jika tidak ditemukan sama sekali: ambil destinasi pertama di database
         if (!$destination) {
-            $destination = Destination::with('category')->firstOrFail();
+            $destination = Destination::with([
+                'category',
+                'reviews' => function ($q) {
+                    $q->where('status', 'public')->latest();
+                },
+                'reviews.user'
+            ])->firstOrFail();
         }
 
-        // 2. Ambil destinasi terkait di kategori yang sama atau lokasi terdekat dari database
+        // Coba sinkronisasi ulasan terbaru langsung dari API jika server aktif dan bukan di hosting yang memblokir cURL
+        if (!$this->isCurlRestrictedHost()) {
+            try {
+                $apiBaseUrl = rtrim((string) env('API_BASE_URL', 'https://dokemas-mobile-production.up.railway.app/api'), '/');
+                if (!empty($apiBaseUrl) && !str_ends_with($apiBaseUrl, '/api')) {
+                    $apiBaseUrl .= '/api';
+                }
+                if (!empty($apiBaseUrl)) {
+                    $remoteId = $destination->remote_destination_id ?: $destination->id;
+                    $apiRes = \Illuminate\Support\Facades\Http::withoutVerifying()
+                        ->withHeaders(['Accept' => 'application/json', 'User-Agent' => 'DOKEMAS-Web/1.0'])
+                        ->connectTimeout(3)
+                        ->timeout(7)
+                        ->get("{$apiBaseUrl}/destinations/{$remoteId}");
+
+                    if ($apiRes->successful() && isset($apiRes->json()['reviews']) && is_array($apiRes->json()['reviews']) && count($apiRes->json()['reviews']) > 0) {
+                        foreach ($apiRes->json()['reviews'] as $rData) {
+                            Review::updateOrCreate(
+                                [
+                                    'destination_id' => $destination->id,
+                                    'comment' => $rData['comment'] ?? '',
+                                ],
+                                [
+                                    'user_id' => $rData['user_id'] ?? null,
+                                    'user_name' => $rData['user']['name'] ?? ($rData['user_name'] ?? 'Wisatawan'),
+                                    'user_avatar' => $rData['user']['avatar_url'] ?? ($rData['user_avatar'] ?? null),
+                                    'user_badge' => $rData['user_badge'] ?? 'Wisatawan Terverifikasi',
+                                    'rating' => $rData['rating'] ?? 5,
+                                    'status' => $rData['status'] ?? 'public',
+                                ]
+                            );
+                        }
+                        $destination->load(['reviews' => function ($q) {
+                            $q->where('status', 'public')->latest();
+                        }, 'reviews.user']);
+                        $destination->recalculateRating();
+                    }
+                }
+            } catch (\Throwable $e) {
+                // Backend sedang offline / timeout, gunakan data database lokal
+            }
+        }
+
+        // 2. Ambil ulasan dari database dan hitung statistik rating dinamis
+        $reviews = $destination->reviews;
+        $totalReviews = $reviews->count();
+
+        $starCounts = [
+            5 => $reviews->where('rating', 5)->count(),
+            4 => $reviews->where('rating', 4)->count(),
+            3 => $reviews->where('rating', 3)->count(),
+            2 => $reviews->where('rating', 2)->count(),
+            1 => $reviews->where('rating', 1)->count(),
+        ];
+
+        $starPercentages = [];
+        foreach ($starCounts as $star => $count) {
+            $starPercentages[$star] = $totalReviews > 0 ? round(($count / $totalReviews) * 100) : 0;
+        }
+
+        $averageRating = $totalReviews > 0 ? round($reviews->avg('rating'), 1) : 0.0;
+
+        // 3. Ambil destinasi terkait di kategori yang sama atau lokasi terdekat dari database
         $related = Destination::with('category')
             ->where('id', '!=', $destination->id)
             ->where('category_id', $destination->category_id)
@@ -255,6 +336,264 @@ class DestinationController extends Controller
             $related = $related->concat($others);
         }
 
-        return view('pages.destinasi.show', compact('destination', 'related'));
+        // 4. Ambil Rekomendasi Penginapan & Hotel Terdekat (Radius <= 2.0 km dari Backend API Resmi)
+        $remoteId = $destination->remote_destination_id ?: $destination->id;
+        $nearbyAccommodations = [];
+        $apiSucceeded = false;
+
+        if (!$this->isCurlRestrictedHost()) {
+            try {
+                $apiBaseUrl = rtrim((string) env('API_BASE_URL', 'https://dokemas-mobile-production.up.railway.app/api'), '/');
+                if (!str_ends_with($apiBaseUrl, '/api')) {
+                    $apiBaseUrl .= '/api';
+                }
+
+                $nearbyRes = \Illuminate\Support\Facades\Http::withoutVerifying()
+                    ->withHeaders([
+                        'Accept' => 'application/json',
+                        'User-Agent' => 'DOKEMAS-Web/1.0',
+                    ])
+                    ->connectTimeout(1)
+                    ->timeout(2)
+                    ->get("{$apiBaseUrl}/destinations/{$remoteId}/nearby-accommodations", [
+                        'radius' => 2.0,
+                    ]);
+
+                if ($nearbyRes->successful() && isset($nearbyRes->json()['data']) && is_array($nearbyRes->json()['data'])) {
+                    $nearbyAccommodations = $nearbyRes->json()['data'];
+                    $apiSucceeded = true;
+                }
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning("Gagal fetch nearby accommodations dari API: " . $e->getMessage());
+            }
+        }
+
+        // Fallback lokal (Haversine formula <= 2.0 km) jika API backend offline/error
+        if (!$apiSucceeded && empty($nearbyAccommodations) && $destination->latitude && $destination->longitude) {
+            $lat1 = (float) $destination->latitude;
+            $lon1 = (float) $destination->longitude;
+
+            $localLodgings = Destination::where('id', '!=', $destination->id)
+                ->where(function ($q) {
+                    $q->where('category_id', 6)
+                      ->orWhere('type', 'hotel')
+                      ->orWhere('name', 'like', '%Hotel%')
+                      ->orWhere('name', 'like', '%Resort%')
+                      ->orWhere('name', 'like', '%Homestay%')
+                      ->orWhere('name', 'like', '%Villa%');
+                })
+                ->whereNotNull('latitude')
+                ->whereNotNull('longitude')
+                ->get();
+
+            $fallbackList = [];
+            foreach ($localLodgings as $lod) {
+                $dLat = deg2rad((float)$lod->latitude - $lat1);
+                $dLon = deg2rad((float)$lod->longitude - $lon1);
+                $a = sin($dLat/2) * sin($dLat/2) + cos(deg2rad($lat1)) * cos(deg2rad((float)$lod->latitude)) * sin($dLon/2) * sin($dLon/2);
+                $c = 2 * atan2(sqrt($a), sqrt(1-$a));
+                $distKm = round(6371 * $c, 2);
+
+                if ($distKm <= 2.0) {
+                    $fallbackList[] = [
+                        'id' => $lod->id,
+                        'name' => $lod->name,
+                        'slug' => $lod->slug,
+                        'thumbnail_url' => $lod->image,
+                        'price' => $lod->price,
+                        'rating_avg' => $lod->rating,
+                        'rating_count' => $lod->reviews_count,
+                        'district' => $lod->subdistrict ?? 'Banyumas',
+                        'address' => $lod->address_full ?? $lod->location,
+                        'distance_km' => $distKm,
+                        'distance_text' => $distKm < 1 ? round($distKm * 1000) . ' m' : $distKm . ' km',
+                    ];
+                }
+            }
+            usort($fallbackList, fn($a, $b) => $a['distance_km'] <=> $b['distance_km']);
+            $nearbyAccommodations = $fallbackList;
+        }
+
+        $nearestLodgings = collect($nearbyAccommodations);
+
+        return view('pages.destinasi.show', compact(
+            'destination',
+            'related',
+            'reviews',
+            'totalReviews',
+            'starCounts',
+            'starPercentages',
+            'averageRating',
+            'nearbyAccommodations',
+            'nearestLodgings'
+        ));
+    }
+
+    /**
+     * Ulasan hanya diambil langsung dari Database (Fitur tulis ulasan dari web dinonaktifkan).
+     */
+    public function storeReview(Request $request, $slug)
+    {
+        return redirect()->route('destinasi.show', $slug);
+    }
+
+    /**
+     * Sinkronisasi data destinasi terbaru secara otomatis dari Backend API Railway.
+     * Termasuk menambah data baru, memperbarui perubahan, dan menghapus data yang telah dihapus di backend.
+     */
+    public function syncDestinationsFromApi(): void
+    {
+        // Di InfinityFree / hosting yang memblokir outbound cURL, jangan jalankan auto-sync kecuali diminta khusus (?sync=1)
+        if ($this->isCurlRestrictedHost() && !request()->has('sync')) {
+            return;
+        }
+
+        // Bypass cooldown jika pengguna melakukan hard refresh atau setelah 10 detik
+        if (Cache::has('auto_sync_destinations_cooldown') && !request()->has('refresh')) {
+            return;
+        }
+
+        try {
+            $apiBaseUrl = rtrim((string) env('API_BASE_URL', 'https://dokemas-mobile-production.up.railway.app/api'), '/');
+            if (!str_ends_with($apiBaseUrl, '/api')) {
+                $apiBaseUrl .= '/api';
+            }
+
+            $res = \Illuminate\Support\Facades\Http::withoutVerifying()
+                ->withHeaders([
+                    'Accept' => 'application/json',
+                    'User-Agent' => 'DOKEMAS-Web/1.0',
+                ])
+                ->connectTimeout(1)
+                ->timeout(2)
+                ->get("{$apiBaseUrl}/destinations?per_page=100");
+
+            if ($res->successful()) {
+                $json = $res->json();
+                $items = $json['data'] ?? $json;
+
+                if (is_array($items) && count($items) > 0) {
+                    $validRemoteIds = [];
+
+                    foreach ($items as $item) {
+                        if (empty($item['id'])) continue;
+                        $destId = (int) $item['id'];
+                        $validRemoteIds[] = $destId;
+
+                        // Sinkron kategori terkait jika ada
+                        if (!empty($item['category']) && is_array($item['category'])) {
+                            Category::updateOrCreate(
+                                ['id' => $item['category']['id']],
+                                [
+                                    'name' => $item['category']['name'],
+                                    'slug' => $item['category']['slug'] ?? Str::slug($item['category']['name']),
+                                    'icon' => $item['category']['icon'] ?? 'geo-alt',
+                                ]
+                            );
+                        }
+
+                        // Ekstrak fasilitas
+                        $facilities = [];
+                        if (!empty($item['facilities']) && is_array($item['facilities'])) {
+                            foreach ($item['facilities'] as $fac) {
+                                if (is_array($fac) && !empty($fac['name'])) {
+                                    $facilities[] = $fac['name'];
+                                } elseif (is_string($fac)) {
+                                    $facilities[] = $fac;
+                                }
+                            }
+                        }
+
+                        // Ekstrak galeri gambar
+                        $gallery = [];
+                        if (!empty($item['images']) && is_array($item['images'])) {
+                            foreach ($item['images'] as $img) {
+                                $url = $img['image_url'] ?? ($img['url'] ?? ($img['image_path'] ?? null));
+                                if ($url) {
+                                    $gallery[] = $url;
+                                }
+                            }
+                        }
+
+                        $image = $item['thumbnail_url'] ?? ($item['cover_image'] ?? ($item['image'] ?? ($gallery[0] ?? null)));
+
+                        $dest = Destination::where('remote_destination_id', $destId)
+                            ->orWhere('id', $destId)
+                            ->first();
+
+                        if (!$dest) {
+                            $dest = new Destination();
+                            $dest->id = $destId;
+                        }
+
+                        $revCount = (int) ($item['reviews_count'] ?? 0);
+                        $ratingVal = $revCount > 0 ? (float) ($item['rating_avg'] ?? 0) : 0.0;
+
+                        $dest->fill([
+                            'category_id' => $item['category_id'] ?? null,
+                            'name' => $item['name'] ?? 'Destinasi Banyumas',
+                            'slug' => $item['slug'] ?? ('destinasi-' . $destId),
+                            'badge_label' => $item['category']['name'] ?? 'Wisata Banyumas',
+                            'description' => $item['description'] ?? '',
+                            'location' => $item['address'] ?? ($item['district'] ?? 'Banyumas'),
+                            'subdistrict' => $item['district'] ?? ($item['address'] ?? 'Banyumas'),
+                            'address_full' => $item['address'] ?? null,
+                            'price' => (int) ($item['price'] ?? 0),
+                            'price_label' => ((int)($item['price'] ?? 0) > 0) ? '/ orang' : '',
+                            'price_type_title' => 'TIKET MASUK',
+                            'rating' => $ratingVal,
+                            'reviews_count' => $revCount,
+                            'image' => $image,
+                            'gallery' => $gallery,
+                            'facilities' => $facilities,
+                            'type' => ($item['category_id'] ?? null) == 6 ? 'hotel' : 'ticket',
+                            'is_featured' => (bool) ($item['is_popular'] ?? false),
+                            'status' => $item['status'] ?? 'published',
+                            'open_hours' => $item['opening_hours'] ?? '08:00 - 17:00 WIB',
+                            'is_24_hours' => (bool) ($item['is_24_hours'] ?? false),
+                            'phone' => $item['phone'] ?? null,
+                            'cs_phone' => $item['cs_phone'] ?? null,
+                            'latitude' => $item['latitude'] ?? null,
+                            'longitude' => $item['longitude'] ?? null,
+                            'maps_url' => $item['maps_url'] ?? null,
+                            'remote_destination_id' => $destId,
+                        ]);
+                        $dest->save();
+                    }
+
+                    // Hapus destinasi di database lokal yang telah dihapus di backend API remote
+                    if (!empty($validRemoteIds)) {
+                        $deletedDests = Destination::whereNotIn('remote_destination_id', $validRemoteIds)
+                            ->whereNotIn('id', $validRemoteIds)
+                            ->get();
+
+                        foreach ($deletedDests as $del) {
+                            Review::where('destination_id', $del->id)->delete();
+                            $del->delete();
+                        }
+                    }
+                }
+                Cache::put('auto_sync_destinations_cooldown', true, now()->addSeconds(10));
+            } else {
+                Cache::put('auto_sync_destinations_cooldown', true, now()->addSeconds(15));
+            }
+        } catch (\Throwable $e) {
+            Cache::put('auto_sync_destinations_cooldown', true, now()->addSeconds(15));
+        }
+    }
+
+    /**
+     * Cek apakah aplikasi berjalan di hosting yang memblokir outbound cURL (seperti InfinityFree rf.gd)
+     */
+    private function isCurlRestrictedHost(): bool
+    {
+        $host = request()->getHost();
+        $serverHost = $_SERVER['HTTP_HOST'] ?? '';
+
+        return str_contains($host, 'rf.gd')
+            || str_contains($host, 'infinityfree')
+            || str_contains($host, 'epizy')
+            || str_contains($serverHost, 'rf.gd')
+            || env('IS_OFFLINE_HOSTING', false);
     }
 }

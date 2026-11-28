@@ -38,11 +38,18 @@
 
             <!-- Metrics Line -->
             <div class="d-flex align-items-center gap-3 text-muted small flex-wrap">
-                <div class="d-flex align-items-center gap-1">
-                    <i class="bi bi-star-fill text-warning"></i>
-                    <span class="fw-bold text-navy">{{ number_format($destination->rating, 1) }}</span>
-                    <span>({{ $destination->reviews_count }}+ Ulasan Terverifikasi)</span>
-                </div>
+                @if(($totalReviews ?? 0) > 0 && ($averageRating ?? 0) > 0)
+                    <div class="d-flex align-items-center gap-1">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <span class="fw-bold text-navy">{{ number_format($averageRating, 1) }}</span>
+                        <span>({{ $totalReviews }} Ulasan Terverifikasi)</span>
+                    </div>
+                @else
+                    <div class="d-flex align-items-center gap-1 text-muted">
+                        <i class="bi bi-star text-secondary opacity-50"></i>
+                        <span class="text-secondary fw-semibold">Belum Ada Penilaian</span>
+                    </div>
+                @endif
                 <span>•</span>
                 <div class="d-flex align-items-center gap-1">
                     <span class="d-inline-block rounded-circle bg-success me-1" style="width: 8px; height: 8px;"></span>
@@ -123,13 +130,37 @@
                 background-color: rgba(255, 255, 255, 0.9) !important;
                 transform: scale(1.3) !important;
             }
+
+            /* Navigasi Tabs / Pills Dinamis */
+            #tentang, #fasilitas, #rute, #penginapan, #ulasan, #faq {
+                scroll-margin-top: 85px;
+            }
+            .dest-nav-pill {
+                transition: all 0.2s ease-in-out;
+                background-color: #ffffff;
+                color: #64748b;
+                border: 1px solid #e2e8f0;
+                text-decoration: none;
+            }
+            .dest-nav-pill:hover {
+                color: #0f172a;
+                border-color: #cbd5e1;
+                background-color: #f1f5f9;
+            }
+            .dest-nav-pill.active {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+                border-color: #0f172a !important;
+                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2) !important;
+                font-weight: 700 !important;
+            }
         </style>
 
         <div class="row g-2 g-md-3 mb-4">
             <!-- Left Large Main Photo -->
             <div class="col-lg-7">
                 <div class="rounded-4 overflow-hidden position-relative shadow-sm h-100 gallery-preview-card" style="min-height: 420px; background-color: #0b1b2a;" onclick="openLightbox(0)" title="Klik untuk memperbesar foto">
-                    <img src="{{ $mainImg }}" alt="{{ $destination->name }}" class="w-100 h-100 object-fit-cover" id="mainGalleryImg">
+                    <img src="{{ $mainImg }}" alt="{{ $destination->name }}" class="w-100 h-100 object-fit-cover" id="mainGalleryImg" onerror="this.onerror=null; this.src='{{ asset('images/gunung-selamet.jpg') }}';">
                     
                     <!-- Dark Gradient Overlay with Text -->
                     <div class="position-absolute bottom-0 start-0 w-100 p-3 p-md-4 text-white d-flex justify-content-between align-items-end" style="background: linear-gradient(180deg, transparent 0%, rgba(11,27,42,0.88) 100%);">
@@ -152,7 +183,7 @@
                     <!-- Top Left Thumb -->
                     <div class="col-6">
                         <div class="rounded-4 overflow-hidden position-relative shadow-sm gallery-preview-card" style="height: 200px;" onclick="openLightbox(1)" title="Klik untuk melihat foto">
-                            <img src="{{ $thumb1 }}" alt="{{ $destination->name }} 1" class="w-100 h-100 object-fit-cover">
+                            <img src="{{ $thumb1 }}" alt="{{ $destination->name }} 1" class="w-100 h-100 object-fit-cover" onerror="this.onerror=null; this.src='{{ asset('images/gunung-selamet.jpg') }}';">
                             <span class="badge bg-dark bg-opacity-70 text-white position-absolute top-0 start-0 m-2 px-2 py-1 rounded-pill" style="font-size: 0.65rem;">{{ $destination->subdistrict ?? 'Banyumas' }}</span>
                             <span class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 start-0 m-2 px-2 py-1 rounded-3 text-truncate" style="font-size: 0.68rem; max-width: 90%;">Spot Panorama</span>
                         </div>
@@ -161,7 +192,7 @@
                     <!-- Top Right Thumb -->
                     <div class="col-6">
                         <div class="rounded-4 overflow-hidden position-relative shadow-sm gallery-preview-card" style="height: 200px;" onclick="openLightbox(2)" title="Klik untuk melihat foto">
-                            <img src="{{ $thumb2 }}" alt="{{ $destination->name }} 2" class="w-100 h-100 object-fit-cover">
+                            <img src="{{ $thumb2 }}" alt="{{ $destination->name }} 2" class="w-100 h-100 object-fit-cover" onerror="this.onerror=null; this.src='{{ asset('images/gunung-selamet.jpg') }}';">
                             <span class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 start-0 m-2 px-2 py-1 rounded-3 text-truncate" style="font-size: 0.68rem; max-width: 90%;">Suasana Alami</span>
                         </div>
                     </div>
@@ -169,7 +200,7 @@
                     <!-- Bottom Left Thumb -->
                     <div class="col-6">
                         <div class="rounded-4 overflow-hidden position-relative shadow-sm gallery-preview-card" style="height: 200px;" onclick="openLightbox(3)" title="Klik untuk melihat foto">
-                            <img src="{{ $thumb3 }}" alt="{{ $destination->name }} 3" class="w-100 h-100 object-fit-cover">
+                            <img src="{{ $thumb3 }}" alt="{{ $destination->name }} 3" class="w-100 h-100 object-fit-cover" onerror="this.onerror=null; this.src='{{ asset('images/gunung-selamet.jpg') }}';">
                             <span class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 start-0 m-2 px-2 py-1 rounded-3 text-truncate" style="font-size: 0.68rem; max-width: 90%;">Spot Fotogenik</span>
                         </div>
                     </div>
@@ -177,7 +208,7 @@
                     <!-- Bottom Right Thumb -->
                     <div class="col-6">
                         <div class="rounded-4 overflow-hidden position-relative shadow-sm gallery-preview-card" style="height: 200px;" onclick="openLightbox(0)" title="Lihat semua foto destinasi">
-                            <img src="{{ $thumb4 }}" alt="{{ $destination->name }} 4" class="w-100 h-100 object-fit-cover">
+                            <img src="{{ $thumb4 }}" alt="{{ $destination->name }} 4" class="w-100 h-100 object-fit-cover" onerror="this.onerror=null; this.src='{{ asset('images/gunung-selamet.jpg') }}';">
                             <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-60 d-flex flex-column align-items-center justify-content-center text-white text-center p-2">
                                 <i class="bi bi-grid-3x3-gap fs-4 mb-1"></i>
                                 <span class="fw-bold small" style="font-size: 0.82rem;">Lihat Semua Foto ({{ count($allImages) }}) ↗</span>
@@ -189,12 +220,17 @@
         </div>
 
         <!-- NAVIGATION TABS BAR -->
-        <div class="d-flex align-items-center gap-2 overflow-x-auto pb-2 mb-4 scrollbar-none" style="white-space: nowrap;">
-            <a href="#tentang" class="btn btn-navy-main text-white rounded-pill px-4 py-2 small fw-bold shadow-2xs" style="background-color: #0f172a;">Tentang Destinasi</a>
-            <a href="#fasilitas" class="btn btn-white bg-white border border-slate-200 text-secondary rounded-pill px-4 py-2 small fw-semibold">Fasilitas & Layanan</a>
-            <a href="#rute" class="btn btn-white bg-white border border-slate-200 text-secondary rounded-pill px-4 py-2 small fw-semibold">Rute & Lokasi</a>
-            <a href="#ulasan" class="btn btn-white bg-white border border-slate-200 text-secondary rounded-pill px-4 py-2 small fw-semibold">Ulasan Wisatawan ({{ $destination->reviews_count }})</a>
-            <a href="#faq" class="btn btn-white bg-white border border-slate-200 text-secondary rounded-pill px-4 py-2 small fw-semibold">FAQ / Info Penting</a>
+        <div class="d-flex align-items-center gap-2 overflow-x-auto pb-2 mb-4 scrollbar-none" id="destinationNavTabs" style="white-space: nowrap;">
+            <a href="#tentang" class="btn dest-nav-pill active rounded-pill px-4 py-2 small fw-bold">Tentang Destinasi</a>
+            <a href="#fasilitas" class="btn dest-nav-pill rounded-pill px-4 py-2 small fw-semibold">Fasilitas & Layanan</a>
+            <a href="#rute" class="btn dest-nav-pill rounded-pill px-4 py-2 small fw-semibold">Rute & Lokasi</a>
+            @if(!empty($nearbyAccommodations) && count($nearbyAccommodations) > 0)
+                <a href="#penginapan" class="btn dest-nav-pill rounded-pill px-4 py-2 small fw-semibold">
+                    <i class="bi bi-building me-1 text-primary"></i> Penginapan Terdekat ({{ count($nearbyAccommodations) }})
+                </a>
+            @endif
+            <a href="#ulasan" class="btn dest-nav-pill rounded-pill px-4 py-2 small fw-semibold">Ulasan Wisatawan ({{ $totalReviews ?? $destination->reviews_count }})</a>
+            <a href="#faq" class="btn dest-nav-pill rounded-pill px-4 py-2 small fw-semibold">FAQ / Info Penting</a>
         </div>
 
         <!-- MAIN TWO-COLUMN SECTION -->
@@ -372,125 +408,209 @@
                             <div class="p-3 rounded-4 bg-light border border-slate-100 h-100">
                                 <div class="d-flex align-items-center gap-2 mb-2">
                                     <i class="bi bi-bus-front-fill text-navy fs-5"></i>
-                                    <h6 class="fw-bold text-navy mb-0">Transportasi Umum & Kontak CS</h6>
+                                    <h6 class="fw-bold text-navy mb-0">Transportasi Umum</h6>
                                 </div>
                                 <p class="text-muted small mb-0" style="line-height: 1.6; font-size: 0.8rem;">
                                     Dapat diakses menggunakan Trans Banyumas koridor terdekat atau angkutan wisata dari terminal Purwokerto.
-                                    @if(!empty($destination->cs_phone))
-                                        <br><span class="text-success fw-semibold"><i class="bi bi-whatsapp me-1"></i> CS Wisata: +62 {{ ltrim($destination->cs_phone, '0+') }}</span>
-                                    @endif
                                 </p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- CARD 4: ULASAN & PENILAIAN PENGUNJUNG -->
-                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4" id="ulasan">
-                    <h3 class="h5 fw-bold text-navy mb-1" style="font-weight: 800;">
-                        Ulasan & Penilaian Pengunjung
-                    </h3>
-                    <p class="text-muted small mb-4">Pengalaman autentik wisatawan yang telah berkunjung.</p>
-
-                    <!-- Score Header Block -->
-                    <div class="row g-3 align-items-center p-3 rounded-4 bg-light border border-slate-100 mb-4">
-                        <div class="col-sm-4 text-center border-end-sm">
-                            <div class="display-4 fw-bold text-navy lh-1 mb-1" style="font-weight: 800;">
-                                {{ number_format($destination->rating, 1) }}
+                <!-- CARD: REKOMENDASI PENGINAPAN & HOTEL TERDEKAT (RADIUS <= 2 KM SESUAI SPESIFIKASI BACKEND) -->
+                @if(!empty($nearbyAccommodations) && count($nearbyAccommodations) > 0)
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4" id="penginapan">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                            <div>
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <h3 class="h5 fw-bold text-navy mb-0 d-inline-flex align-items-center gap-2" style="font-weight: 800;">
+                                        <i class="bi bi-building text-primary"></i> Penginapan Terdekat
+                                    </h3>
+                                    <span class="badge bg-primary-subtle text-primary fw-bold rounded-pill px-2.5 py-1 small">
+                                        <i class="bi bi-geo-alt-fill me-1 text-danger"></i>Radius ≤ 2 km
+                                    </span>
+                                </div>
+                                <p class="text-muted small mb-0">Rekomendasi hotel & penginapan resmi terdekat dalam radius 2 km dari {{ $destination->name }}.</p>
                             </div>
-                            <div class="text-warning small mb-1">
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                            </div>
-                            <small class="text-muted d-block fw-semibold" style="font-size: 0.75rem;">
-                                Berdasarkan {{ $destination->reviews_count }} Ulasan
-                            </small>
+                            <a href="{{ route('destinasi.index', ['kategori' => ['hotel-penginapan']]) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5">
+                                Lihat Semua Penginapan <i class="bi bi-arrow-right"></i>
+                            </a>
                         </div>
 
-                        <div class="col-sm-8">
-                            <!-- Progress 5 Bintang -->
-                            <div class="d-flex align-items-center gap-2 small mb-1">
-                                <span class="text-muted" style="width: 55px; font-size: 0.72rem;">5 Bintang</span>
-                                <div class="progress flex-grow-1" style="height: 6px;">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: 88%"></div>
-                                </div>
-                                <span class="text-muted fw-semibold" style="width: 32px; font-size: 0.72rem;">88%</span>
-                            </div>
+                        <!-- Lodgings Grid -->
+                        <div class="row g-3">
+                            @foreach($nearbyAccommodations as $hotel)
+                                @php
+                                    $hotelThumbnail = $hotel['thumbnail_url'] ?? '';
+                                    if (!empty($hotelThumbnail)) {
+                                        if (str_contains($hotelThumbnail, '/storage/')) {
+                                            $storagePath = substr($hotelThumbnail, strpos($hotelThumbnail, '/storage/') + strlen('/storage/'));
+                                            $hotelThumbnail = url('/backend-storage/' . ltrim($storagePath, '/'));
+                                        }
+                                    } else {
+                                        $hotelThumbnail = asset('images/gunung-selamet.jpg');
+                                    }
+                                    $hotelSlug = $hotel['slug'] ?? $hotel['id'];
+                                    $hotelPrice = (float)($hotel['price'] ?? 0);
+                                    $hotelRating = (float)($hotel['rating_avg'] ?? 0);
+                                    $hotelRatingCount = (int)($hotel['rating_count'] ?? 0);
+                                    $distanceText = $hotel['distance_text'] ?? ($hotel['distance_km'] ? $hotel['distance_km'] . ' km' : '< 2 km');
+                                    $districtName = $hotel['district'] ?? ($hotel['address'] ?? 'Banyumas');
+                                @endphp
+                                <div class="col-md-6">
+                                    <div class="card h-100 border border-slate-100 rounded-4 overflow-hidden bg-light shadow-2xs hover-card transition-all">
+                                        <a href="{{ route('destinasi.show', $hotelSlug) }}" class="position-relative text-decoration-none d-block" style="height: 165px; overflow: hidden;">
+                                            <img src="{{ $hotelThumbnail }}" alt="{{ $hotel['name'] }}" class="w-100 h-100 object-fit-cover" onerror="this.onerror=null; this.src='{{ asset('images/gunung-selamet.jpg') }}';">
+                                            <!-- Badge Jarak Top-Left -->
+                                            <span class="badge position-absolute top-0 start-0 m-2.5 bg-black bg-opacity-75 text-white rounded-pill px-2.5 py-1 fw-bold small backdrop-blur" style="backdrop-filter: blur(4px); font-size: 0.72rem;">
+                                                📍 {{ $distanceText }}
+                                            </span>
+                                            <!-- Badge Rating Top-Right -->
+                                            @if($hotelRatingCount > 0 && $hotelRating > 0)
+                                                <span class="badge position-absolute top-0 end-0 m-2.5 bg-white text-navy rounded-pill px-2.5 py-1 fw-bold small shadow-sm" style="font-size: 0.72rem;">
+                                                    ⭐ {{ number_format($hotelRating, 1) }} <span class="text-muted fw-normal" style="font-size: 0.68rem;">({{ $hotelRatingCount }})</span>
+                                                </span>
+                                            @else
+                                                <span class="badge position-absolute top-0 end-0 m-2.5 bg-white text-secondary rounded-pill px-2.5 py-1 fw-semibold small shadow-sm" style="font-size: 0.7rem;">
+                                                    Belum Ada Ulasan
+                                                </span>
+                                            @endif
+                                            </span>
+                                        </a>
+                                        <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
+                                            <div>
+                                                <h6 class="fw-bold text-navy mb-1 text-truncate" style="font-size: 0.95rem;" title="{{ $hotel['name'] }}">
+                                                    <a href="{{ route('destinasi.show', $hotelSlug) }}" class="text-navy text-decoration-none hover-primary">
+                                                        {{ $hotel['name'] }}
+                                                    </a>
+                                                </h6>
+                                                <p class="text-muted small mb-2 text-truncate" style="font-size: 0.78rem;">
+                                                    <i class="bi bi-geo-alt text-primary me-1"></i> {{ $districtName }}
+                                                </p>
+                                            </div>
 
-                            <!-- Progress 4 Bintang -->
-                            <div class="d-flex align-items-center gap-2 small mb-1">
-                                <span class="text-muted" style="width: 55px; font-size: 0.72rem;">4 Bintang</span>
-                                <div class="progress flex-grow-1" style="height: 6px;">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: 9%"></div>
+                                            <div class="d-flex justify-content-between align-items-center pt-2.5 border-top border-slate-200">
+                                                <div>
+                                                    <small class="text-muted d-block" style="font-size: 0.68rem; line-height: 1;">Tarif Menginap</small>
+                                                    <strong class="text-success" style="font-size: 0.95rem;">
+                                                        @if($hotelPrice > 0)
+                                                            Rp {{ number_format($hotelPrice, 0, ',', '.') }}
+                                                            <small class="text-muted fw-normal" style="font-size: 0.7rem;">/ malam</small>
+                                                        @else
+                                                            <span class="text-secondary small fw-normal">Tarif Belum Diatur</span>
+                                                        @endif
+                                                    </strong>
+                                                </div>
+                                                <a href="{{ route('destinasi.show', $hotelSlug) }}" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-semibold shadow-2xs d-inline-flex align-items-center gap-1" style="font-size: 0.8rem;">
+                                                    Lihat Detail <i class="bi bi-arrow-right-short fs-6"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <span class="text-muted fw-semibold" style="width: 32px; font-size: 0.72rem;">9%</span>
-                            </div>
-
-                            <!-- Progress 3 Bintang -->
-                            <div class="d-flex align-items-center gap-2 small">
-                                <span class="text-muted" style="width: 55px; font-size: 0.72rem;">3 Bintang</span>
-                                <div class="progress flex-grow-1" style="height: 6px;">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 3%"></div>
-                                </div>
-                                <span class="text-muted fw-semibold" style="width: 32px; font-size: 0.72rem;">3%</span>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
+                @endif
 
-                    <!-- 3 Verified Reviews -->
+                <!-- CARD 4: ULASAN & PENILAIAN PENGUNJUNG (DATA REAL DARI DATABASE) -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4" id="ulasan">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                        <div>
+                            <h3 class="h5 fw-bold text-navy mb-0" style="font-weight: 800;">
+                                Ulasan & Penilaian Pengunjung
+                            </h3>
+                            <p class="text-muted small mb-0">Pengalaman autentik wisatawan yang telah berkunjung.</p>
+                        </div>
+                        <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1.5 rounded-pill small">
+                            <i class="bi bi-chat-left-heart-fill me-1"></i> Ulasan Wisatawan
+                        </span>
+                    </div>
+
+                    @if($totalReviews > 0)
+                        <!-- Score Header Block -->
+                        <div class="row g-3 align-items-center p-3 rounded-4 bg-light border border-slate-100 my-3">
+                            <div class="col-sm-4 text-center border-end-sm">
+                                <div class="display-4 fw-bold text-navy lh-1 mb-1" style="font-weight: 800;">
+                                    {{ number_format($averageRating, 1) }}
+                                </div>
+                                <div class="text-warning small mb-1">
+                                    @for($i = 1; $i <= 5; $i++)
+                                        @if($averageRating >= $i)
+                                            <i class="bi bi-star-fill"></i>
+                                        @elseif($averageRating >= $i - 0.5)
+                                            <i class="bi bi-star-half"></i>
+                                        @else
+                                            <i class="bi bi-star"></i>
+                                        @endif
+                                    @endfor
+                                </div>
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.75rem;">
+                                    Berdasarkan {{ $totalReviews }} Ulasan
+                                </small>
+                            </div>
+
+                            <div class="col-sm-8">
+                                @foreach([5, 4, 3, 2, 1] as $star)
+                                    @php
+                                        $pct = $starPercentages[$star] ?? 0;
+                                        $barColor = $star >= 4 ? 'bg-success' : ($star == 3 ? 'bg-warning' : 'bg-danger');
+                                    @endphp
+                                    <div class="d-flex align-items-center gap-2 small {{ $loop->last ? '' : 'mb-1' }}">
+                                        <span class="text-muted" style="width: 55px; font-size: 0.72rem;">{{ $star }} Bintang</span>
+                                        <div class="progress flex-grow-1" style="height: 6px; background-color: #e2e8f0;">
+                                            <div class="progress-bar {{ $barColor }}" role="progressbar" style="width: {{ $pct }}%" aria-valuenow="{{ $pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <span class="text-muted fw-semibold text-end" style="width: 36px; font-size: 0.72rem;">{{ $pct }}%</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    <!-- Verified Reviews List (Database) -->
                     <div class="d-flex flex-column gap-3">
-                        <!-- Review 1 -->
-                        <div class="p-3 rounded-4 bg-light border border-slate-100">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle bg-navy-main text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; background-color: #0f172a; font-size: 0.85rem;">
-                                        BP
+                        @forelse($reviews as $rev)
+                            <div class="p-3 rounded-4 bg-light border border-slate-100">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        @if(!empty($rev->user_avatar))
+                                            <img src="{{ $rev->user_avatar }}" alt="{{ $rev->author_name }}" class="rounded-circle object-fit-cover" style="width: 36px; height: 36px;">
+                                        @else
+                                            <div class="rounded-circle bg-navy-main text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; background-color: #0f172a; font-size: 0.85rem;">
+                                                {{ $rev->initials }}
+                                            </div>
+                                        @endif
+                                        <div>
+                                            <h6 class="fw-bold text-navy mb-0" style="font-size: 0.85rem;">{{ $rev->author_name }}</h6>
+                                            <small class="text-muted" style="font-size: 0.7rem;">
+                                                <span class="badge bg-secondary-subtle text-secondary fw-normal me-1">{{ $rev->user_badge ?: 'Wisatawan' }}</span>
+                                                • {{ $rev->time_ago }}
+                                            </small>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <h6 class="fw-bold text-navy mb-0" style="font-size: 0.85rem;">Bambang Pamungkas</h6>
-                                        <small class="text-muted" style="font-size: 0.7rem;">Kunjungan Keluarga • Minggu Lalu</small>
+                                    <div class="text-warning small">
+                                        @for($s = 1; $s <= 5; $s++)
+                                            @if($rev->rating >= $s)
+                                                <i class="bi bi-star-fill"></i>
+                                            @else
+                                                <i class="bi bi-star text-muted opacity-25"></i>
+                                            @endif
+                                        @endfor
                                     </div>
                                 </div>
-                                <div class="text-warning small">
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                </div>
+                                <p class="text-secondary small mb-0" style="line-height: 1.6;">
+                                    "{{ $rev->comment }}"
+                                </p>
                             </div>
-                            <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                                "Tempatnya sangat asri dan sejuk. Pelayanannya ramah serta aksesnya sangat tertata. Anak-anak dan keluarga sangat senang berlibur ke sini. Sangat direkomendasikan!"
-                            </p>
-                        </div>
-
-                        <!-- Review 2 -->
-                        <div class="p-3 rounded-4 bg-light border border-slate-100">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle bg-navy-main text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; background-color: #0f172a; font-size: 0.85rem;">
-                                        SN
-                                    </div>
-                                    <div>
-                                        <h6 class="fw-bold text-navy mb-0" style="font-size: 0.85rem;">Siti Nurhaliza</h6>
-                                        <small class="text-muted" style="font-size: 0.7rem;">Solo Traveler • 2 Minggu Lalu</small>
-                                    </div>
-                                </div>
-                                <div class="text-warning small">
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                </div>
+                        @empty
+                            <div class="text-center py-5 px-3 bg-light rounded-4 border border-slate-100 my-2">
+                                <i class="bi bi-chat-square-heart text-muted display-6 d-block mb-2"></i>
+                                <h6 class="fw-bold text-navy mb-1">Belum Ada Ulasan & Penilaian</h6>
+                                <p class="text-muted small mb-0">Destinasi ini belum memiliki ulasan dari wisatawan. Rating dan ulasan akan otomatis menyesuaikan setelah ada wisatawan yang memberikan penilaian melalui aplikasi mobile.</p>
                             </div>
-                            <p class="text-secondary small mb-0" style="line-height: 1.6;">
-                                "Suasana alam Banyumas memang juara! Informasi di website DOKEMAS sangat lengkap dan akurat, mulai dari jam operasional, rute jalan, hingga estimasi harga tiket di loket resmi."
-                            </p>
-                        </div>
+                        @endforelse
                     </div>
                 </div>
 
@@ -624,7 +744,7 @@
                             <a href="{{ route('destinasi.show', $rel->slug) }}" class="text-decoration-none">
                                 <div class="p-2 rounded-3 bg-light d-flex align-items-center justify-content-between card-hover border border-slate-100">
                                     <div class="d-flex align-items-center gap-2">
-                                        <img src="{{ $rel->image }}" alt="{{ $rel->name }}" class="rounded-2 object-fit-cover" style="width: 44px; height: 44px;">
+                                        <img src="{{ $rel->image }}" alt="{{ $rel->name }}" class="rounded-2 object-fit-cover" style="width: 44px; height: 44px;" onerror="this.onerror=null; this.src='{{ asset('images/gunung-selamet.jpg') }}';">
                                         <div>
                                             <h6 class="fw-bold text-navy mb-0 text-truncate" style="font-size: 0.82rem; max-width: 170px;">{{ $rel->name }}</h6>
                                             <small class="text-muted" style="font-size: 0.68rem;">{{ $rel->location }} • {{ $rel->category_name ?? 'Wisata' }}</small>
@@ -855,5 +975,75 @@
     function changeMainImg(src) {
         document.getElementById('mainGalleryImg').src = src;
     }
+
+    // Navigasi Tabs Dinamis (Active State saat Diklik & Scrollspy saat Halaman Digulir)
+    document.addEventListener('DOMContentLoaded', function() {
+        const navPills = document.querySelectorAll('.dest-nav-pill');
+        const sections = ['tentang', 'fasilitas', 'rute', 'penginapan', 'ulasan', 'faq'];
+
+        // Handler saat tombol tab diklik langsung
+        navPills.forEach(pill => {
+            pill.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        navPills.forEach(p => p.classList.remove('active'));
+                        this.classList.add('active');
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        if (history.replaceState) {
+                            history.replaceState(null, null, targetId);
+                        }
+                    }
+                }
+            });
+        });
+
+        // Scrollspy otomatis mendeteksi kartu section yang sedang dibaca pengguna
+        let isTicking = false;
+        function updateActiveNavOnScroll() {
+            const scrollPos = window.scrollY + 130;
+            let current = '';
+
+            for (let i = 0; i < sections.length; i++) {
+                const secEl = document.getElementById(sections[i]);
+                if (secEl) {
+                    const top = secEl.offsetTop;
+                    const height = secEl.offsetHeight;
+                    if (scrollPos >= top && scrollPos < top + height) {
+                        current = sections[i];
+                        break;
+                    }
+                }
+            }
+
+            // Jika di posisi sangat atas, default ke 'tentang'
+            if (!current && window.scrollY < 350) {
+                current = 'tentang';
+            }
+
+            if (current) {
+                navPills.forEach(pill => {
+                    if (pill.getAttribute('href') === '#' + current) {
+                        if (!pill.classList.contains('active')) {
+                            navPills.forEach(p => p.classList.remove('active'));
+                            pill.classList.add('active');
+                        }
+                    }
+                });
+            }
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!isTicking) {
+                window.requestAnimationFrame(function() {
+                    updateActiveNavOnScroll();
+                    isTicking = false;
+                });
+                isTicking = true;
+            }
+        }, { passive: true });
+    });
 </script>
 @endsection
