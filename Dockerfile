@@ -27,8 +27,8 @@ COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 RUN npm install && npm run build
 
-# Set directory permissions for Laravel
-RUN chmod -R 777 storage bootstrap/cache
+# Set directory permissions for Laravel & remove hot file
+RUN rm -f public/hot && chmod -R 777 storage bootstrap/cache
 
 ENV PORT=8080
 EXPOSE 8080
