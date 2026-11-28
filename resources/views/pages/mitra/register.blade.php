@@ -3,6 +3,29 @@
 @section('title', 'DOKEMAS Mitra - Formulir Pendaftaran & Onboarding Pengelola')
 
 @section('content')
+<style>
+    /* Styling Teks Panduan Transparan (Placeholder Guide) */
+    .form-control::placeholder,
+    .form-select::placeholder,
+    textarea::placeholder {
+        color: #94a3b8 !important;
+        opacity: 0.65 !important;
+        font-style: italic !important;
+        font-size: 0.85rem !important;
+    }
+    .form-control:-ms-input-placeholder,
+    textarea:-ms-input-placeholder {
+        color: #94a3b8 !important;
+        opacity: 0.65 !important;
+        font-style: italic !important;
+    }
+    .form-control::-ms-input-placeholder,
+    textarea::-ms-input-placeholder {
+        color: #94a3b8 !important;
+        opacity: 0.65 !important;
+        font-style: italic !important;
+    }
+</style>
 <div class="container py-4 py-lg-5">
 
     <!-- 1. HEADER STEPPER CARD -->
@@ -200,7 +223,7 @@
         <!-- RIGHT MAIN FORM -->
         <div class="col-lg-8 col-xl-8">
             <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
-                <form action="#" method="POST" enctype="multipart/form-data" id="formOnboardingMitra">
+                <form action="{{ route('mitra.store') }}" method="POST" enctype="multipart/form-data" id="formOnboardingMitra" autocomplete="off">
                     @csrf
 
                     <!-- ============================================================== -->
@@ -222,7 +245,7 @@
                                 <div class="d-flex align-items-center justify-content-between mb-2">
                                     <label class="form-label fw-bold text-navy small mb-0">Nama Lengkap Penanggung Jawab <span class="text-danger">*</span></label>
                                 </div>
-                                <input type="text" class="form-control rounded-3" name="owner_name" id="ownerNameInput" placeholder="Contoh: Rizko Afryan Santoso" value="Rizko Afryan Santoso" required style="font-size: 0.88rem;">
+                                <input type="text" class="form-control rounded-3" name="owner_name" id="ownerNameInput" placeholder="Contoh: Rizko Afryan Santoso" required style="font-size: 0.88rem;">
                                 <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Sesuai dengan nama pada identitas KTP resmi</small>
                             </div>
 
@@ -232,7 +255,7 @@
                                 </div>
                                 <div class="input-group rounded-3">
                                     <span class="input-group-text bg-light text-muted border-end-0" style="font-size: 0.88rem;"><i class="bi bi-person-vcard"></i></span>
-                                    <input type="text" class="form-control border-start-0" name="owner_nik" id="ownerNikInput" placeholder="3302xxxxxxxxxxxx (16 Digit)" value="3302198765430001" maxlength="16" required style="font-size: 0.88rem;">
+                                    <input type="text" class="form-control border-start-0" name="owner_nik" id="ownerNikInput" placeholder="Contoh: 3302xxxxxxxxxxxx (16 Digit)" maxlength="16" required style="font-size: 0.88rem;">
                                 </div>
                                 <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Untuk verifikasi izin berusaha dan perlindungan kemitraan</small>
                             </div>
@@ -242,7 +265,7 @@
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
                                 <label class="form-label fw-bold text-navy small mb-2">Bentuk Entitas Pengelola <span class="text-danger">*</span></label>
-                                <select class="form-select rounded-3" name="entity_type" required style="font-size: 0.88rem;">
+                                <select class="form-select rounded-3" name="entity_type" id="entityTypeSelect" onchange="syncReviewData()" required style="font-size: 0.88rem;">
                                     <option value="perorangan" selected>Perorangan / Pemilik Usaha Pribadi</option>
                                     <option value="pokdarwis">Kelompok Sadar Wisata (POKDARWIS)</option>
                                     <option value="bumdes">BUMDes / Pengelola Desa Wisata</option>
@@ -251,7 +274,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-bold text-navy small mb-2">Jabatan dalam Pengelolaan <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" name="owner_position" placeholder="Contoh: Pemilik Usaha / Ketua POKDARWIS" value="Ketua Tim Pengelola" required style="font-size: 0.88rem;">
+                                <input type="text" class="form-control rounded-3" name="owner_position" id="ownerPositionInput" oninput="syncReviewData()" placeholder="Contoh: Pemilik Usaha / Ketua POKDARWIS" required style="font-size: 0.88rem;">
                             </div>
                         </div>
 
@@ -269,7 +292,7 @@
                                 <label class="form-label fw-bold text-navy small mb-2">Nomor WhatsApp Pengelola (Nomor Utama) <span class="text-danger">*</span></label>
                                 <div class="input-group rounded-3">
                                     <span class="input-group-text bg-light text-muted border-end-0 fw-semibold" style="font-size: 0.85rem;">+62</span>
-                                    <input type="text" class="form-control border-start-0" id="step1PhoneInput" name="owner_phone" placeholder="813-xxxx-xxxx" value="813-9090-4421" required style="font-size: 0.88rem;">
+                                    <input type="text" class="form-control border-start-0" id="step1PhoneInput" name="owner_phone" oninput="syncReviewData()" placeholder="Contoh: 813-9090-4421" required style="font-size: 0.88rem;">
                                 </div>
                                 <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Nomor WhatsApp aktif pengelola untuk koordinasi dan konfirmasi kemitraan</small>
                             </div>
@@ -278,7 +301,7 @@
                                 <label class="form-label fw-bold text-navy small mb-2">Alamat Email Resmi <span class="text-danger">*</span></label>
                                 <div class="input-group rounded-3">
                                     <span class="input-group-text bg-light text-muted border-end-0" style="font-size: 0.88rem;"><i class="bi bi-envelope"></i></span>
-                                    <input type="email" class="form-control border-start-0" name="owner_email" placeholder="nama@pengelola.com" value="mitra@dokemas.banyumaskab.go.id" required style="font-size: 0.88rem;">
+                                    <input type="email" class="form-control border-start-0" name="owner_email" id="ownerEmailInput" oninput="syncReviewData()" placeholder="Contoh: nama@pengelola.com" required style="font-size: 0.88rem;">
                                 </div>
                                 <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Untuk pengiriman laporan kunjungan dan akses portal mitra</small>
                             </div>
@@ -290,7 +313,7 @@
                                 <label class="form-label fw-bold text-navy small mb-2">Buat Kata Sandi Portal Mitra <span class="text-danger">*</span></label>
                                 <div class="input-group rounded-3">
                                     <span class="input-group-text bg-light text-muted border-end-0" style="font-size: 0.88rem;"><i class="bi bi-key"></i></span>
-                                    <input type="password" class="form-control border-start-0 border-end-0" id="portalPassword" name="password" value="DokemasBanyumas2026!" placeholder="Minimal 8 karakter" required style="font-size: 0.88rem;">
+                                    <input type="password" class="form-control border-start-0 border-end-0" id="portalPassword" name="password" placeholder="Minimal 8 karakter kombinasi huruf & angka" autocomplete="new-password" required style="font-size: 0.88rem;">
                                     <button type="button" class="btn btn-light border border-start-0 text-muted" onclick="togglePasswordVisibility()">
                                         <i class="bi bi-eye" id="passwordEyeIcon"></i>
                                     </button>
@@ -302,7 +325,7 @@
                                 <label class="form-label fw-bold text-navy small mb-2">Konfirmasi Kata Sandi <span class="text-danger">*</span></label>
                                 <div class="input-group rounded-3">
                                     <span class="input-group-text bg-light text-muted border-end-0" style="font-size: 0.88rem;"><i class="bi bi-shield-check"></i></span>
-                                    <input type="password" class="form-control border-start-0" id="portalPasswordConfirm" name="password_confirmation" value="DokemasBanyumas2026!" placeholder="Ulangi kata sandi" required style="font-size: 0.88rem;">
+                                    <input type="password" class="form-control border-start-0" id="portalPasswordConfirm" name="password_confirmation" placeholder="Ulangi kata sandi di atas" autocomplete="new-password" required style="font-size: 0.88rem;">
                                 </div>
                                 <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Pastikan kata sandi sama untuk keamanan login portal</small>
                             </div>
@@ -324,9 +347,6 @@
                                 <i class="bi bi-arrow-left me-1"></i> Batal
                             </a>
                             <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-end">
-                                <button type="button" class="btn btn-light border border-slate-200 rounded-pill px-4 py-2 fw-semibold text-secondary small" onclick="saveDraft(true)">
-                                    <i class="bi bi-bookmark me-1"></i> Simpan Draf
-                                </button>
                                 <button type="button" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small shadow-sm" onclick="goToStep(2)">
                                     Lanjutkan ke Langkah 2 <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -356,23 +376,23 @@
                                 <label class="form-label fw-bold text-navy small mb-0">Nama Destinasi / Tempat Usaha <span class="text-danger">*</span></label>
                                 <span class="text-muted" style="font-size: 0.75rem;">Sesuai plang atau izin resmi</span>
                             </div>
-                            <input type="text" class="form-control rounded-3" name="name" placeholder="Contoh: Hutan Pinus Limpakuwus Baturraden" value="Hutan Pinus Limpakuwus Baturraden" required style="font-size: 0.88rem;">
+                            <input type="text" class="form-control rounded-3" name="name" id="destNameInput" placeholder="Contoh: Hutan Pinus Limpakuwus Baturraden" required style="font-size: 0.88rem;" oninput="syncReviewData()">
                         </div>
 
                         <!-- Kategori & Kisaran Harga -->
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
                                 <label class="form-label fw-bold text-navy small mb-2">Jenis Usaha / Kategori <span class="text-danger">*</span></label>
-                                <select class="form-select rounded-3" name="category_id" required style="font-size: 0.88rem;">
-                                    <option value="" disabled>Pilih Kategori Utama...</option>
+                                <select class="form-select rounded-3" name="category_id" id="categorySelect" onchange="syncReviewData()" required style="font-size: 0.88rem;">
+                                    <option value="" disabled selected>Pilih Kategori Utama...</option>
                                     @if(isset($categories) && count($categories) > 0)
                                         @foreach($categories as $cat)
-                                            <option value="{{ $cat->id ?? $cat->slug }}" {{ $loop->first ? 'selected' : '' }}>
+                                            <option value="{{ $cat->id ?? $cat->slug }}">
                                                 {{ $cat->name }}
                                             </option>
                                         @endforeach
                                     @else
-                                        <option value="alam" selected>Wisata Alam & Pegunungan</option>
+                                        <option value="alam">Wisata Alam & Pegunungan</option>
                                         <option value="keluarga">Wisata Keluarga & Rekreasi</option>
                                         <option value="penginapan">Penginapan, Villa & Homestay</option>
                                         <option value="kuliner">Kuliner & Kafe Tradisional</option>
@@ -385,25 +405,22 @@
                                 <label class="form-label fw-bold text-navy small mb-2">Kisaran Harga Tiket / Sewa <span class="text-danger">*</span></label>
                                 <div class="input-group rounded-3">
                                     <span class="input-group-text bg-light text-muted border-end-0 fw-semibold" style="font-size: 0.88rem;">Rp</span>
-                                    <input type="text" class="form-control border-start-0" name="price_range" placeholder="Contoh: 15.000 / orang atau 450.000 / kamar" value="15.000 / orang" style="font-size: 0.88rem;">
+                                    <input type="text" class="form-control border-start-0" name="price_range" id="priceRangeInput" oninput="syncReviewData()" placeholder="Contoh: 15.000 / orang atau 450.000 / kamar" style="font-size: 0.88rem;">
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Jam Operasional -->
-                        <div class="mb-5">
+                        <!-- Jam Operasional & 24 Jam -->
+                        <div class="mb-4">
                             <div class="d-flex align-items-center justify-content-between mb-2">
                                 <label class="form-label fw-bold text-navy small mb-0">Jam Operasional Kunjungan <span class="text-danger">*</span></label>
-                                <span class="text-muted" style="font-size: 0.75rem;">Waktu Indonesia Barat (WIB)</span>
-                            </div>
-                            <div class="d-flex flex-column flex-sm-row gap-2 align-items-stretch">
-                                <div class="flex-grow-1">
-                                    <input type="text" id="inputJamOperasional" class="form-control rounded-3" name="open_hours" placeholder="Contoh: 08:00 - 17:00 WIB (Setiap Hari)" value="08:00 - 17:00 WIB (Setiap Hari)" required style="font-size: 0.88rem;">
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" id="check24Hours" name="is_24_hours" value="1" onchange="toggle24Hours(this)">
+                                    <label class="form-check-label text-success fw-semibold small" for="check24Hours" style="font-size: 0.8rem;">Buka 24 Jam Nonstop</label>
                                 </div>
-                                <button type="button" class="btn btn-light border rounded-3 px-3 fw-semibold text-secondary flex-shrink-0 d-inline-flex align-items-center justify-content-center" onclick="document.getElementById('inputJamOperasional').value='00:00 - 24:00 WIB (Buka 24 Jam)'" style="font-size: 0.82rem;">
-                                    <i class="bi bi-clock-history me-1"></i> Set Buka 24 Jam
-                                </button>
                             </div>
+                            <input type="text" id="inputJamOperasional" class="form-control rounded-3" name="open_hours" placeholder="Contoh: 08:00 - 17:00 WIB (Setiap Hari)" required style="font-size: 0.88rem;">
+                            <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Waktu operasional destinasi wisata bagi pengunjung</small>
                         </div>
 
                         <!-- ============================================== -->
@@ -413,15 +430,16 @@
                             <h5 class="fw-bold text-navy mb-1 d-flex align-items-center gap-2" style="font-size: 1.05rem;">
                                 <i class="bi bi-geo-alt text-success"></i> Lokasi & Kontak Operasional
                             </h5>
-                            <p class="text-muted small mb-0">Tautan titik Google Maps dan alamat lengkap petunjuk rute wisatawan.</p>
+                            <p class="text-muted small mb-0">Tautan titik Google Maps, koordinat GPS, dan petunjuk rute wisatawan.</p>
                         </div>
 
                         <!-- Kecamatan & Link Maps -->
-                        <div class="row g-3 mb-4">
+                        <div class="row g-3 mb-3">
                             <div class="col-md-5">
                                 <label class="form-label fw-bold text-navy small mb-2">Kecamatan di Kab. Banyumas <span class="text-danger">*</span></label>
-                                <select class="form-select rounded-3" name="subdistrict" required style="font-size: 0.88rem;">
-                                    <option value="Baturraden" selected>Baturraden</option>
+                                <select class="form-select rounded-3" name="subdistrict" id="inputSubdistrict" required style="font-size: 0.88rem;">
+                                    <option value="" disabled selected>Pilih Kecamatan...</option>
+                                    <option value="Baturraden">Baturraden</option>
                                     <option value="Purwokerto Timur">Purwokerto Timur</option>
                                     <option value="Purwokerto Barat">Purwokerto Barat</option>
                                     <option value="Purwokerto Selatan">Purwokerto Selatan</option>
@@ -438,7 +456,7 @@
                             </div>
                             <div class="col-md-7">
                                 <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <label class="form-label fw-bold text-navy small mb-0">Titik Lokasi / Link Google Maps <span class="text-danger">*</span></label>
+                                    <label class="form-label fw-bold text-navy small mb-0">Tautan / Link Google Maps <span class="text-danger">*</span></label>
                                     <a href="https://maps.google.com" target="_blank" class="text-success text-decoration-none small fw-semibold">
                                         Buka Maps <i class="bi bi-box-arrow-up-right" style="font-size: 0.75rem;"></i>
                                     </a>
@@ -447,29 +465,70 @@
                                     <span class="input-group-text bg-light border-end-0 text-success" style="font-size: 0.88rem;">
                                         <i class="bi bi-geo-alt-fill"></i>
                                     </span>
-                                    <input type="url" class="form-control border-start-0" name="maps_link" placeholder="https://maps.app.goo.gl/..." value="https://maps.app.goo.gl/BanyumasTourism" required style="font-size: 0.88rem;">
+                                    <input type="url" class="form-control border-start-0" id="inputMapsUrl" name="maps_link" placeholder="Contoh: https://maps.app.goo.gl/..." required style="font-size: 0.88rem;">
                                 </div>
-                                <small class="text-muted d-block" style="font-size: 0.75rem;">Buka Google Maps lalu salin tautan lokasi destinasi Anda</small>
+                                <small class="text-muted d-block" style="font-size: 0.73rem;">Buka Google Maps lalu salin tautan lokasi destinasi Anda</small>
                             </div>
                         </div>
 
-                        <!-- Alamat Lengkap & Petunjuk Arah -->
+                        <!-- Titik Koordinat GPS (Latitude & Longitude) -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-navy small mb-1">Titik Koordinat GPS Latitude</label>
+                                <div class="input-group rounded-3">
+                                    <span class="input-group-text bg-light text-muted border-end-0" style="font-size: 0.85rem;"><i class="bi bi-compass"></i></span>
+                                    <input type="number" step="any" class="form-control border-start-0" id="inputLatitude" name="latitude" placeholder="Contoh: -7.316667" style="font-size: 0.88rem;">
+                                </div>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Format desimal GPS lintang selatan (opsional)</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-navy small mb-1">Titik Koordinat GPS Longitude</label>
+                                <div class="input-group rounded-3">
+                                    <span class="input-group-text bg-light text-muted border-end-0" style="font-size: 0.85rem;"><i class="bi bi-compass"></i></span>
+                                    <input type="number" step="any" class="form-control border-start-0" id="inputLongitude" name="longitude" placeholder="Contoh: 109.233333" style="font-size: 0.88rem;">
+                                </div>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Format desimal GPS bujur timur (opsional)</small>
+                            </div>
+                        </div>
+
+                        <!-- Alamat Lengkap & Panduan Akses Rute -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-navy small mb-2">Alamat Lengkap Lokasi <span class="text-danger">*</span></label>
+                            <textarea class="form-control rounded-3" id="inputAddressFull" name="address_full" rows="2" required placeholder="Contoh: Jl. Raya Baturraden Timur KM 12, Karangsalam, Baturraden" style="font-size: 0.88rem;"></textarea>
+                            <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Alamat fisik resmi tempat wisata/penginapan</small>
+                        </div>
+
                         <div class="mb-4">
-                            <label class="form-label fw-bold text-navy small mb-2">Alamat Lengkap & Petunjuk Arah Akses Kendaraan <span class="text-danger">*</span></label>
-                            <textarea class="form-control rounded-3" name="address_full" rows="3" required placeholder="Tuliskan nama jalan, nomor, RT/RW, dan patokan akses (misal: muat dua bus besar, akses tanjakan, dsb)" style="font-size: 0.88rem;">Jl. Raya Baturraden Timur KM 12, Karangsalam, Baturraden. Masuk gapura sebelah barat 100 meter, jalan beraspal halus dan muat papasan dua bus besar.</textarea>
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <label class="form-label fw-bold text-navy small mb-0">Panduan Akses & Kondisi Rute Jalan</label>
+                                <span class="text-muted" style="font-size: 0.73rem;">Opsional</span>
+                            </div>
+                            <textarea class="form-control rounded-3" id="inputAccessDirections" name="access_directions" rows="2" placeholder="Contoh: Masuk gapura sebelah barat 100 meter, jalan beraspal halus dan muat papasan dua bus besar." style="font-size: 0.88rem;"></textarea>
+                            <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Petunjuk rute kendaraan wisatawan (lebar jalan, papasan dua mobil, muatan bus besar)</small>
                         </div>
 
-                        <!-- Nomor WhatsApp CS -->
-                        <div class="mb-5">
-                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-1 mb-2">
-                                <label class="form-label fw-bold text-navy small mb-0">Nomor WhatsApp Pengelola / Customer Service Resmi <span class="text-danger">*</span></label>
-                                <span class="badge bg-success bg-opacity-10 text-success fw-semibold border border-success-subtle rounded-pill px-2 py-1" style="font-size: 0.72rem;">
-                                    <i class="bi bi-check2-circle me-1"></i> Notifikasi pemesanan & verifikasi instan
-                                </span>
+                        <!-- Kontak Layanan CS Resmi & Telepon Kantor -->
+                        <div class="row g-3 mb-5">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <label class="form-label fw-bold text-navy small mb-0">Nomor WhatsApp CS Resmi Destinasi <span class="text-danger">*</span></label>
+                                    <button type="button" class="btn btn-link p-0 text-success text-decoration-none fw-semibold" style="font-size: 0.72rem;" onclick="copyOwnerPhoneToCs()">
+                                        <i class="bi bi-copy me-1"></i> Salin Kontak PIC
+                                    </button>
+                                </div>
+                                <div class="input-group rounded-3">
+                                    <span class="input-group-text bg-light text-muted border-end-0 fw-semibold" style="font-size: 0.88rem;">+62</span>
+                                    <input type="text" class="form-control border-start-0" id="inputCsPhone" name="cs_phone" placeholder="Contoh: 813-9090-4421" required style="font-size: 0.88rem;">
+                                </div>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Nomor WhatsApp publik yang tampil di aplikasi wisatawan</small>
                             </div>
-                            <div class="input-group rounded-3">
-                                <span class="input-group-text bg-light text-muted border-end-0 fw-semibold" style="font-size: 0.88rem;">+62</span>
-                                <input type="text" class="form-control border-start-0" name="phone" placeholder="812-xxxx-xxxx" value="813-9090-4421" required style="font-size: 0.88rem;">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-navy small mb-2">Nomor Telepon Kantor / Loket (Opsional)</label>
+                                <div class="input-group rounded-3">
+                                    <span class="input-group-text bg-light text-muted border-end-0" style="font-size: 0.88rem;"><i class="bi bi-telephone"></i></span>
+                                    <input type="text" class="form-control border-start-0" id="inputOfficePhone" name="phone" placeholder="Contoh: (0281) 681234 atau 0812..." style="font-size: 0.88rem;">
+                                </div>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Nomor telepon kantor / landline pengelola destinasi</small>
                             </div>
                         </div>
 
@@ -483,22 +542,22 @@
                                 </h5>
                                 <p class="text-muted small mb-0">Unggah foto berkualitas tinggi untuk tampilan katalog wisatawan.</p>
                             </div>
-                            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill small">Minimal 3 Foto</span>
+                            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill small" id="badgePhotoCount">Minimal 3 Foto</span>
                         </div>
 
                         <!-- Drag & Drop Upload Zone -->
-                        <div class="upload-dropzone p-4 p-md-5 text-center mb-4" onclick="document.getElementById('inputUploadFoto').click();">
-                            <input type="file" id="inputUploadFoto" class="d-none" multiple accept="image/png, image/jpeg, image/webp">
+                        <div class="upload-dropzone p-4 p-md-5 text-center mb-4 position-relative" id="dropzoneFoto" style="cursor: pointer;">
+                            <input type="file" id="inputUploadFoto" name="photos[]" class="d-none" multiple accept="image/png, image/jpeg, image/webp">
                             
                             <div class="bg-white rounded-circle shadow-sm mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 58px; height: 58px;">
                                 <i class="bi bi-cloud-arrow-up text-success fs-3"></i>
                             </div>
                             
                             <p class="text-navy fw-semibold mb-1 fs-6">
-                                Tarik & letakkan foto di sini, atau <span class="text-success text-decoration-underline fw-bold">Klik untuk Memilih Berkas</span>
+                                Tarik & letakkan foto di sini, atau <button type="button" class="btn btn-link p-0 text-success text-decoration-underline fw-bold border-0 bg-transparent align-baseline" onclick="document.getElementById('inputUploadFoto').click();">Klik untuk Memilih Berkas</button>
                             </p>
                             <p class="text-muted small mb-3">
-                                Format JPG, PNG, atau WEBP maks 5MB per foto. Disarankan minimal 3 foto beresolusi tinggi dengan orientasi lanskap (16:9).
+                                Format JPG, PNG, atau WEBP maks 10MB per foto. Foto pertama otomatis dijadikan foto sampul utama.
                             </p>
 
                             <div class="d-flex flex-wrap justify-content-center gap-2">
@@ -513,45 +572,20 @@
 
                         <!-- Uploaded Photos List -->
                         <div class="mb-5">
-                            <div class="text-uppercase text-muted fw-bold mb-3" style="font-size: 0.72rem; letter-spacing: 0.5px;">
-                                FOTO YANG BERHASIL TERUNGGAH (2 DARI 3 FOTO)
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="text-uppercase text-muted fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px;">
+                                    FOTO YANG BERHASIL DITAMBAHKAN (<span id="countPhotosNum">0</span> FOTO)
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 py-1" onclick="document.getElementById('inputUploadFoto').click();">
+                                    <i class="bi bi-plus-lg me-1"></i> Tambah Foto
+                                </button>
                             </div>
 
                             <div class="row g-3" id="uploadedPhotosContainer">
-                                <!-- File 1: Utama -->
-                                <div class="col-md-6" id="photoItem1">
-                                    <div class="uploaded-file-card d-flex align-items-center gap-3">
-                                        <div class="position-relative rounded-2 overflow-hidden flex-shrink-0" style="width: 54px; height: 54px;">
-                                            <img src="{{ asset('images/gunung-selamet.jpg') }}" alt="Foto Utama" class="w-100 h-100 object-fit-cover">
-                                            <span class="position-absolute bottom-0 start-0 end-0 bg-navy-dark text-white text-center fw-bold" style="font-size: 0.55rem; padding: 1px 0;">UTAMA</span>
-                                        </div>
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="fw-bold text-navy text-truncate small">foto_utama_lanskap.jpg</div>
-                                            <div class="text-success d-flex align-items-center gap-1" style="font-size: 0.72rem;">
-                                                <i class="bi bi-check-circle-fill"></i> 2.4 MB &bull; Siap Publish
-                                            </div>
-                                        </div>
-                                        <button type="button" class="btn btn-link text-muted p-1 hover-danger" onclick="document.getElementById('photoItem1').remove();" title="Hapus foto">
-                                            <i class="bi bi-trash3"></i>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <!-- File 2 -->
-                                <div class="col-md-6" id="photoItem2">
-                                    <div class="uploaded-file-card d-flex align-items-center gap-3">
-                                        <div class="position-relative rounded-2 overflow-hidden flex-shrink-0" style="width: 54px; height: 54px;">
-                                            <img src="{{ asset('images/menara pandang.webp') }}" alt="Area Parkir" class="w-100 h-100 object-fit-cover">
-                                        </div>
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="fw-bold text-navy text-truncate small">area_parkir_dan_loket.jpg</div>
-                                            <div class="text-success d-flex align-items-center gap-1" style="font-size: 0.72rem;">
-                                                <i class="bi bi-check-circle-fill"></i> 1.8 MB &bull; Siap Publish
-                                            </div>
-                                        </div>
-                                        <button type="button" class="btn btn-link text-muted p-1 hover-danger" onclick="document.getElementById('photoItem2').remove();" title="Hapus foto">
-                                            <i class="bi bi-trash3"></i>
-                                        </button>
+                                <div class="col-12" id="emptyPhotosPlaceholder">
+                                    <div class="p-4 text-center border border-dashed rounded-3 bg-light text-muted">
+                                        <i class="bi bi-image text-secondary fs-3 d-block mb-1"></i>
+                                        <span class="small d-block">Belum ada foto yang dipilih. Silakan klik atau tarik berkas foto ke area di atas.</span>
                                     </div>
                                 </div>
                             </div>
@@ -567,77 +601,69 @@
                             <p class="text-muted small mb-0">Pilih fasilitas yang tersedia untuk membantu penyaringan fitur pencarian wisatawan.</p>
                         </div>
 
-                        <!-- Interactive Facility Chips Grid -->
+                        <!-- Interactive Facility Chips Grid (8 Fasilitas Resmi Dinporabudpar) -->
                         <div class="d-flex flex-wrap gap-2 mb-5">
-                            <!-- 1. Parkir Luas & Bus (Checked) -->
+                            <!-- 1. Parkir Luas (Checked) -->
                             <div>
-                                <input type="checkbox" id="fac1" class="d-none facility-toggle-input" name="facilities[]" value="Parkir Luas & Bus" checked>
+                                <input type="checkbox" id="fac1" class="d-none facility-toggle-input" name="facilities[]" value="Parkir" checked>
                                 <label for="fac1" class="facility-toggle-label">
                                     <i class="bi bi-p-circle-fill"></i> Parkir Luas & Bus
                                 </label>
                             </div>
 
-                            <!-- 2. Mushola Bersih (Checked) -->
+                            <!-- 2. Toilet Bersih (Checked) -->
                             <div>
-                                <input type="checkbox" id="fac2" class="d-none facility-toggle-input" name="facilities[]" value="Mushola Bersih" checked>
+                                <input type="checkbox" id="fac2" class="d-none facility-toggle-input" name="facilities[]" value="Toilet" checked>
                                 <label for="fac2" class="facility-toggle-label">
-                                    <i class="bi bi-moon-stars-fill"></i> Mushola Bersih
+                                    <i class="bi bi-droplet-fill"></i> Toilet Bersih
                                 </label>
                             </div>
 
-                            <!-- 3. Toilet & Bilas (Checked) -->
+                            <!-- 3. Mushola Bersih (Checked) -->
                             <div>
-                                <input type="checkbox" id="fac3" class="d-none facility-toggle-input" name="facilities[]" value="Toilet & Bilas" checked>
+                                <input type="checkbox" id="fac3" class="d-none facility-toggle-input" name="facilities[]" value="Musholla" checked>
                                 <label for="fac3" class="facility-toggle-label">
-                                    <i class="bi bi-droplet-fill"></i> Toilet & Bilas
+                                    <i class="bi bi-moon-stars-fill"></i> Mushola
                                 </label>
                             </div>
 
-                            <!-- 4. Akses WiFi Gratis (Checked) -->
+                            <!-- 4. Warung Makan & Kafe (Checked) -->
                             <div>
-                                <input type="checkbox" id="fac4" class="d-none facility-toggle-input" name="facilities[]" value="Akses WiFi Gratis" checked>
+                                <input type="checkbox" id="fac4" class="d-none facility-toggle-input" name="facilities[]" value="Warung Makan" checked>
                                 <label for="fac4" class="facility-toggle-label">
-                                    <i class="bi bi-wifi"></i> Akses WiFi Gratis
-                                </label>
-                            </div>
-
-                            <!-- 5. Warung Makan & Kafe (Checked) -->
-                            <div>
-                                <input type="checkbox" id="fac5" class="d-none facility-toggle-input" name="facilities[]" value="Warung Makan & Kafe" checked>
-                                <label for="fac5" class="facility-toggle-label">
                                     <i class="bi bi-cup-hot-fill"></i> Warung Makan & Kafe
                                 </label>
                             </div>
 
-                            <!-- 6. Ramah Anak & Difabel (Checked) -->
+                            <!-- 5. Spot Foto & Selfie (Checked) -->
                             <div>
-                                <input type="checkbox" id="fac6" class="d-none facility-toggle-input" name="facilities[]" value="Ramah Anak & Difabel" checked>
+                                <input type="checkbox" id="fac5" class="d-none facility-toggle-input" name="facilities[]" value="Spot Foto" checked>
+                                <label for="fac5" class="facility-toggle-label">
+                                    <i class="bi bi-camera-fill"></i> Spot Foto & Selfie
+                                </label>
+                            </div>
+
+                            <!-- 6. Area Bermain Anak (Unchecked) -->
+                            <div>
+                                <input type="checkbox" id="fac6" class="d-none facility-toggle-input" name="facilities[]" value="Area Bermain">
                                 <label for="fac6" class="facility-toggle-label">
-                                    <i class="bi bi-person-wheelchair"></i> Ramah Anak & Difabel
+                                    <i class="bi bi-balloon-fill"></i> Area Bermain Anak
                                 </label>
                             </div>
 
-                            <!-- 7. Pembayaran QRIS Resmi (Checked) -->
+                            <!-- 7. Penginapan / Homestay (Unchecked) -->
                             <div>
-                                <input type="checkbox" id="fac7" class="d-none facility-toggle-input" name="facilities[]" value="Pembayaran QRIS Resmi" checked>
+                                <input type="checkbox" id="fac7" class="d-none facility-toggle-input" name="facilities[]" value="Penginapan">
                                 <label for="fac7" class="facility-toggle-label">
-                                    <i class="bi bi-qr-code-scan"></i> Pembayaran QRIS Resmi
+                                    <i class="bi bi-houses-fill"></i> Penginapan / Homestay
                                 </label>
                             </div>
 
-                            <!-- 8. Area Camping Ground (Unchecked) -->
+                            <!-- 8. Akses WiFi Gratis (Checked) -->
                             <div>
-                                <input type="checkbox" id="fac8" class="d-none facility-toggle-input" name="facilities[]" value="Area Camping Ground">
+                                <input type="checkbox" id="fac8" class="d-none facility-toggle-input" name="facilities[]" value="Wifi" checked>
                                 <label for="fac8" class="facility-toggle-label">
-                                    <i class="bi bi-tree-fill"></i> Area Camping Ground
-                                </label>
-                            </div>
-
-                            <!-- 9. Stasiun Pengisian Daya / Colokan (Unchecked) -->
-                            <div>
-                                <input type="checkbox" id="fac9" class="d-none facility-toggle-input" name="facilities[]" value="Stasiun Pengisian Daya / Colokan">
-                                <label for="fac9" class="facility-toggle-label">
-                                    <i class="bi bi-lightning-charge-fill"></i> Stasiun Pengisian Daya / Colokan
+                                    <i class="bi bi-wifi"></i> Akses WiFi Gratis
                                 </label>
                             </div>
                         </div>
@@ -650,9 +676,6 @@
                                 <i class="bi bi-arrow-left me-1"></i> Kembali
                             </button>
                             <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-end">
-                                <button type="button" class="btn btn-light border border-slate-200 rounded-pill px-4 py-2 fw-semibold text-secondary small" onclick="saveDraft(true)">
-                                    <i class="bi bi-bookmark me-1"></i> Simpan Draf
-                                </button>
                                 <button type="button" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small shadow-sm" onclick="goToStep(3)">
                                     Lanjutkan ke Langkah 3 <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -687,7 +710,7 @@
                                 </div>
                                 <div class="input-group rounded-3">
                                     <span class="input-group-text bg-light text-muted border-end-0" style="font-size: 0.88rem;"><i class="bi bi-file-earmark-check"></i></span>
-                                    <input type="text" class="form-control border-start-0" id="step3NibInput" name="business_nib" placeholder="13 Digit Angka NIB" value="1289000451234" maxlength="13" required style="font-size: 0.88rem;">
+                                    <input type="text" class="form-control border-start-0" id="step3NibInput" name="business_nib" placeholder="Contoh: 1289000451234 (13 Digit NIB)" maxlength="13" required style="font-size: 0.88rem;">
                                 </div>
                                 <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">Nomor legalitas resmi dari sistem OSS Kementerian Investasi / BKPM</small>
                             </div>
@@ -698,7 +721,7 @@
                                 </div>
                                 <div class="input-group rounded-3">
                                     <span class="input-group-text bg-light text-muted border-end-0" style="font-size: 0.88rem;"><i class="bi bi-credit-card-2-front"></i></span>
-                                    <input type="text" class="form-control border-start-0" id="step3NpwpInput" name="business_npwp" placeholder="16 Digit NPWP Usaha / Pribadi" value="08.123.456.7-521.000" required style="font-size: 0.88rem;">
+                                    <input type="text" class="form-control border-start-0" id="step3NpwpInput" name="business_npwp" placeholder="Contoh: 08.123.456.7-521.000 (16 Digit)" required style="font-size: 0.88rem;">
                                 </div>
                                 <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">NPWP badan usaha, koperasi, yayasan, atau penanggung jawab</small>
                             </div>
@@ -737,107 +760,80 @@
                         </div>
 
                         <p class="text-secondary small mb-3">
-                            Unggah berkas resmi beresolusi jelas untuk proses kurasi verifikasi lapangan oleh Dinporabudpar Banyumas (Maksimal 10MB per berkas):
+                            Unggah berkas resmi beresolusi jelas untuk proses kurasi verifikasi oleh Dinporabudpar Banyumas (Maksimal 10MB per berkas):
                         </p>
 
-                        <!-- Uploaded Documents List Cards -->
-                        <div class="row g-3 mb-4">
-                            <!-- Dokumen 1: NIB OSS -->
-                            <div class="col-12" id="docItem1">
-                                <div class="uploaded-file-card d-flex align-items-center justify-content-between p-3">
-                                    <div class="d-flex align-items-center gap-3 min-w-0">
-                                        <div class="bg-danger bg-opacity-10 text-danger rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
-                                            <i class="bi bi-file-earmark-pdf-fill fs-4"></i>
+                        <!-- Uploaded Documents Cards (Sesuai Kolom Backend: file_nib & file_supporting) -->
+                        <div class="row g-3 mb-5">
+                            <!-- 1. Berkas NIB OSS (file_nib) -->
+                            <div class="col-md-6">
+                                <div class="card border border-light-subtle rounded-4 p-3 h-100 bg-white">
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="bi bi-file-earmark-pdf text-danger fs-4"></i>
+                                            <strong class="text-navy small">Scan NIB OSS-RBA <span class="text-danger">*</span></strong>
                                         </div>
-                                        <div class="min-w-0">
-                                            <div class="d-flex align-items-center gap-2">
-                                                <strong class="text-navy text-truncate small">Scan NIB OSS-RBA Resmi (KBLI 93293)</strong>
-                                                <span class="badge bg-danger bg-opacity-10 text-danger fw-bold" style="font-size: 0.65rem;">WAJIB</span>
-                                            </div>
-                                            <span class="text-muted d-block small" style="font-size: 0.73rem;">NIB_OSS_HutanPinusLimpakuwus_2024.pdf &bull; 1.4 MB</span>
-                                        </div>
+                                        <span class="badge bg-danger bg-opacity-10 text-danger fw-bold" style="font-size: 0.65rem;">WAJIB</span>
                                     </div>
-                                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                                        <span class="badge bg-success bg-opacity-10 text-success fw-semibold px-2 py-1 d-none d-sm-inline-flex align-items-center gap-1" style="font-size: 0.72rem;">
-                                            <i class="bi bi-check-circle-fill"></i> Terunggah
-                                        </span>
-                                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="alert('Pratinjau berkas NIB: Berkas resmi OSS-RBA valid.')">
-                                            <i class="bi bi-eye me-1"></i> Lihat
-                                        </button>
-                                        <button type="button" class="btn btn-link text-muted p-1 hover-danger" onclick="document.getElementById('docItem1').remove();" title="Hapus dokumen">
-                                            <i class="bi bi-trash3"></i>
-                                        </button>
+                                    <p class="text-muted small mb-3" style="font-size: 0.73rem;">Dokumen NIB OSS resmi izin berusaha (PDF, JPG, atau PNG)</p>
+                                    
+                                    <div class="upload-dropzone p-3 text-center rounded-3 position-relative" id="dropzoneNib" style="cursor: pointer;" onclick="document.getElementById('inputUploadNib').click();">
+                                        <input type="file" id="inputUploadNib" name="file_nib" class="d-none" accept=".pdf, image/png, image/jpeg" onchange="handleNibFile(this)">
+                                        <div id="nibFilePlaceholder">
+                                            <i class="bi bi-cloud-arrow-up text-danger fs-3 mb-1 d-block"></i>
+                                            <span class="text-navy fw-semibold small d-block" style="font-size: 0.82rem;">Klik untuk Pilih Berkas NIB</span>
+                                            <span class="text-muted d-block" style="font-size: 0.7rem;">PDF / JPG / PNG (Maks 10MB)</span>
+                                        </div>
+                                        <div id="nibFileInfo" class="d-none text-start p-2 rounded-2 bg-light border border-light-subtle">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                                    <i class="bi bi-file-earmark-check-fill text-success fs-5"></i>
+                                                    <div class="min-w-0">
+                                                        <strong class="text-navy small d-block text-truncate" id="nibFileName">dokumen.pdf</strong>
+                                                        <span class="text-muted small" style="font-size: 0.7rem;" id="nibFileSize">1.2 MB</span>
+                                                    </div>
+                                                </div>
+                                                <button type="button" class="btn btn-sm btn-link text-danger p-0 ms-2" onclick="clearNibFile(event)" title="Hapus berkas"><i class="bi bi-x-circle-fill"></i></button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Dokumen 2: KTP Penanggung Jawab -->
-                            <div class="col-12" id="docItem2">
-                                <div class="uploaded-file-card d-flex align-items-center justify-content-between p-3">
-                                    <div class="d-flex align-items-center gap-3 min-w-0">
-                                        <div class="bg-primary bg-opacity-10 text-primary rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
-                                            <i class="bi bi-person-vcard-fill fs-4"></i>
+                            <!-- 2. Dokumen Izin Pendukung / PKS (file_supporting) -->
+                            <div class="col-md-6">
+                                <div class="card border border-light-subtle rounded-4 p-3 h-100 bg-white">
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="bi bi-file-earmark-text text-primary fs-4"></i>
+                                            <strong class="text-navy small">Dokumen Izin / PKS Lahan</strong>
                                         </div>
-                                        <div class="min-w-0">
-                                            <div class="d-flex align-items-center gap-2">
-                                                <strong class="text-navy text-truncate small">Foto / Scan KTP Penanggung Jawab</strong>
-                                                <span class="badge bg-danger bg-opacity-10 text-danger fw-bold" style="font-size: 0.65rem;">WAJIB</span>
-                                            </div>
-                                            <span class="text-muted d-block small" style="font-size: 0.73rem;">KTP_PenanggungJawab_RizkoAfryan.jpg &bull; 850 KB</span>
-                                        </div>
+                                        <span class="badge bg-secondary bg-opacity-10 text-secondary fw-bold" style="font-size: 0.65rem;">PENDUKUNG</span>
                                     </div>
-                                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                                        <span class="badge bg-success bg-opacity-10 text-success fw-semibold px-2 py-1 d-none d-sm-inline-flex align-items-center gap-1" style="font-size: 0.72rem;">
-                                            <i class="bi bi-check-circle-fill"></i> Terunggah
-                                        </span>
-                                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="alert('Pratinjau KTP Penanggung Jawab: Identitas sesuai NIK 3302198765430001.')">
-                                            <i class="bi bi-eye me-1"></i> Lihat
-                                        </button>
-                                        <button type="button" class="btn btn-link text-muted p-1 hover-danger" onclick="document.getElementById('docItem2').remove();" title="Hapus dokumen">
-                                            <i class="bi bi-trash3"></i>
-                                        </button>
+                                    <p class="text-muted small mb-3" style="font-size: 0.73rem;">Surat izin kerjasama Perhutani, SK Desa, atau SPPL (PDF/JPG/PNG)</p>
+                                    
+                                    <div class="upload-dropzone p-3 text-center rounded-3 position-relative" id="dropzoneSupporting" style="cursor: pointer;" onclick="document.getElementById('inputUploadSupporting').click();">
+                                        <input type="file" id="inputUploadSupporting" name="file_supporting" class="d-none" accept=".pdf, image/png, image/jpeg" onchange="handleSupportingFile(this)">
+                                        <div id="supportingFilePlaceholder">
+                                            <i class="bi bi-cloud-arrow-up text-primary fs-3 mb-1 d-block"></i>
+                                            <span class="text-navy fw-semibold small d-block" style="font-size: 0.82rem;">Klik untuk Pilih Berkas Pendukung</span>
+                                            <span class="text-muted d-block" style="font-size: 0.7rem;">PDF / JPG / PNG (Maks 10MB)</span>
+                                        </div>
+                                        <div id="supportingFileInfo" class="d-none text-start p-2 rounded-2 bg-light border border-light-subtle">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                                    <i class="bi bi-file-earmark-check-fill text-primary fs-5"></i>
+                                                    <div class="min-w-0">
+                                                        <strong class="text-navy small d-block text-truncate" id="supportingFileName">dokumen.pdf</strong>
+                                                        <span class="text-muted small" style="font-size: 0.7rem;" id="supportingFileSize">850 KB</span>
+                                                    </div>
+                                                </div>
+                                                <button type="button" class="btn btn-sm btn-link text-danger p-0 ms-2" onclick="clearSupportingFile(event)" title="Hapus berkas"><i class="bi bi-x-circle-fill"></i></button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Dokumen 3: SK POKDARWIS / Rekomendasi Desa -->
-                            <div class="col-12" id="docItem3">
-                                <div class="uploaded-file-card d-flex align-items-center justify-content-between p-3">
-                                    <div class="d-flex align-items-center gap-3 min-w-0">
-                                        <div class="bg-success bg-opacity-10 text-success rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
-                                            <i class="bi bi-award-fill fs-4"></i>
-                                        </div>
-                                        <div class="min-w-0">
-                                            <div class="d-flex align-items-center gap-2">
-                                                <strong class="text-navy text-truncate small">SK POKDARWIS / Surat Perjanjian Kerjasama Lahan (PKS)</strong>
-                                                <span class="badge bg-success bg-opacity-10 text-success fw-bold" style="font-size: 0.65rem;">TERSEDIA</span>
-                                            </div>
-                                            <span class="text-muted d-block small" style="font-size: 0.73rem;">SK_Desa_Rekomendasi_POKDARWIS_2024.pdf &bull; 2.1 MB</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                                        <span class="badge bg-success bg-opacity-10 text-success fw-semibold px-2 py-1 d-none d-sm-inline-flex align-items-center gap-1" style="font-size: 0.72rem;">
-                                            <i class="bi bi-check-circle-fill"></i> Terunggah
-                                        </span>
-                                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="alert('Pratinjau SK Rekomendasi: Surat Izin Pengelolaan Wilayah Wisata Limpakuwus terlampir.')">
-                                            <i class="bi bi-eye me-1"></i> Lihat
-                                        </button>
-                                        <button type="button" class="btn btn-link text-muted p-1 hover-danger" onclick="document.getElementById('docItem3').remove();" title="Hapus dokumen">
-                                            <i class="bi bi-trash3"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Optional Upload Dropzone -->
-                        <div class="upload-dropzone p-3 p-md-4 text-center mb-5" onclick="document.getElementById('inputUploadDocTambahan').click();">
-                            <input type="file" id="inputUploadDocTambahan" class="d-none" multiple accept=".pdf, image/png, image/jpeg">
-                            <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
-                                <i class="bi bi-file-earmark-arrow-up text-success fs-5"></i>
-                                <span class="fw-semibold text-navy small">Unggah Berkas Pendukung Tambahan Lainnya (Opsional)</span>
-                            </div>
-                            <small class="text-muted" style="font-size: 0.75rem;">Format PDF/JPG/PNG maksimal 10MB per file (Contoh: Polis Asuransi Pengunjung, Dokumen SPPL, dsb)</small>
                         </div>
 
                         <!-- ============================================== -->
@@ -873,11 +869,11 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-bold text-navy small mb-2">Nomor Rekening <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="step3RekeningNo" name="bank_account_number" placeholder="Contoh: 100239482819" value="1002-3948-2819" required style="font-size: 0.88rem;">
+                                <input type="text" class="form-control rounded-3" id="step3RekeningNo" name="bank_account_number" placeholder="Contoh: 100239482819" required style="font-size: 0.88rem;">
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-bold text-navy small mb-2">Nama Pemilik Rekening <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="step3RekeningName" name="bank_account_holder" placeholder="Sesuai buku rekening" value="Hutan Pinus Limpakuwus Baturraden" required style="font-size: 0.88rem;">
+                                <input type="text" class="form-control rounded-3" id="step3RekeningName" name="bank_account_holder" placeholder="Contoh: Sesuai nama di buku tabungan" required style="font-size: 0.88rem;">
                             </div>
                         </div>
 
@@ -887,9 +883,6 @@
                                 <i class="bi bi-arrow-left me-1"></i> Kembali
                             </button>
                             <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-end">
-                                <button type="button" class="btn btn-light border border-slate-200 rounded-pill px-4 py-2 fw-semibold text-secondary small" onclick="saveDraft(true)">
-                                    <i class="bi bi-bookmark me-1"></i> Simpan Draf
-                                </button>
                                 <button type="button" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small shadow-sm" onclick="goToStep(4)">
                                     Lanjutkan ke Langkah 4 <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
@@ -931,19 +924,19 @@
                                     <div class="row g-2 small text-secondary">
                                         <div class="col-sm-6">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">NAMA LENGKAP PENANGGUNG JAWAB:</span>
-                                            <strong class="text-navy fs-6" id="revOwnerName">Rizko Afryan Santoso</strong>
+                                            <strong class="text-navy fs-6" id="revOwnerName">(Belum diisi)</strong>
                                         </div>
                                         <div class="col-sm-6">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">NOMOR INDUK KEPENDUDUKAN (NIK):</span>
-                                            <strong class="text-navy fs-6" id="revOwnerNik">3302198765430001</strong>
+                                            <strong class="text-navy fs-6" id="revOwnerNik">(Belum diisi)</strong>
                                         </div>
                                         <div class="col-sm-6 mt-3">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">ENTITAS & JABATAN:</span>
-                                            <span class="text-navy fw-semibold" id="revEntity">Perorangan &bull; Ketua Tim Pengelola</span>
+                                            <span class="text-navy fw-semibold" id="revEntity">Perorangan &bull; Pengelola</span>
                                         </div>
                                         <div class="col-sm-6 mt-3">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">WHATSAPP & EMAIL TERVERIFIKASI:</span>
-                                            <span class="text-navy fw-semibold" id="revContact">+62 813-9090-4421 &bull; mitra@dokemas.banyumaskab.go.id</span>
+                                            <span class="text-navy fw-semibold" id="revContact">(Belum diisi)</span>
                                         </div>
                                     </div>
                                 </div>
@@ -955,7 +948,7 @@
                                     <div class="d-flex align-items-center justify-content-between mb-3 border-bottom border-light-subtle pb-2">
                                         <div class="d-flex align-items-center gap-2">
                                             <i class="bi bi-geo-alt-fill text-success fs-5"></i>
-                                            <strong class="text-navy small">Detail Destinasi & Fasilitas</strong>
+                                            <strong class="text-navy small">Detail Destinasi, Lokasi & Fasilitas</strong>
                                         </div>
                                         <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 py-1" onclick="goToStep(2)">
                                             <i class="bi bi-pencil-square me-1"></i> Ubah
@@ -964,30 +957,44 @@
                                     <div class="row g-2 small text-secondary">
                                         <div class="col-sm-6">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">NAMA DESTINASI / USAHA:</span>
-                                            <strong class="text-navy fs-6" id="revDestName">Hutan Pinus Limpakuwus Baturraden</strong>
+                                            <strong class="text-navy fs-6" id="revDestName">(Belum diisi)</strong>
                                         </div>
                                         <div class="col-sm-6">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">KATEGORI & HARGA TIKET / SEWA:</span>
-                                            <span class="badge bg-success bg-opacity-10 text-success fw-bold me-1" id="revCategory">Wisata Alam & Pegunungan</span>
-                                            <strong class="text-navy" id="revPrice">Rp 15.000 (tiket)</strong>
+                                            <span class="badge bg-success bg-opacity-10 text-success fw-bold me-1" id="revCategory">(Belum dipilih)</span>
+                                            <strong class="text-navy" id="revPrice">Gratis / Belum diatur</strong>
                                         </div>
                                         <div class="col-sm-6 mt-3">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">JAM OPERASIONAL:</span>
-                                            <span class="text-navy fw-semibold" id="revHours">08:00 - 17:00 WIB (Setiap Hari)</span>
+                                            <span class="text-navy fw-semibold" id="revHours">08:00 - 17:00 WIB</span>
                                         </div>
                                         <div class="col-sm-6 mt-3">
-                                            <span class="text-muted d-block" style="font-size: 0.72rem;">KECAMATAN & TITIK GOOGLE MAPS:</span>
-                                            <span class="text-navy fw-semibold" id="revLocation">Baturraden, Kab. Banyumas &bull; Terhubung Maps</span>
+                                            <span class="text-muted d-block" style="font-size: 0.72rem;">KECAMATAN & TITIK MAPS:</span>
+                                            <span class="text-navy fw-semibold" id="revLocation">Banyumas &bull; Terhubung Maps</span>
+                                        </div>
+                                        <div class="col-sm-6 mt-3">
+                                            <span class="text-muted d-block" style="font-size: 0.72rem;">TITIK KOORDINAT GPS:</span>
+                                            <span class="text-navy fw-semibold" id="revCoordinates">Belum diisi</span>
+                                        </div>
+                                        <div class="col-sm-6 mt-3">
+                                            <span class="text-muted d-block" style="font-size: 0.72rem;">KONTAK CS / KANTOR:</span>
+                                            <span class="text-navy fw-semibold" id="revCsPhone">(Belum diisi)</span>
                                         </div>
                                         <div class="col-12 mt-3">
-                                            <span class="text-muted d-block mb-1" style="font-size: 0.72rem;">FASILITAS UTAMA AKTIF:</span>
+                                            <span class="text-muted d-block" style="font-size: 0.72rem;">ALAMAT LENGKAP & RUTE JALAN:</span>
+                                            <span class="text-navy fw-semibold" id="revAddressFull">(Belum diisi)</span>
+                                            <small class="text-muted d-block mt-1" id="revDirections"></small>
+                                        </div>
+                                        <div class="col-12 mt-3">
+                                            <span class="text-muted d-block mb-1" style="font-size: 0.72rem;">FASILITAS UTAMA AKTIF (RESMI DINPORABUDPAR):</span>
                                             <div class="d-flex flex-wrap gap-1" id="revFacilitiesList">
-                                                <span class="badge bg-white text-navy border border-light-subtle rounded-pill px-2 py-1"><i class="bi bi-p-circle-fill text-success me-1"></i> Parkir Luas</span>
-                                                <span class="badge bg-white text-navy border border-light-subtle rounded-pill px-2 py-1"><i class="bi bi-moon-stars-fill text-success me-1"></i> Mushola</span>
-                                                <span class="badge bg-white text-navy border border-light-subtle rounded-pill px-2 py-1"><i class="bi bi-droplet-fill text-success me-1"></i> Toilet Bersih</span>
-                                                <span class="badge bg-white text-navy border border-light-subtle rounded-pill px-2 py-1"><i class="bi bi-wifi text-success me-1"></i> WiFi Gratis</span>
-                                                <span class="badge bg-white text-navy border border-light-subtle rounded-pill px-2 py-1"><i class="bi bi-cup-hot-fill text-success me-1"></i> Warung Makan</span>
-                                                <span class="badge bg-white text-navy border border-light-subtle rounded-pill px-2 py-1"><i class="bi bi-qr-code-scan text-success me-1"></i> QRIS Resmi</span>
+                                                <span class="text-muted small">Belum ada fasilitas yang dipilih</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 mt-3" id="revPhotosSection">
+                                            <span class="text-muted d-block mb-1" style="font-size: 0.72rem;">FOTO DESTINASI TERLAMPIR:</span>
+                                            <div class="d-flex flex-wrap align-items-center gap-2" id="revPhotosList">
+                                                <span class="text-muted small"><i class="bi bi-info-circle me-1"></i> Foto representatif Banyumas</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1009,26 +1016,24 @@
                                     <div class="row g-2 small text-secondary">
                                         <div class="col-sm-6">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">NOMOR INDUK BERUSAHA (NIB OSS):</span>
-                                            <strong class="text-navy" id="revNib">1289000451234 (KBLI 93293)</strong>
+                                            <strong class="text-navy" id="revNib">(Belum diisi)</strong>
                                         </div>
                                         <div class="col-sm-6">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">NPWP RESMI:</span>
-                                            <strong class="text-navy" id="revNpwp">08.123.456.7-521.000</strong>
+                                            <strong class="text-navy" id="revNpwp">(Belum diisi)</strong>
                                         </div>
                                         <div class="col-sm-6 mt-3">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">STATUS LAHAN & IZIN:</span>
-                                            <span class="text-navy fw-semibold" id="revLahan">Kerjasama Perhutani (PKS KPH) & SPPL</span>
+                                            <span class="text-navy fw-semibold" id="revLahan">(Belum dipilih)</span>
                                         </div>
                                         <div class="col-sm-6 mt-3">
                                             <span class="text-muted d-block" style="font-size: 0.72rem;">REKENING OPERASIONAL USAHA:</span>
-                                            <span class="text-navy fw-semibold" id="revBank">Bank Jateng &bull; 1002-3948-2819 an. Hutan Pinus Limpakuwus</span>
+                                            <span class="text-navy fw-semibold" id="revBank">(Belum diisi)</span>
                                         </div>
                                         <div class="col-12 mt-3">
-                                            <span class="text-muted d-block mb-1" style="font-size: 0.72rem;">BERKAS RESMI TERLAMPIR:</span>
-                                            <div class="d-flex flex-wrap gap-2">
-                                                <span class="badge bg-white text-navy border border-light-subtle px-2 py-1"><i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> Scan NIB OSS (1.4 MB)</span>
-                                                <span class="badge bg-white text-navy border border-light-subtle px-2 py-1"><i class="bi bi-person-vcard-fill text-primary me-1"></i> Scan KTP (850 KB)</span>
-                                                <span class="badge bg-white text-navy border border-light-subtle px-2 py-1"><i class="bi bi-award-fill text-success me-1"></i> SK POKDARWIS / PKS (2.1 MB)</span>
+                                            <span class="text-muted d-block mb-1" style="font-size: 0.72rem;">BERKAS RESMI PERSYARATAN:</span>
+                                            <div class="d-flex flex-wrap gap-2" id="revDocsList">
+                                                <span class="badge bg-white text-navy border border-light-subtle px-2 py-1"><i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> Scan NIB OSS</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1074,7 +1079,7 @@
                             <div class="row g-3 align-items-center">
                                 <div class="col-md-7">
                                     <span class="text-uppercase text-success fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">PERNYATAAN ELEKTRONIK PENANGGUNG JAWAB</span>
-                                    <h6 class="fw-bold text-navy mb-1" id="sigNameDisplay">Rizko Afryan Santoso</h6>
+                                    <h6 class="fw-bold text-navy mb-1" id="sigNameDisplay">Calon Pengelola Mitra</h6>
                                     <small class="text-muted d-block" style="font-size: 0.75rem;">Disahkan secara elektronik melalui verifikasi WhatsApp aktif pada tanggal <span id="sigDateDisplay">{{ date('d F Y') }}</span></small>
                                 </div>
                                 <div class="col-md-5 text-md-end">
@@ -1091,10 +1096,7 @@
                                 <i class="bi bi-arrow-left me-1"></i> Kembali
                             </button>
                             <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-end">
-                                <button type="button" class="btn btn-light border border-slate-200 rounded-pill px-4 py-2 fw-semibold text-secondary small" onclick="saveDraft(true)">
-                                    <i class="bi bi-bookmark me-1"></i> Simpan Draf
-                                </button>
-                                <button type="button" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small shadow-sm" onclick="submitPendaftaranMitra()">
+                                <button type="button" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small shadow-sm" onclick="submitPendaftaranMitra()" id="btnSubmitPendaftaran">
                                     <i class="bi bi-check2-circle me-1"></i> Kirim Pendaftaran
                                 </button>
                             </div>
@@ -1124,7 +1126,7 @@
                 </div>
                 <h4 class="fw-bold mb-2">Pendaftaran Mitra Berhasil Dikirim!</h4>
                 <p class="text-white-50 small mb-0 mx-auto" style="max-width: 520px; line-height: 1.6;">
-                    Data profil destinasi dan berkas legalitas Anda telah berhasil kami terima dalam sistem resmi Dinporabudpar Kabupaten Banyumas.
+                    Data profil destinasi dan berkas legalitas Anda telah berhasil kami simpan ke database dan masuk dalam antrean sistem resmi Dinporabudpar Kabupaten Banyumas.
                 </p>
             </div>
 
@@ -1134,11 +1136,11 @@
                     <div class="row g-2 align-items-center text-center text-sm-start">
                         <div class="col-sm-6">
                             <span class="text-muted d-block" style="font-size: 0.72rem;">KODE PENDAFTARAN RESMI:</span>
-                            <span class="fw-bold text-navy fs-5" style="letter-spacing: 1px;">REG-DKM-2026-08849</span>
+                            <span class="fw-bold text-navy fs-5" id="resRegistrationCode" style="letter-spacing: 1px;">REG-DKM-2026-08849</span>
                         </div>
                         <div class="col-sm-6 text-sm-end">
                             <span class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-2 rounded-pill" style="font-size: 0.78rem;">
-                                <i class="bi bi-hourglass-split me-1"></i> Menunggu Kurasi (1x24 Jam)
+                                <i class="bi bi-database-check me-1"></i> Tersimpan di Database
                             </span>
                         </div>
                     </div>
@@ -1149,7 +1151,7 @@
                     <div>
                         <strong class="text-navy d-block small mb-1">Notifikasi Status Otomatis via WhatsApp</strong>
                         <p class="text-secondary small mb-0" style="line-height: 1.45;">
-                            Kode akses portal mitra dan hasil kurasi kelayakan destinasi akan dikirimkan langsung ke nomor WhatsApp <strong class="text-navy">+62 813-9090-4421</strong>.
+                            Kode akses portal mitra dan hasil kurasi kelayakan destinasi akan dikirimkan langsung ke nomor WhatsApp <strong class="text-navy" id="resWhatsAppNumber">+62 813-9090-4421</strong>.
                         </p>
                     </div>
                 </div>
@@ -1159,7 +1161,7 @@
                     <div>
                         <strong class="text-navy d-block small mb-1">Publikasi Katalog & Promosi Resmi DOKEMAS</strong>
                         <p class="text-secondary small mb-0" style="line-height: 1.45;">
-                            Setelah terverifikasi, destinasi Anda akan otomatis terbit di katalog publik DOKEMAS dan dipromosikan ke seluruh calon wisatawan Banyumas.
+                            Setelah terverifikasi, destinasi Anda otomatis terbit di katalog publik DOKEMAS dan dipromosikan ke seluruh calon wisatawan Banyumas.
                         </p>
                     </div>
                 </div>
@@ -1170,9 +1172,14 @@
                 <button type="button" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold small w-100 w-sm-auto" onclick="window.print()">
                     <i class="bi bi-download me-1"></i> Unduh Tanda Terima (PDF)
                 </button>
-                <a href="{{ route('home') }}" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small w-100 w-sm-auto text-decoration-none">
-                    Kembali ke Halaman Utama <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex flex-column flex-sm-row gap-2 w-100 w-sm-auto">
+                    <a id="btnLihatDestinasi" href="{{ route('home') }}" target="_blank" class="btn btn-outline-success rounded-pill px-4 py-2 fw-semibold small text-decoration-none text-center">
+                        <i class="bi bi-eye me-1"></i> Halaman Utama
+                    </a>
+                    <a id="btnBukaDashboard" href="{{ route('mitra.dashboard') }}" class="btn btn-green rounded-pill px-4 py-2 fw-bold text-white small text-decoration-none text-center">
+                        Buka Dashboard Mitra <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -1297,59 +1304,360 @@
         url.searchParams.set('step', stepNum);
         window.history.pushState({}, '', url);
 
-        // Simpan otomatis ke draf lokal setiap navigasi langkah
-        saveDraft(false);
-
         // Scroll halus ke atas formulir
         window.scrollTo({ top: 120, behavior: 'smooth' });
     }
 
+    // Helper toggle 24 jam nonstop
+    function toggle24Hours(el) {
+        const input = document.getElementById('inputJamOperasional');
+        if (!input) return;
+        if (el.checked) {
+            input.value = '00:00 - 24:00 WIB (Buka 24 Jam Nonstop)';
+            input.readOnly = true;
+        } else {
+            input.value = '';
+            input.readOnly = false;
+            input.placeholder = 'Contoh: 08:00 - 17:00 WIB (Setiap Hari)';
+        }
+        syncReviewData();
+    }
+
+    // Helper salin nomor WhatsApp pemilik ke kontak CS resmi
+    function copyOwnerPhoneToCs() {
+        const ownerPhone = document.getElementById('step1PhoneInput');
+        const csPhone = document.getElementById('inputCsPhone');
+        if (ownerPhone && csPhone) {
+            csPhone.value = ownerPhone.value;
+            syncReviewData();
+        }
+    }
+
+    // Handler upload berkas Scan NIB OSS
+    function handleNibFile(input) {
+        const placeholder = document.getElementById('nibFilePlaceholder');
+        const info = document.getElementById('nibFileInfo');
+        const nameEl = document.getElementById('nibFileName');
+        const sizeEl = document.getElementById('nibFileSize');
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            if (placeholder) placeholder.classList.add('d-none');
+            if (info) info.classList.remove('d-none');
+            if (nameEl) nameEl.innerText = file.name;
+            if (sizeEl) sizeEl.innerText = formatFileSize(file.size);
+            const dropzone = document.getElementById('dropzoneNib');
+            if (dropzone) dropzone.classList.add('border-success', 'bg-success', 'bg-opacity-10');
+        }
+        syncReviewData();
+    }
+
+    function clearNibFile(e) {
+        if (e) e.stopPropagation();
+        const input = document.getElementById('inputUploadNib');
+        if (input) input.value = '';
+        const placeholder = document.getElementById('nibFilePlaceholder');
+        const info = document.getElementById('nibFileInfo');
+        if (placeholder) placeholder.classList.remove('d-none');
+        if (info) info.classList.add('d-none');
+        const dropzone = document.getElementById('dropzoneNib');
+        if (dropzone) dropzone.classList.remove('border-success', 'bg-success', 'bg-opacity-10');
+        syncReviewData();
+    }
+
+    // Handler upload berkas Dokumen Izin Pendukung / PKS Lahan
+    function handleSupportingFile(input) {
+        const placeholder = document.getElementById('supportingFilePlaceholder');
+        const info = document.getElementById('supportingFileInfo');
+        const nameEl = document.getElementById('supportingFileName');
+        const sizeEl = document.getElementById('supportingFileSize');
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            if (placeholder) placeholder.classList.add('d-none');
+            if (info) info.classList.remove('d-none');
+            if (nameEl) nameEl.innerText = file.name;
+            if (sizeEl) sizeEl.innerText = formatFileSize(file.size);
+            const dropzone = document.getElementById('dropzoneSupporting');
+            if (dropzone) dropzone.classList.add('border-primary', 'bg-primary', 'bg-opacity-10');
+        }
+        syncReviewData();
+    }
+
+    function clearSupportingFile(e) {
+        if (e) e.stopPropagation();
+        const input = document.getElementById('inputUploadSupporting');
+        if (input) input.value = '';
+        const placeholder = document.getElementById('supportingFilePlaceholder');
+        const info = document.getElementById('supportingFileInfo');
+        if (placeholder) placeholder.classList.remove('d-none');
+        if (info) info.classList.add('d-none');
+        const dropzone = document.getElementById('dropzoneSupporting');
+        if (dropzone) dropzone.classList.remove('border-primary', 'bg-primary', 'bg-opacity-10');
+        syncReviewData();
+    }
+
     // Sinkronisasi data formulir ke kartu ringkasan review langkah 4
     function syncReviewData() {
+        const form = document.getElementById('formOnboardingMitra');
+
         // 1. Data Akun
-        const ownerName = document.getElementById('ownerNameInput')?.value || 'Rizko Afryan Santoso';
-        const ownerNik = document.getElementById('ownerNikInput')?.value || '3302198765430001';
-        const ownerPhone = document.getElementById('step1PhoneInput')?.value || '813-9090-4421';
-        const ownerEmail = document.querySelector('input[name="owner_email"]')?.value || 'mitra@dokemas.banyumaskab.go.id';
-        const entityType = document.querySelector('select[name="entity_type"]')?.selectedOptions[0]?.text || 'Perorangan';
-        const ownerPos = document.querySelector('input[name="owner_position"]')?.value || 'Ketua Tim Pengelola';
+        const ownerName = document.getElementById('ownerNameInput')?.value || form?.querySelector('input[name="owner_name"]')?.value || '(Belum diisi)';
+        const ownerNik = document.getElementById('ownerNikInput')?.value || form?.querySelector('input[name="owner_nik"]')?.value || '(Belum diisi)';
+        const ownerPhone = document.getElementById('step1PhoneInput')?.value || form?.querySelector('input[name="owner_phone"]')?.value || '(Belum diisi)';
+        const ownerEmail = document.getElementById('ownerEmailInput')?.value || form?.querySelector('input[name="owner_email"]')?.value || '(Belum diisi)';
+        const entityType = document.getElementById('entityTypeSelect')?.selectedOptions[0]?.text || form?.querySelector('select[name="entity_type"]')?.selectedOptions[0]?.text || 'Perorangan';
+        const ownerPos = document.getElementById('ownerPositionInput')?.value || form?.querySelector('input[name="owner_position"]')?.value || 'Pengelola';
 
         if (document.getElementById('revOwnerName')) document.getElementById('revOwnerName').innerText = ownerName;
         if (document.getElementById('revOwnerNik')) document.getElementById('revOwnerNik').innerText = ownerNik;
         if (document.getElementById('revEntity')) document.getElementById('revEntity').innerText = `${entityType} • ${ownerPos}`;
         if (document.getElementById('revContact')) document.getElementById('revContact').innerText = `+62 ${ownerPhone} • ${ownerEmail}`;
-        if (document.getElementById('sigNameDisplay')) document.getElementById('sigNameDisplay').innerText = ownerName;
+        if (document.getElementById('sigNameDisplay')) document.getElementById('sigNameDisplay').innerText = (ownerName && ownerName !== '(Belum diisi)') ? ownerName : 'Calon Pengelola Mitra';
 
         // 2. Data Tempat & Fasilitas
-        const destName = document.querySelector('input[name="name"]')?.value || 'Hutan Pinus Limpakuwus Baturraden';
-        const catSelect = document.querySelector('select[name="category_id"]');
-        const catName = catSelect?.selectedOptions[0]?.text || 'Wisata Alam & Pegunungan';
-        const priceRange = document.querySelector('input[name="price_range"]')?.value || '15.000 (tiket)';
-        const openHours = document.querySelector('input[name="open_hours"]')?.value || '08:00 - 17:00 WIB (Setiap Hari)';
-        const subdistrict = document.querySelector('select[name="subdistrict"]')?.value || 'Baturraden';
+        const destName = document.getElementById('destNameInput')?.value || form?.querySelector('input[name="name"]')?.value || '(Belum diisi)';
+        const catSelect = document.getElementById('categorySelect') || form?.querySelector('select[name="category_id"]');
+        const catName = (catSelect && catSelect.selectedIndex > 0) ? catSelect.selectedOptions[0]?.text : 'Belum dipilih';
+        const priceInput = document.getElementById('priceRangeInput') || form?.querySelector('input[name="price_range"]');
+        const priceVal = priceInput?.value;
+        const priceRange = priceVal ? (priceVal.startsWith('Rp') ? priceVal : `Rp ${priceVal}`) : 'Gratis / Belum diatur';
+        const openHours = document.getElementById('inputJamOperasional')?.value || form?.querySelector('input[name="open_hours"]')?.value || '08:00 - 17:00 WIB (Setiap Hari)';
+        const subdistrictSelect = document.getElementById('inputSubdistrict') || form?.querySelector('select[name="subdistrict"]');
+        const subdistrict = (subdistrictSelect && subdistrictSelect.value) ? subdistrictSelect.value : 'Banyumas';
+
+        const latVal = document.getElementById('inputLatitude')?.value;
+        const lngVal = document.getElementById('inputLongitude')?.value;
+        const coordinatesText = (latVal && lngVal) ? `${latVal}, ${lngVal}` : (latVal || lngVal ? `${latVal || lngVal}` : 'Belum diisi');
+
+        const csPhoneVal = document.getElementById('inputCsPhone')?.value || '';
+        const officePhoneVal = document.getElementById('inputOfficePhone')?.value || '';
+        let contactCsText = csPhoneVal ? `CS: +62 ${csPhoneVal}` : '(Belum diisi)';
+        if (officePhoneVal) contactCsText += ` • Kantor: ${officePhoneVal}`;
+
+        const addressFull = document.getElementById('inputAddressFull')?.value || '(Belum diisi)';
+        const accessDirections = document.getElementById('inputAccessDirections')?.value || '';
 
         if (document.getElementById('revDestName')) document.getElementById('revDestName').innerText = destName;
         if (document.getElementById('revCategory')) document.getElementById('revCategory').innerText = catName;
-        if (document.getElementById('revPrice')) document.getElementById('revPrice').innerText = `Rp ${priceRange}`;
+        if (document.getElementById('revPrice')) document.getElementById('revPrice').innerText = priceRange;
         if (document.getElementById('revHours')) document.getElementById('revHours').innerText = openHours;
         if (document.getElementById('revLocation')) document.getElementById('revLocation').innerText = `${subdistrict}, Kab. Banyumas • Terhubung Maps`;
+        if (document.getElementById('revCoordinates')) document.getElementById('revCoordinates').innerText = coordinatesText;
+        if (document.getElementById('revCsPhone')) document.getElementById('revCsPhone').innerText = contactCsText;
+        if (document.getElementById('revAddressFull')) document.getElementById('revAddressFull').innerText = addressFull;
+        if (document.getElementById('revDirections')) {
+            document.getElementById('revDirections').innerText = accessDirections ? `Rute: ${accessDirections}` : '';
+        }
+
+        // 8 Fasilitas Resmi Dinporabudpar
+        const facilityIconMap = {
+            'Parkir': 'bi-p-circle-fill',
+            'Toilet': 'bi-droplet-fill',
+            'Musholla': 'bi-moon-stars-fill',
+            'Warung Makan': 'bi-cup-hot-fill',
+            'Spot Foto': 'bi-camera-fill',
+            'Area Bermain': 'bi-balloon-fill',
+            'Penginapan': 'bi-houses-fill',
+            'Wifi': 'bi-wifi'
+        };
+        const checkedFacilities = Array.from(document.querySelectorAll('input[name="facilities[]"]:checked')).map(el => el.value);
+        const facContainer = document.getElementById('revFacilitiesList');
+        if (facContainer) {
+            if (checkedFacilities.length > 0) {
+                facContainer.innerHTML = '';
+                checkedFacilities.forEach(f => {
+                    const icon = facilityIconMap[f] || 'bi-check-circle-fill';
+                    const span = document.createElement('span');
+                    span.className = 'badge bg-white text-navy border border-light-subtle rounded-pill px-2 py-1';
+                    span.innerHTML = `<i class="bi ${icon} text-success me-1"></i> ${f}`;
+                    facContainer.appendChild(span);
+                });
+            } else {
+                facContainer.innerHTML = '<span class="text-muted small">Belum ada fasilitas yang dipilih</span>';
+            }
+        }
 
         // 3. Legalitas & Rekening
-        const nib = document.getElementById('step3NibInput')?.value || '1289000451234';
-        const npwp = document.getElementById('step3NpwpInput')?.value || '08.123.456.7-521.000';
+        const nib = document.getElementById('step3NibInput')?.value || '(Belum diisi)';
+        const npwp = document.getElementById('step3NpwpInput')?.value || '(Belum diisi)';
         const izin = document.getElementById('step3IzinSelect')?.value || 'SPPL';
-        const lahan = document.getElementById('step3LahanSelect')?.value || 'Kerjasama Perhutani (PKS KPH)';
+        const lahan = document.getElementById('step3LahanSelect')?.value || 'Perjanjian Kerjasama Lahan';
         const bank = document.getElementById('step3BankSelect')?.value || 'Bank Jateng';
-        const rekNo = document.getElementById('step3RekeningNo')?.value || '1002-3948-2819';
-        const rekName = document.getElementById('step3RekeningName')?.value || 'Hutan Pinus Limpakuwus Baturraden';
+        const rekNo = document.getElementById('step3RekeningNo')?.value || '(Belum diisi)';
+        const rekName = document.getElementById('step3RekeningName')?.value || '(Belum diisi)';
 
         if (document.getElementById('revNib')) document.getElementById('revNib').innerText = `${nib} (OSS-RBA Aktif)`;
         if (document.getElementById('revNpwp')) document.getElementById('revNpwp').innerText = npwp;
         if (document.getElementById('revLahan')) document.getElementById('revLahan').innerText = `${lahan} & ${izin}`;
         if (document.getElementById('revBank')) document.getElementById('revBank').innerText = `${bank} • ${rekNo} an. ${rekName}`;
+
+        // Berkas Dokumen Resmi Persyaratan Terlampir (Scan NIB & Izin Pendukung)
+        const docsContainer = document.getElementById('revDocsList');
+        if (docsContainer) {
+            docsContainer.innerHTML = '';
+            const nibInput = document.getElementById('inputUploadNib');
+            if (nibInput && nibInput.files && nibInput.files[0]) {
+                const f = nibInput.files[0];
+                const badge = document.createElement('span');
+                badge.className = 'badge bg-white text-navy border border-light-subtle px-2 py-1';
+                badge.innerHTML = `<i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> Scan NIB: ${f.name} (${formatFileSize(f.size)})`;
+                docsContainer.appendChild(badge);
+            } else {
+                const badge = document.createElement('span');
+                badge.className = 'badge bg-white text-secondary border border-light-subtle px-2 py-1';
+                badge.innerHTML = `<i class="bi bi-file-earmark-pdf text-danger me-1"></i> Berkas Scan NIB OSS`;
+                docsContainer.appendChild(badge);
+            }
+
+            const suppInput = document.getElementById('inputUploadSupporting');
+            if (suppInput && suppInput.files && suppInput.files[0]) {
+                const f = suppInput.files[0];
+                const badge = document.createElement('span');
+                badge.className = 'badge bg-white text-navy border border-light-subtle px-2 py-1';
+                badge.innerHTML = `<i class="bi bi-file-earmark-check-fill text-primary me-1"></i> Izin / PKS: ${f.name} (${formatFileSize(f.size)})`;
+                docsContainer.appendChild(badge);
+            }
+        }
+
+        // 4. Foto Destinasi Terlampir
+        const revPhotos = document.getElementById('revPhotosList');
+        if (revPhotos) {
+            if (destinationPhotosDT && destinationPhotosDT.files.length > 0) {
+                revPhotos.innerHTML = '';
+                Array.from(destinationPhotosDT.files).forEach((file, i) => {
+                    const url = URL.createObjectURL(file);
+                    const thumb = document.createElement('div');
+                    thumb.className = 'position-relative rounded-2 overflow-hidden border border-light-subtle shadow-sm flex-shrink-0';
+                    thumb.style.width = '48px';
+                    thumb.style.height = '48px';
+                    thumb.innerHTML = `
+                        <img src="${url}" alt="${file.name}" class="w-100 h-100 object-fit-cover" title="${file.name}">
+                        ${i === 0 ? '<span class="position-absolute bottom-0 start-0 end-0 bg-dark text-white text-center fw-bold" style="font-size: 0.5rem; padding: 1px 0;">UTAMA</span>' : ''}
+                    `;
+                    revPhotos.appendChild(thumb);
+                });
+                const countSpan = document.createElement('span');
+                countSpan.className = 'badge bg-success bg-opacity-10 text-success fw-semibold border border-success-subtle px-2 py-1 ms-1';
+                countSpan.innerText = `${destinationPhotosDT.files.length} Foto Siap Diunggah`;
+                revPhotos.appendChild(countSpan);
+            } else {
+                revPhotos.innerHTML = '<span class="text-muted small"><i class="bi bi-info-circle me-1"></i> Foto standar DOKEMAS Banyumas</span>';
+            }
+        }
     }
 
-    // Aksi submit pendaftaran resmi
+    // ==============================================================
+    // MANAJEMEN UNGGAH FOTO DESTINASI (PRATINJAU REALTIME & DRAG-DROP)
+    // ==============================================================
+    let destinationPhotosDT = new DataTransfer();
+
+    function formatFileSize(bytes) {
+        if (!bytes || bytes === 0) return '0 B';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function renderPhotoPreviews() {
+        const container = document.getElementById('uploadedPhotosContainer');
+        const countNum = document.getElementById('countPhotosNum');
+        const badge = document.getElementById('badgePhotoCount');
+        const input = document.getElementById('inputUploadFoto');
+        if (!container || !input) return;
+
+        // Sinkronkan DataTransfer ke input file form
+        input.files = destinationPhotosDT.files;
+        const total = destinationPhotosDT.files.length;
+
+        if (countNum) countNum.innerText = total;
+
+        if (badge) {
+            if (total === 0) {
+                badge.className = 'badge bg-light text-secondary border px-3 py-2 rounded-pill small';
+                badge.innerHTML = 'Minimal 3 Foto';
+            } else if (total < 3) {
+                badge.className = 'badge bg-warning bg-opacity-10 text-dark border border-warning px-3 py-2 rounded-pill small';
+                badge.innerHTML = `<i class="bi bi-exclamation-circle me-1"></i> ${total} dari 3 Foto`;
+            } else {
+                badge.className = 'badge bg-success bg-opacity-10 text-success border border-success px-3 py-2 rounded-pill small';
+                badge.innerHTML = `<i class="bi bi-check2-circle me-1"></i> ${total} Foto Terlampir`;
+            }
+        }
+
+        container.innerHTML = '';
+
+        if (total === 0) {
+            container.innerHTML = `
+                <div class="col-12" id="emptyPhotosPlaceholder">
+                    <div class="p-4 text-center border border-dashed rounded-3 bg-light text-muted">
+                        <i class="bi bi-image text-secondary fs-3 d-block mb-1"></i>
+                        <span class="small d-block">Belum ada foto yang dipilih. Silakan klik atau tarik berkas foto ke area di atas.</span>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        Array.from(destinationPhotosDT.files).forEach((file, index) => {
+            const previewUrl = URL.createObjectURL(file);
+            const isMain = index === 0;
+            const col = document.createElement('div');
+            col.className = 'col-md-6';
+            col.id = `uploadedPhotoCol_${index}`;
+            col.innerHTML = `
+                <div class="uploaded-file-card d-flex align-items-center gap-3">
+                    <div class="position-relative rounded-2 overflow-hidden flex-shrink-0" style="width: 58px; height: 58px;">
+                        <img src="${previewUrl}" alt="${file.name}" class="w-100 h-100 object-fit-cover">
+                        ${isMain ? '<span class="position-absolute bottom-0 start-0 end-0 bg-navy-dark text-white text-center fw-bold" style="font-size: 0.55rem; padding: 1px 0;">UTAMA</span>' : ''}
+                    </div>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="fw-bold text-navy text-truncate small" title="${file.name}">${file.name}</div>
+                        <div class="text-success d-flex align-items-center gap-1" style="font-size: 0.72rem;">
+                            <i class="bi bi-check-circle-fill"></i> ${formatFileSize(file.size)} &bull; ${isMain ? 'Foto Sampul Utama' : 'Galeri Destinasi'}
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-link text-muted p-1 hover-danger" onclick="removePhotoByIndex(${index})" title="Hapus foto ini">
+                        <i class="bi bi-trash3 text-danger"></i>
+                    </button>
+                </div>
+            `;
+            container.appendChild(col);
+        });
+    }
+
+    function handlePhotoFiles(files) {
+        if (!files || files.length === 0) return;
+
+        let addedCount = 0;
+        Array.from(files).forEach(file => {
+            if (!file.type.startsWith('image/')) {
+                alert(`Berkas "${file.name}" bukan berkas gambar. Silakan pilih format JPG, PNG, atau WEBP.`);
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+                alert(`Ukuran berkas "${file.name}" terlalu besar (maksimal 10MB per foto).`);
+                return;
+            }
+            destinationPhotosDT.items.add(file);
+            addedCount++;
+        });
+
+        if (addedCount > 0) {
+            renderPhotoPreviews();
+        }
+    }
+
+    function removePhotoByIndex(index) {
+        const newDT = new DataTransfer();
+        Array.from(destinationPhotosDT.files).forEach((file, i) => {
+            if (i !== index) {
+                newDT.items.add(file);
+            }
+        });
+        destinationPhotosDT = newDT;
+        renderPhotoPreviews();
+    }
+
+    // Aksi submit pendaftaran resmi ke database
     function submitPendaftaranMitra() {
         const check1 = document.getElementById('agreeRule1');
         const check2 = document.getElementById('agreeRule2');
@@ -1359,179 +1667,106 @@
             return;
         }
 
-        // Hapus draf karena pendaftaran resmi telah diajukan
-        localStorage.removeItem('dokemas_mitra_draft');
-
-        const modalEl = document.getElementById('modalPendaftaranBerhasil');
-        if (!modalEl) return;
-
-        if (window.bootstrap && window.bootstrap.Modal) {
-            const modal = new window.bootstrap.Modal(modalEl);
-            modal.show();
-        } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            const modal = new bootstrap.Modal(modalEl);
-            modal.show();
-        } else {
-            modalEl.classList.add('show');
-            modalEl.style.display = 'block';
-            document.body.classList.add('modal-open');
-            let backdrop = document.getElementById('customBackdrop');
-            if (!backdrop) {
-                backdrop = document.createElement('div');
-                backdrop.className = 'modal-backdrop fade show';
-                backdrop.id = 'customBackdrop';
-                document.body.appendChild(backdrop);
-            }
-        }
-    }
-
-    // ==============================================================
-    // MANAJEMEN SIMPAN & MUAT DRAF PENDAFTARAN MITRA (LOCALSTORAGE)
-    // ==============================================================
-    function saveDraft(showAlert = true) {
         const form = document.getElementById('formOnboardingMitra');
         if (!form) return;
 
-        const draft = {};
-        const inputs = form.querySelectorAll('input, select, textarea');
-        inputs.forEach(input => {
-            if (!input.name || input.type === 'file') return;
-
-            if (input.type === 'checkbox') {
-                if (input.name.endsWith('[]')) {
-                    if (!draft[input.name]) draft[input.name] = [];
-                    if (input.checked) draft[input.name].push(input.value);
-                } else {
-                    draft[input.name] = input.checked;
-                }
-            } else if (input.type === 'radio') {
-                if (input.checked) {
-                    draft[input.name] = input.value;
-                }
-            } else {
-                draft[input.name] = input.value;
-            }
-        });
-
-        // Simpan juga checkbox persetujuan berdasarkan ID
-        ['checkAgreeTerms', 'agreeRule1', 'agreeRule2', 'agreeRule3'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) draft['_id_' + id] = el.checked;
-        });
-
-        // Simpan informasi langkah saat ini dan tanggal simpan
-        const urlParams = new URLSearchParams(window.location.search);
-        draft['_saved_step'] = urlParams.get('step') || 1;
-        const now = new Date();
-        draft['_saved_at'] = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' pukul ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-
-        localStorage.setItem('dokemas_mitra_draft', JSON.stringify(draft));
-
-        if (showAlert) {
-            // Visual feedback pada semua tombol Simpan Draf
-            const draftBtns = document.querySelectorAll('button[onclick*="saveDraft"]');
-            draftBtns.forEach(btn => {
-                const origHtml = btn.innerHTML;
-                btn.innerHTML = '<i class="bi bi-check2 text-success me-1"></i> Tersimpan!';
-                btn.classList.add('border-success');
-                setTimeout(() => {
-                    btn.innerHTML = origHtml;
-                    btn.classList.remove('border-success');
-                }, 2200);
-            });
-
-            showDraftToast('Draf pendaftaran Anda berhasil disimpan! Seluruh data formulir yang sudah terisi otomatis tersimpan.');
+        // Pastikan input file membawa file terbaru dari DataTransfer
+        const inputPhoto = document.getElementById('inputUploadFoto');
+        if (inputPhoto && destinationPhotosDT) {
+            inputPhoto.files = destinationPhotosDT.files;
         }
-    }
 
-    function loadDraft() {
-        const saved = localStorage.getItem('dokemas_mitra_draft');
-        if (!saved) return;
+        const btnSubmit = document.getElementById('btnSubmitPendaftaran');
+        let originalBtnHtml = '';
+        if (btnSubmit) {
+            originalBtnHtml = btnSubmit.innerHTML;
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Menyimpan ke Database...';
+        }
 
-        try {
-            const draft = JSON.parse(saved);
-            const form = document.getElementById('formOnboardingMitra');
-            if (!form) return;
+        const formData = new FormData(form);
+        const tokenInput = document.querySelector('input[name="_token"]') || document.querySelector('meta[name="csrf-token"]');
+        const csrfToken = tokenInput ? tokenInput.value : '{{ csrf_token() }}';
 
-            Object.keys(draft).forEach(key => {
-                if (key.startsWith('_saved_')) return;
-
-                if (key.startsWith('_id_')) {
-                    const id = key.replace('_id_', '');
-                    const el = document.getElementById(id);
-                    if (el && el.type === 'checkbox') el.checked = Boolean(draft[key]);
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json'
+            }
+        })
+        .then(async response => {
+            const data = await response.json().catch(() => null);
+            if (!response.ok || !data || !data.success) {
+                if (response.status === 419) {
+                    alert('Sesi pendaftaran Anda telah diperbarui demi keamanan. Formulir akan dimuat ulang otomatis.');
+                    window.location.reload();
                     return;
                 }
+                const errMsg = (data && data.message) ? data.message : 'Terjadi kendala saat menyimpan pendaftaran mitra. Silakan periksa kelengkapan formulir.';
+                throw new Error(errMsg);
+            }
+            return data;
+        })
+        .then(data => {
+            // Hapus draf lokal karena pendaftaran resmi telah berhasil diajukan ke database
+            localStorage.removeItem('dokemas_mitra_draft');
 
-                if (key.endsWith('[]')) {
-                    const checkboxes = form.querySelectorAll(`input[name="${key}"]`);
-                    const values = Array.isArray(draft[key]) ? draft[key] : [];
-                    checkboxes.forEach(cb => {
-                        cb.checked = values.includes(cb.value);
-                    });
-                } else {
-                    const field = form.querySelector(`[name="${key}"]`);
-                    if (field) {
-                        if (field.type === 'checkbox') {
-                            field.checked = Boolean(draft[key]);
-                        } else if (field.type === 'radio') {
-                            const radio = form.querySelector(`input[name="${key}"][value="${draft[key]}"]`);
-                            if (radio) radio.checked = true;
-                        } else {
-                            field.value = draft[key];
-                        }
-                    }
+            // Perbarui data dinamis pada modal pendaftaran berhasil
+            const codeEl = document.getElementById('resRegistrationCode');
+            if (codeEl && data.registration_code) {
+                codeEl.innerText = data.registration_code;
+            }
+
+            const waEl = document.getElementById('resWhatsAppNumber');
+            if (waEl && data.phone) {
+                const cleanPhone = data.phone.toString().startsWith('0') ? data.phone.toString().substring(1) : data.phone;
+                waEl.innerText = '+62 ' + cleanPhone;
+            }
+
+            const btnDashboard = document.getElementById('btnBukaDashboard');
+            if (btnDashboard && data.dashboard_url) {
+                btnDashboard.href = data.dashboard_url;
+            }
+
+            const btnDetail = document.getElementById('btnLihatDestinasi');
+            if (btnDetail && data.destination && data.destination.url) {
+                btnDetail.href = data.destination.url;
+            }
+
+            const modalEl = document.getElementById('modalPendaftaranBerhasil');
+            if (!modalEl) return;
+
+            if (window.bootstrap && window.bootstrap.Modal) {
+                const modal = new window.bootstrap.Modal(modalEl);
+                modal.show();
+            } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                const modal = new bootstrap.Modal(modalEl);
+                modal.show();
+            } else {
+                modalEl.classList.add('show');
+                modalEl.style.display = 'block';
+                document.body.classList.add('modal-open');
+                let backdrop = document.getElementById('customBackdrop');
+                if (!backdrop) {
+                    backdrop = document.createElement('div');
+                    backdrop.className = 'modal-backdrop fade show';
+                    backdrop.id = 'customBackdrop';
+                    document.body.appendChild(backdrop);
                 }
-            });
-
-            // Sinkronkan review data langkah 4
-            syncReviewData();
-
-            // Tampilkan notifikasi draf berhasil dimuat kembali
-            if (draft['_saved_at']) {
-                showDraftToast(`Draf formulir Anda sebelumnya otomatis dimuat kembali (${draft['_saved_at']}).`, false);
             }
-        } catch (e) {
-            console.error('Gagal memuat draf:', e);
-        }
-    }
-
-    function showDraftToast(message, isSuccess = true) {
-        let toastContainer = document.getElementById('draftToastContainer');
-        if (!toastContainer) {
-            toastContainer = document.createElement('div');
-            toastContainer.id = 'draftToastContainer';
-            toastContainer.style.cssText = 'position: fixed; bottom: 24px; right: 24px; z-index: 10050; max-width: 390px; pointer-events: none;';
-            document.body.appendChild(toastContainer);
-        }
-
-        const toastId = 'draftToast_' + Date.now();
-        const toastItem = document.createElement('div');
-        toastItem.id = toastId;
-        toastItem.className = 'toast align-items-center text-bg-white border-0 shadow-lg show mb-2 rounded-4 p-1';
-        toastItem.style.cssText = 'background: #ffffff; border: 1px solid #cbd5e1 !important; pointer-events: auto;';
-        toastItem.innerHTML = `
-            <div class="d-flex p-3 align-items-center gap-3">
-                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background-color: ${isSuccess ? '#e0f2fe' : '#f1f5f9'}; color: ${isSuccess ? '#1967d2' : '#0d233a'};">
-                    <i class="bi ${isSuccess ? 'bi-bookmark-check-fill' : 'bi-arrow-clockwise'} fs-5"></i>
-                </div>
-                <div class="flex-grow-1">
-                    <strong class="d-block text-navy small fw-bold">${isSuccess ? 'Draf Berhasil Disimpan' : 'Draf Dimuat Kembali'}</strong>
-                    <span class="text-secondary small" style="font-size: 0.78rem; line-height: 1.35;">${message}</span>
-                </div>
-                <button type="button" class="btn-close me-1 m-auto" onclick="document.getElementById('${toastId}').remove()"></button>
-            </div>
-        `;
-        toastContainer.appendChild(toastItem);
-
-        setTimeout(() => {
-            const el = document.getElementById(toastId);
-            if (el) {
-                el.style.opacity = '0';
-                el.style.transition = 'opacity 0.4s ease';
-                setTimeout(() => el.remove(), 400);
+        })
+        .catch(err => {
+            alert(err.message || 'Gagal mengirim formulir pendaftaran. Silakan periksa kembali koneksi atau kelengkapan data.');
+        })
+        .finally(() => {
+            if (btnSubmit) {
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = originalBtnHtml;
             }
-        }, 4500);
+        });
     }
 
     // Toggle Tampilkan/Sembunyikan Password
@@ -1549,9 +1784,64 @@
         }
     }
 
-    // Inisialisasi Muat Draf Otomatis saat Halaman Siap
+    // Inisialisasi saat Halaman Siap
     document.addEventListener('DOMContentLoaded', function() {
-        loadDraft();
+        // Bersihkan data draf dari localStorage
+        localStorage.removeItem('dokemas_mitra_draft');
+
+        // Listener otomatis: setiap ada perubahan input apapun di formulir mitra, perbarui review langkah 4
+        const formEl = document.getElementById('formOnboardingMitra');
+        if (formEl) {
+            formEl.addEventListener('input', function() {
+                syncReviewData();
+            });
+            formEl.addEventListener('change', function() {
+                syncReviewData();
+            });
+        }
+
+        // Inisialisasi handler upload foto destinasi
+        const inputPhoto = document.getElementById('inputUploadFoto');
+        const dropzone = document.getElementById('dropzoneFoto');
+
+        if (inputPhoto) {
+            inputPhoto.addEventListener('change', function(e) {
+                handlePhotoFiles(e.target.files);
+            });
+        }
+
+        if (dropzone) {
+            dropzone.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A' && e.target.tagName !== 'INPUT') {
+                    if (inputPhoto) inputPhoto.click();
+                }
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropzone.addEventListener(eventName, function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.add('border-success', 'bg-success', 'bg-opacity-10');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.remove('border-success', 'bg-success', 'bg-opacity-10');
+                });
+            });
+
+            dropzone.addEventListener('drop', function(e) {
+                const dt = e.dataTransfer;
+                if (dt && dt.files && dt.files.length > 0) {
+                    handlePhotoFiles(dt.files);
+                }
+            });
+        }
+
+        renderPhotoPreviews();
     });
 </script>
 @endsection

@@ -29,7 +29,7 @@ $bg-soft: #f4f7f2;
     }
 }
 
-// 7-Column Grid Kategori Beranda (Sejajar rapi 7 kolom di desktop)
+// Grid Kategori Beranda (Dinamis Otomatis & Sejajar Rapi di Desktop)
 .category-grid-7 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -39,12 +39,8 @@ $bg-soft: #f4f7f2;
         grid-template-columns: repeat(3, 1fr);
         gap: 0.85rem;
     }
-    @media (min-width: 768px) {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1rem;
-    }
     @media (min-width: 992px) {
-        grid-template-columns: repeat(7, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
         gap: 1rem;
     }
 }
@@ -399,6 +395,16 @@ body {
 .form-control:focus, .form-select:focus {
     border-color: $green-primary;
     box-shadow: 0 0 0 0.2rem rgba(58, 130, 29, 0.15);
+}
+
+// Placeholder transparent guide styling
+.form-control::placeholder,
+.form-select::placeholder,
+textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 0.65 !important;
+    font-style: italic !important;
+    font-size: 0.85rem !important;
 }
 
 // Destination Card View Modes (Grid & List)

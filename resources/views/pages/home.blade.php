@@ -115,7 +115,8 @@
 <div class="category-grid-7 mb-5">
     @foreach($categories ?? [] as $category)
         @php
-            $iconClass = $iconMap[$category['icon'] ?? ''] ?? ($iconMap[$category['slug'] ?? ''] ?? 'bi-grid-fill');
+            $rawIcon = $category['icon'] ?? '';
+            $iconClass = str_starts_with($rawIcon, 'bi-') ? $rawIcon : ($iconMap[$rawIcon] ?? ($iconMap[$category['slug'] ?? ''] ?? 'bi-grid-fill'));
         @endphp
         <a href="{{ route('destinasi.index', ['kategori' => $category['slug'] ?? '']) }}" class="text-decoration-none d-block h-100">
             <div class="card border-0 shadow-sm rounded-4 h-100 p-3 text-center card-hover bg-white transition-all">
@@ -157,9 +158,10 @@
         <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden card-hover bg-white">
             <div class="position-relative" style="height: 180px;">
                 <!-- Thumbnail Image dari API -->
-                <img src="{{ $item['thumbnail_url'] ?? 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=500&q=80' }}" 
+                <img src="{{ $item['thumbnail_url'] ?? asset('images/gunung-selamet.jpg') }}" 
                      class="w-100 h-100 object-fit-cover" 
-                     alt="{{ $item['name'] ?? 'Destinasi' }}">
+                     alt="{{ $item['name'] ?? 'Destinasi' }}"
+                     onerror="this.onerror=null; this.src='{{ asset('images/gunung-selamet.jpg') }}';">
                 
                 <!-- Nama Kategori -->
                 <span class="badge bg-navy-main text-white position-absolute top-0 start-0 m-3 px-2 py-1 rounded-pill small" style="font-size: 0.65rem;">
@@ -174,11 +176,18 @@
             <div class="card-body p-3 d-flex flex-column justify-content-between">
                 <div>
                     <!-- Rating & Reviews Count -->
-                    <div class="d-flex align-items-center gap-1 mb-1" style="font-size: 0.75rem;">
-                        <i class="bi bi-star-fill text-warning"></i>
-                        <span class="fw-bold">{{ number_format((float)($item['rating_avg'] ?? 0), 1) }}</span>
-                        <span class="text-muted">({{ $item['reviews_count'] ?? 0 }} ulasan)</span>
-                    </div>
+                    @if(($item['reviews_count'] ?? 0) > 0 && ($item['rating_avg'] ?? 0) > 0)
+                        <div class="d-flex align-items-center gap-1 mb-1" style="font-size: 0.75rem;">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <span class="fw-bold">{{ number_format((float)($item['rating_avg'] ?? 0), 1) }}</span>
+                            <span class="text-muted">({{ $item['reviews_count'] ?? 0 }} ulasan)</span>
+                        </div>
+                    @else
+                        <div class="d-flex align-items-center gap-1 mb-1 text-muted" style="font-size: 0.75rem;">
+                            <i class="bi bi-star text-secondary opacity-50"></i>
+                            <span class="text-secondary fw-semibold">Belum Ada Ulasan</span>
+                        </div>
+                    @endif
 
                     <!-- Judul Destinasi -->
                     <h6 class="fw-bold text-navy mb-1 text-truncate" title="{{ $item['name'] ?? '' }}">{{ $item['name'] ?? 'Nama Destinasi' }}</h6>

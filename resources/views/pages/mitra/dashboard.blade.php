@@ -20,6 +20,48 @@
     @endif
 
     <!-- ============================================================== -->
+    <!-- BANNER STATUS KURASI DESTINASI DARI SUPER ADMIN                -->
+    <!-- ============================================================== -->
+    @php
+        $curationStatus = $activeDestination->status ?? 'pending';
+    @endphp
+
+    @if($curationStatus === 'pending')
+        <!-- Status: Menunggu Review Kurator Super Admin -->
+        <div class="alert alert-warning p-4 rounded-4 border border-warning-subtle bg-warning bg-opacity-10 mb-4 shadow-xs">
+            <div class="d-flex align-items-center gap-3">
+                <span class="fs-1 flex-shrink-0">⏳</span>
+                <div>
+                    <h5 class="fw-bold text-dark mb-1">Destinasi Sedang Menunggu Kurasi Super Admin</h5>
+                    <p class="small text-secondary mb-0">Data dan foto destinasi Anda telah kami terima dan sedang ditinjau oleh tim kurator Dinporabudpar Banyumas. Destinasi belum ditampilkan ke publik di aplikasi mobile wisatawan.</p>
+                </div>
+            </div>
+        </div>
+    @elseif($curationStatus === 'published')
+        <!-- Status: Disetujui & Aktif Tayang -->
+        <div class="alert alert-success p-4 rounded-4 border border-success-subtle bg-success bg-opacity-10 mb-4 shadow-xs">
+            <div class="d-flex align-items-center gap-3">
+                <span class="fs-1 flex-shrink-0">✅</span>
+                <div>
+                    <h5 class="fw-bold text-success mb-1">Destinasi Terverifikasi & Aktif Tayang</h5>
+                    <p class="small text-secondary mb-0">Destinasi Anda telah resmi disetujui! Wisatawan kini dapat melihat profil destinasi dan memesan tiket melalui aplikasi mobile DOKEMAS.</p>
+                </div>
+            </div>
+        </div>
+    @elseif($curationStatus === 'draft')
+        <!-- Status: Perlu Revisi / Perbaikan Data -->
+        <div class="alert alert-danger p-4 rounded-4 border border-danger-subtle bg-danger bg-opacity-10 mb-4 shadow-xs">
+            <div class="d-flex align-items-center gap-3">
+                <span class="fs-1 flex-shrink-0">📝</span>
+                <div>
+                    <h5 class="fw-bold text-danger mb-1">Destinasi Memerlukan Perbaikan Data</h5>
+                    <p class="small text-secondary mb-0">Destinasi Anda dikembalikan ke status draft. Silakan periksa dan perbarui kembali foto atau deskripsi destinasi Anda di formulir bawah ini, lalu klik <strong>Simpan Perubahan</strong> untuk mengajukan kurasi ulang.</p>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    <!-- ============================================================== -->
     <!-- 1. TOP PARTNER HEADER CARD & DESTINATION SWITCHER              -->
     <!-- ============================================================== -->
     <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
@@ -55,11 +97,28 @@
             <!-- Right Controls: Action Buttons -->
             <div class="d-flex flex-wrap align-items-center gap-2 justify-content-lg-end">
 
-                <!-- Badge Penanda Destinasi Pengelola -->
-                <div class="d-inline-flex align-items-center gap-2 bg-light border border-light-subtle rounded-pill px-3 py-2 small text-navy fw-semibold">
-                    <i class="bi bi-person-check-fill text-success"></i>
-                    <span>Destinasi Terdaftar Anda</span>
-                </div>
+                <!-- Badge Status Kurasi & Penanda Destinasi Pengelola -->
+                @if($curationStatus === 'pending')
+                    <div class="d-inline-flex align-items-center gap-2 bg-warning bg-opacity-20 border border-warning-subtle text-warning-emphasis rounded-pill px-3 py-2 small fw-bold">
+                        <i class="bi bi-hourglass-split"></i>
+                        <span>Menunggu Review Super Admin</span>
+                    </div>
+                @elseif($curationStatus === 'published')
+                    <div class="d-inline-flex align-items-center gap-2 bg-success bg-opacity-15 border border-success-subtle text-success rounded-pill px-3 py-2 small fw-bold">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Aktif & Tayang di Mobile</span>
+                    </div>
+                @elseif($curationStatus === 'draft')
+                    <div class="d-inline-flex align-items-center gap-2 bg-danger bg-opacity-15 border border-danger-subtle text-danger rounded-pill px-3 py-2 small fw-bold">
+                        <i class="bi bi-pencil-square"></i>
+                        <span>Perlu Revisi (Draft)</span>
+                    </div>
+                @else
+                    <div class="d-inline-flex align-items-center gap-2 bg-light border border-light-subtle rounded-pill px-3 py-2 small text-navy fw-semibold">
+                        <i class="bi bi-person-check-fill text-success"></i>
+                        <span>Destinasi Terdaftar Anda</span>
+                    </div>
+                @endif
 
                 <!-- Tombol Pratinjau Halaman Publik -->
                 <a href="{{ route('destinasi.show', $activeDestination->slug ?? 'lokawisata-baturraden') }}" target="_blank" 
@@ -333,53 +392,117 @@
                             </select>
                         </div>
 
-                        <!-- Jam Operasional -->
+                        <!-- Jam Operasional & 24 Jam -->
                         <div class="col-md-6">
-                            <label class="form-label fw-bold text-navy small mb-1">Jam Operasional Kunjungan</label>
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <label class="form-label fw-bold text-navy small mb-0">Jam Operasional Kunjungan</label>
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" id="dashCheck24Hours" name="is_24_hours" value="1" {{ ($activeDestination->is_24_hours ?? false) ? 'checked' : '' }} onchange="toggleDash24Hours(this)">
+                                    <label class="form-check-label text-success fw-semibold small" for="dashCheck24Hours" style="font-size: 0.78rem;">Buka 24 Jam Nonstop</label>
+                                </div>
+                            </div>
                             <div class="input-group rounded-3">
                                 <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-clock"></i></span>
-                                <input type="text" name="open_hours" class="form-control border-start-0" value="{{ $activeDestination->open_hours ?? '08:00 - 17:00 WIB' }}" placeholder="Contoh: 08:00 - 17:00 WIB (Setiap Hari)">
+                                <input type="text" name="open_hours" id="dashInputOpenHours" class="form-control border-start-0" value="{{ $activeDestination->open_hours ?? '08:00 - 17:00 WIB' }}" placeholder="Contoh: 08:00 - 17:00 WIB (Setiap Hari)" {{ ($activeDestination->is_24_hours ?? false) ? 'readonly' : '' }}>
                             </div>
                         </div>
 
-                        <!-- Lokasi Ringkas & Alamat Lengkap -->
+                        <!-- Wilayah / Kecamatan -->
                         <div class="col-md-6">
                             <label class="form-label fw-bold text-navy small mb-1">Wilayah / Kecamatan</label>
                             <input type="text" name="location" class="form-control rounded-3" value="{{ $activeDestination->location ?? 'Karangmangu, Kec. Baturraden' }}" placeholder="Misal: Karangmangu, Kec. Baturraden">
                         </div>
-                        <div class="col-12 mt-3">
-                            <label class="form-label fw-bold text-navy small mb-1">Alamat Lengkap & Petunjuk Akses</label>
-                            <input type="text" name="address_full" class="form-control rounded-3" value="{{ $activeDestination->address_full ?? '' }}" placeholder="Alamat lengkap, patokan jalan, atau kapasitas bus">
+
+                        <!-- Kontak CS Resmi & Telepon Kantor -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-navy small mb-1">Nomor WhatsApp CS Resmi Destinasi</label>
+                            <div class="input-group rounded-3">
+                                <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-whatsapp text-success"></i></span>
+                                <input type="text" name="cs_phone" class="form-control border-start-0" value="{{ $activeDestination->cs_phone ?? '' }}" placeholder="Contoh: 081390904421">
+                            </div>
+                            <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Nomor WhatsApp publik yang tampil di aplikasi wisatawan</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-navy small mb-1">Nomor Telepon Kantor / Loket (Opsional)</label>
+                            <div class="input-group rounded-3">
+                                <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-telephone"></i></span>
+                                <input type="text" name="phone" class="form-control border-start-0" value="{{ $activeDestination->phone ?? '' }}" placeholder="Contoh: (0281) 681234 atau 0812...">
+                            </div>
+                            <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Nomor telepon kantor / landline pengelola destinasi</small>
+                        </div>
+
+                        <!-- Tautan Google Maps & Titik Koordinat GPS -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-navy small mb-1">Tautan / Link Google Maps</label>
+                            <div class="input-group rounded-3">
+                                <span class="input-group-text bg-light text-success border-end-0"><i class="bi bi-geo-alt-fill"></i></span>
+                                <input type="url" name="maps_url" class="form-control border-start-0" value="{{ $activeDestination->maps_url ?? '' }}" placeholder="https://maps.app.goo.gl/...">
+                            </div>
+                            <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Tautan langsung titik lokasi pada Google Maps</small>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold text-navy small mb-1">GPS Latitude</label>
+                            <input type="number" step="any" name="latitude" class="form-control rounded-3" value="{{ $activeDestination->latitude ?? '' }}" placeholder="-7.316667">
+                            <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Lintang selatan</small>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold text-navy small mb-1">GPS Longitude</label>
+                            <input type="number" step="any" name="longitude" class="form-control rounded-3" value="{{ $activeDestination->longitude ?? '' }}" placeholder="109.233333">
+                            <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Bujur timur</small>
+                        </div>
+
+                        <!-- Alamat Lengkap & Panduan Akses Rute Jalan -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-navy small mb-1">Alamat Lengkap Destinasi</label>
+                            <textarea name="address_full" class="form-control rounded-3" rows="2" placeholder="Alamat fisik resmi tempat wisata...">{{ $activeDestination->address_full ?? '' }}</textarea>
+                            <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Alamat lengkap jalan, desa/kelurahan</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-navy small mb-1">Panduan Akses & Rute Jalan (Kondisi / Muat Bus)</label>
+                            <textarea name="access_directions" class="form-control rounded-3" rows="2" placeholder="Contoh: Masuk gapura sebelah barat 100 meter, jalan beraspal halus dan muat papasan dua bus besar.">{{ $activeDestination->access_directions ?? '' }}</textarea>
+                            <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Petunjuk rute kendaraan wisatawan</small>
                         </div>
 
                         <!-- Deskripsi Destinasi -->
-                        <div class="col-12 mt-3">
+                        <div class="col-12 mt-2">
                             <label class="form-label fw-bold text-navy small mb-1">Deskripsi & Narasi Wisata <span class="text-danger">*</span></label>
                             <textarea name="description" class="form-control rounded-3" rows="4" required placeholder="Ceritakan keindahan, daya tarik, dan fasilitas tempat wisata Anda...">{{ $activeDestination->description ?? '' }}</textarea>
                         </div>
                     </div>
 
-                    <!-- Checklist Fasilitas Populer -->
+                    <!-- Checklist Fasilitas Resmi Backend (8 Fasilitas Resmi Dinporabudpar) -->
                     <div class="pt-3 border-top border-light-subtle">
                         <label class="form-label fw-bold text-navy small mb-2 d-block">
-                            Fasilitas yang Tersedia (Centang untuk Mengaktifkan):
+                            Fasilitas Resmi Destinasi (8 Fasilitas Terdaftar Resmi Dinporabudpar Banyumas):
                         </label>
                         @php
                             $availableFacilities = [
-                                'Toilet Bersih', 'Musholla', 'Wifi Cepat', 'Parkir Luas', 'Warung Makan', 
-                                'Spot Foto Estetik', 'Area Bermain Anak', 'Gazebo Teduh', 'Penginapan / Homestay',
-                                'Akses Ramah Difabel', 'Pembayaran QRIS', 'Pemandian Air Panas', 'Kolam Renang'
+                                'Parkir' => ['icon' => 'bi-p-circle-fill', 'label' => 'Parkir Luas & Bus'],
+                                'Toilet' => ['icon' => 'bi-droplet-fill', 'label' => 'Toilet Bersih'],
+                                'Musholla' => ['icon' => 'bi-moon-stars-fill', 'label' => 'Mushola'],
+                                'Warung Makan' => ['icon' => 'bi-cup-hot-fill', 'label' => 'Warung Makan & Kafe'],
+                                'Spot Foto' => ['icon' => 'bi-camera-fill', 'label' => 'Spot Foto & Selfie'],
+                                'Area Bermain' => ['icon' => 'bi-balloon-fill', 'label' => 'Area Bermain Anak'],
+                                'Penginapan' => ['icon' => 'bi-houses-fill', 'label' => 'Penginapan / Homestay'],
+                                'Wifi' => ['icon' => 'bi-wifi', 'label' => 'Akses WiFi Gratis'],
                             ];
                             $currentFacilities = $activeDestination->facilities ?? [];
                             if (!is_array($currentFacilities)) $currentFacilities = [];
+                            $hasFac = function($key) use ($currentFacilities) {
+                                foreach ($currentFacilities as $cf) {
+                                    if (stripos($cf, $key) !== false || stripos($key, $cf) !== false) return true;
+                                }
+                                return false;
+                            };
                         @endphp
 
                         <div class="d-flex flex-wrap gap-2 mb-3">
-                            @foreach($availableFacilities as $fac)
+                            @foreach($availableFacilities as $facKey => $facData)
+                                @php $isChecked = $hasFac($facKey); @endphp
                                 <div class="form-check form-check-inline m-0">
-                                    <input class="form-check-input d-none facility-checkbox" type="checkbox" name="facilities[]" value="{{ $fac }}" id="fac_{{ $loop->index }}" {{ in_array($fac, $currentFacilities) ? 'checked' : '' }}>
-                                    <label class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 facility-label {{ in_array($fac, $currentFacilities) ? 'active bg-success text-white border-success' : '' }}" for="fac_{{ $loop->index }}">
-                                        <i class="bi bi-check2 {{ in_array($fac, $currentFacilities) ? '' : 'd-none' }}"></i> {{ $fac }}
+                                    <input class="form-check-input d-none facility-checkbox" type="checkbox" name="facilities[]" value="{{ $facKey }}" id="fac_{{ $loop->index }}" {{ $isChecked ? 'checked' : '' }}>
+                                    <label class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 facility-label {{ $isChecked ? 'active bg-success text-white border-success' : '' }}" for="fac_{{ $loop->index }}">
+                                        <i class="bi {{ $facData['icon'] }} me-1"></i> {{ $facData['label'] }}
                                     </label>
                                 </div>
                             @endforeach
@@ -439,7 +562,19 @@
         if (display) display.innerText = formatted;
     }
 
-    // 4. Toggle visual aktif pada tombol fasilitas
+    // 4. Toggle jam buka 24 jam nonstop
+    function toggleDash24Hours(el) {
+        const input = document.getElementById('dashInputOpenHours');
+        if (!input) return;
+        if (el.checked) {
+            input.value = '00:00 - 24:00 WIB (Buka 24 Jam Nonstop)';
+            input.readOnly = true;
+        } else {
+            input.readOnly = false;
+        }
+    }
+
+    // 5. Toggle visual aktif pada tombol fasilitas
     document.addEventListener('DOMContentLoaded', function() {
         const checkboxes = document.querySelectorAll('.facility-checkbox');
         checkboxes.forEach(cb => {

@@ -1,0 +1,1625 @@
+{
+    "synced_at": "2026-11-27T09:31:20+01:00",
+    "api_base": "https://nomadically-premethodical-bobbye.ngrok-free.dev/api",
+    "categories": [
+        {
+            "id": 1,
+            "name": "Alam",
+            "slug": "alam",
+            "icon": "forest",
+            "description": null,
+            "created_at": "2026-11-23T12:15:13.000000Z",
+            "updated_at": "2026-11-23T12:15:13.000000Z",
+            "destinations_count": 7
+        },
+        {
+            "id": 6,
+            "name": "Hotel & Penginapan",
+            "slug": "hotel-penginapan",
+            "icon": "hotel",
+            "description": null,
+            "created_at": "2026-11-23T14:55:33.000000Z",
+            "updated_at": "2026-11-23T14:55:33.000000Z",
+            "destinations_count": 2
+        },
+        {
+            "id": 5,
+            "name": "Keluarga",
+            "slug": "keluarga",
+            "icon": "family_restroom",
+            "description": null,
+            "created_at": "2026-11-23T12:15:14.000000Z",
+            "updated_at": "2026-11-23T12:15:14.000000Z",
+            "destinations_count": 3
+        },
+        {
+            "id": 2,
+            "name": "Kuliner",
+            "slug": "kuliner",
+            "icon": "restaurant",
+            "description": null,
+            "created_at": "2026-11-23T12:15:13.000000Z",
+            "updated_at": "2026-11-23T12:15:13.000000Z",
+            "destinations_count": 1
+        },
+        {
+            "id": 4,
+            "name": "Religi",
+            "slug": "religi",
+            "icon": "mosque",
+            "description": null,
+            "created_at": "2026-11-23T12:15:14.000000Z",
+            "updated_at": "2026-11-23T12:15:14.000000Z",
+            "destinations_count": 1
+        },
+        {
+            "id": 3,
+            "name": "Sejarah",
+            "slug": "sejarah",
+            "icon": "museum",
+            "description": null,
+            "created_at": "2026-11-23T12:15:13.000000Z",
+            "updated_at": "2026-11-23T12:15:13.000000Z",
+            "destinations_count": 1
+        }
+    ],
+    "destinations": [
+        {
+            "id": 90001,
+            "category_id": 1,
+            "user_id": null,
+            "name": "coba offline",
+            "slug": "coba-offline-whJjR",
+            "description": "saassdedas",
+            "address": "jl.offline",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.4243,
+            "longitude": 109.2302,
+            "price": 0,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": null,
+            "rating_avg": 0,
+            "rating_count": 0,
+            "is_popular": false,
+            "status": "published",
+            "created_at": "2026-11-25T15:37:28.000000Z",
+            "updated_at": "2026-11-25T15:37:28.000000Z",
+            "thumbnail_url": null,
+            "image": null,
+            "image_url": null,
+            "cover_image": null,
+            "category": {
+                "id": 1,
+                "name": "Alam",
+                "slug": "alam",
+                "icon": "forest",
+                "description": null,
+                "created_at": "2026-11-23T12:15:13.000000Z",
+                "updated_at": "2026-11-23T12:15:13.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 2,
+                    "name": "Toilet",
+                    "icon": "toilet",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 90001,
+                        "facility_id": 2,
+                        "created_at": "2026-11-25T15:37:29.000000Z",
+                        "updated_at": "2026-11-25T15:37:29.000000Z"
+                    }
+                },
+                {
+                    "id": 3,
+                    "name": "Musholla",
+                    "icon": "musholla",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 90001,
+                        "facility_id": 3,
+                        "created_at": "2026-11-25T15:37:29.000000Z",
+                        "updated_at": "2026-11-25T15:37:29.000000Z"
+                    }
+                },
+                {
+                    "id": 4,
+                    "name": "Warung Makan",
+                    "icon": "warung-makan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 90001,
+                        "facility_id": 4,
+                        "created_at": "2026-11-25T15:37:29.000000Z",
+                        "updated_at": "2026-11-25T15:37:29.000000Z"
+                    }
+                }
+            ],
+            "images": [],
+            "reviews": []
+        },
+        {
+            "id": 60001,
+            "category_id": 1,
+            "user_id": 120001,
+            "name": "Curug jenggala",
+            "slug": "curug-jenggala-2GgPM",
+            "description": "Destinasi wisata Curug jenggala yang berlokasi di Baturraden, Kabupaten Banyumas. Menyajikan pengalaman rekreasi menyenangkan dengan beragam fasilitas lengkap dan keramahan khas Banyumas.",
+            "address": "Jl. Pangeran Limboro, Dusun III Kalipagu, Ketenger, Kec. Baturaden, Kabupaten Banyumas, Jawa Tengah 53152",
+            "district": "Baturraden",
+            "access_directions": null,
+            "maps_url": "https://maps.app.goo.gl/z67WXdN5xZt3WrMm7",
+            "latitude": null,
+            "longitude": null,
+            "price": 15000,
+            "opening_hours": "07:00-16:00",
+            "is_24_hours": false,
+            "phone": "+6285877006612",
+            "cs_phone": "+6285877006612",
+            "thumbnail": "destinations/586faa9b-3084-48b2-8940-c9d3728be19b.webp",
+            "rating_avg": 2,
+            "rating_count": 2,
+            "is_popular": false,
+            "status": "published",
+            "created_at": "2026-11-24T03:46:50.000000Z",
+            "updated_at": "2026-11-27T08:29:49.000000Z",
+            "thumbnail_url": "https://nomadically-premethodical-bobbye.ngrok-free.dev/storage/destinations/586faa9b-3084-48b2-8940-c9d3728be19b.webp",
+            "image": "https://nomadically-premethodical-bobbye.ngrok-free.dev/storage/destinations/586faa9b-3084-48b2-8940-c9d3728be19b.webp",
+            "image_url": "https://nomadically-premethodical-bobbye.ngrok-free.dev/storage/destinations/586faa9b-3084-48b2-8940-c9d3728be19b.webp",
+            "cover_image": "https://nomadically-premethodical-bobbye.ngrok-free.dev/storage/destinations/586faa9b-3084-48b2-8940-c9d3728be19b.webp",
+            "category": {
+                "id": 1,
+                "name": "Alam",
+                "slug": "alam",
+                "icon": "forest",
+                "description": null,
+                "created_at": "2026-11-23T12:15:13.000000Z",
+                "updated_at": "2026-11-23T12:15:13.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 3,
+                    "name": "Musholla",
+                    "icon": "musholla",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 60001,
+                        "facility_id": 3,
+                        "created_at": "2026-11-27T08:15:24.000000Z",
+                        "updated_at": "2026-11-27T08:15:24.000000Z"
+                    }
+                },
+                {
+                    "id": 6,
+                    "name": "Area Bermain Anak",
+                    "icon": "area-bermain-anak",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 60001,
+                        "facility_id": 6,
+                        "created_at": "2026-11-27T08:15:24.000000Z",
+                        "updated_at": "2026-11-27T08:15:24.000000Z"
+                    }
+                },
+                {
+                    "id": 7,
+                    "name": "Penginapan",
+                    "icon": "penginapan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 60001,
+                        "facility_id": 7,
+                        "created_at": "2026-11-27T08:15:24.000000Z",
+                        "updated_at": "2026-11-27T08:15:24.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 60001,
+                    "destination_id": 60001,
+                    "image_path": "destinations/586faa9b-3084-48b2-8940-c9d3728be19b.webp",
+                    "caption": null,
+                    "created_at": "2026-11-27T08:14:59.000000Z",
+                    "updated_at": "2026-11-27T08:14:59.000000Z",
+                    "image_url": "https://nomadically-premethodical-bobbye.ngrok-free.dev/storage/destinations/586faa9b-3084-48b2-8940-c9d3728be19b.webp",
+                    "image": "https://nomadically-premethodical-bobbye.ngrok-free.dev/storage/destinations/586faa9b-3084-48b2-8940-c9d3728be19b.webp",
+                    "url": "https://nomadically-premethodical-bobbye.ngrok-free.dev/storage/destinations/586faa9b-3084-48b2-8940-c9d3728be19b.webp"
+                }
+            ],
+            "reviews": [
+                {
+                    "id": 60001,
+                    "user_id": 60001,
+                    "destination_id": 60001,
+                    "rating": 1,
+                    "comment": "belum jadi",
+                    "reply": null,
+                    "replied_at": null,
+                    "status": "public",
+                    "flag_count": 0,
+                    "flag_reason": null,
+                    "created_at": "2026-11-24T04:03:11.000000Z",
+                    "updated_at": "2026-11-26T13:27:48.000000Z",
+                    "user": {
+                        "id": 60001,
+                        "name": "joni",
+                        "avatar": null,
+                        "avatar_url": null
+                    }
+                },
+                {
+                    "id": 90001,
+                    "user_id": 150001,
+                    "destination_id": 60001,
+                    "rating": 3,
+                    "comment": "baik",
+                    "reply": "Terima kasih banyak atas kunjungannya kak Adib! Kami senang Anda menikmati suasana Curug Jenggala.",
+                    "replied_at": "2026-11-27T03:49:33.000000Z",
+                    "status": "public",
+                    "flag_count": 0,
+                    "flag_reason": null,
+                    "created_at": "2026-11-26T13:21:05.000000Z",
+                    "updated_at": "2026-11-27T03:49:33.000000Z",
+                    "user": {
+                        "id": 150001,
+                        "name": "Adib Rizki",
+                        "avatar": null,
+                        "avatar_url": null
+                    }
+                }
+            ]
+        },
+        {
+            "id": 30002,
+            "category_id": 1,
+            "user_id": 30001,
+            "name": "Curug Cantik Banyumas",
+            "slug": "curug-cantik-banyumas-Io9To",
+            "description": "Destinasi wisata Curug Cantik Banyumas yang berlokasi di Baturraden, Kabupaten Banyumas. Menyajikan pengalaman rekreasi menyenangkan dengan beragam fasilitas lengkap dan keramahan khas Banyumas.",
+            "address": "Jl. Pariwisata No. 10",
+            "district": "Baturraden",
+            "access_directions": null,
+            "maps_url": "https://maps.app.goo.gl/pxrNzqCPrbJT5cZ69",
+            "latitude": null,
+            "longitude": null,
+            "price": 15000,
+            "opening_hours": "00:00 - 24:00 WIB (Buka 24 Jam Nonstop)",
+            "is_24_hours": true,
+            "phone": "081234567890",
+            "cs_phone": "081234567890",
+            "thumbnail": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 0,
+            "rating_count": 0,
+            "is_popular": false,
+            "status": "published",
+            "created_at": "2026-11-23T20:09:59.000000Z",
+            "updated_at": "2026-11-23T20:15:39.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 1,
+                "name": "Alam",
+                "slug": "alam",
+                "icon": "forest",
+                "description": null,
+                "created_at": "2026-11-23T12:15:13.000000Z",
+                "updated_at": "2026-11-23T12:15:13.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 1,
+                    "name": "Parkir",
+                    "icon": "parkir",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 30002,
+                        "facility_id": 1,
+                        "created_at": "2026-11-23T20:09:59.000000Z",
+                        "updated_at": "2026-11-23T20:09:59.000000Z"
+                    }
+                },
+                {
+                    "id": 2,
+                    "name": "Toilet",
+                    "icon": "toilet",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 30002,
+                        "facility_id": 2,
+                        "created_at": "2026-11-23T20:09:59.000000Z",
+                        "updated_at": "2026-11-23T20:09:59.000000Z"
+                    }
+                },
+                {
+                    "id": 3,
+                    "name": "Musholla",
+                    "icon": "musholla",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 30002,
+                        "facility_id": 3,
+                        "created_at": "2026-11-23T20:09:59.000000Z",
+                        "updated_at": "2026-11-23T20:09:59.000000Z"
+                    }
+                },
+                {
+                    "id": 4,
+                    "name": "Warung Makan",
+                    "icon": "warung-makan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 30002,
+                        "facility_id": 4,
+                        "created_at": "2026-11-23T20:09:59.000000Z",
+                        "updated_at": "2026-11-23T20:09:59.000000Z"
+                    }
+                },
+                {
+                    "id": 5,
+                    "name": "Spot Foto",
+                    "icon": "spot-foto",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 30002,
+                        "facility_id": 5,
+                        "created_at": "2026-11-23T20:09:59.000000Z",
+                        "updated_at": "2026-11-23T20:09:59.000000Z"
+                    }
+                },
+                {
+                    "id": 8,
+                    "name": "Wifi",
+                    "icon": "wifi",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 30002,
+                        "facility_id": 8,
+                        "created_at": "2026-11-23T20:09:59.000000Z",
+                        "updated_at": "2026-11-23T20:09:59.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30017,
+                    "destination_id": 30002,
+                    "image_path": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+                    "caption": "Curug Cantik Banyumas",
+                    "created_at": "2026-11-23T20:15:39.000000Z",
+                    "updated_at": "2026-11-23T20:15:39.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+                    "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+                    "url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+                }
+            ],
+            "reviews": []
+        },
+        {
+            "id": 12,
+            "category_id": 6,
+            "user_id": 14,
+            "name": "Homestay Karangsalam Indah 686",
+            "slug": "homestay-karangsalam-indah-686-GcTrp",
+            "description": "Homestay Karangsalam Indah 686 - Destinasi mitra resmi DOKEMAS Banyumas.",
+            "address": "Jl. Karangsalam KM 4, Baturraden, Kab. Banyumas",
+            "district": "Baturraden",
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": null,
+            "longitude": null,
+            "price": 350000,
+            "opening_hours": null,
+            "is_24_hours": false,
+            "phone": "081234567811",
+            "cs_phone": "081234567811",
+            "thumbnail": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 4,
+            "rating_count": 1,
+            "is_popular": false,
+            "status": "published",
+            "created_at": "2026-11-23T16:16:00.000000Z",
+            "updated_at": "2026-11-26T13:27:51.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 6,
+                "name": "Hotel & Penginapan",
+                "slug": "hotel-penginapan",
+                "icon": "hotel",
+                "description": null,
+                "created_at": "2026-11-23T14:55:33.000000Z",
+                "updated_at": "2026-11-23T14:55:33.000000Z"
+            },
+            "facilities": [],
+            "images": [
+                {
+                    "id": 30016,
+                    "destination_id": 12,
+                    "image_path": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Homestay Karangsalam Indah 686",
+                    "created_at": "2026-11-23T20:15:39.000000Z",
+                    "updated_at": "2026-11-23T20:15:39.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": [
+                {
+                    "id": 30001,
+                    "user_id": 60001,
+                    "destination_id": 12,
+                    "rating": 4,
+                    "comment": "ulasan contoh",
+                    "reply": null,
+                    "replied_at": null,
+                    "status": "public",
+                    "flag_count": 0,
+                    "flag_reason": null,
+                    "created_at": "2026-11-24T03:32:19.000000Z",
+                    "updated_at": "2026-11-26T13:27:48.000000Z",
+                    "user": {
+                        "id": 60001,
+                        "name": "joni",
+                        "avatar": null,
+                        "avatar_url": null
+                    }
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "category_id": 5,
+            "user_id": null,
+            "name": "Kost Jatmiko",
+            "slug": "kost-jatmiko-0KRl8",
+            "description": "Wisata Keluarga",
+            "address": "Jl. Ir Soekarno",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.4243,
+            "longitude": 109.2302,
+            "price": 0,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 0,
+            "rating_count": 0,
+            "is_popular": false,
+            "status": "published",
+            "created_at": "2026-11-23T14:36:38.000000Z",
+            "updated_at": "2026-11-23T20:15:38.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 5,
+                "name": "Keluarga",
+                "slug": "keluarga",
+                "icon": "family_restroom",
+                "description": null,
+                "created_at": "2026-11-23T12:15:14.000000Z",
+                "updated_at": "2026-11-23T12:15:14.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 1,
+                    "name": "Parkir",
+                    "icon": "parkir",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 9,
+                        "facility_id": 1,
+                        "created_at": "2026-11-23T14:36:38.000000Z",
+                        "updated_at": "2026-11-23T14:36:38.000000Z"
+                    }
+                },
+                {
+                    "id": 3,
+                    "name": "Musholla",
+                    "icon": "musholla",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 9,
+                        "facility_id": 3,
+                        "created_at": "2026-11-23T14:36:38.000000Z",
+                        "updated_at": "2026-11-23T14:36:38.000000Z"
+                    }
+                },
+                {
+                    "id": 6,
+                    "name": "Area Bermain Anak",
+                    "icon": "area-bermain-anak",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 9,
+                        "facility_id": 6,
+                        "created_at": "2026-11-23T14:36:38.000000Z",
+                        "updated_at": "2026-11-23T14:36:38.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30013,
+                    "destination_id": 9,
+                    "image_path": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Kost Jatmiko",
+                    "created_at": "2026-11-23T20:15:38.000000Z",
+                    "updated_at": "2026-11-23T20:15:38.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": []
+        },
+        {
+            "id": 8,
+            "category_id": 2,
+            "user_id": null,
+            "name": "Sentra Mendoan Sawangan",
+            "slug": "sentra-mendoan-sawangan-VRnrs",
+            "description": "Pusat kuliner mendoan khas Banyumas, tempe goreng tepung setengah matang.",
+            "address": "Purwokerto, Banyumas",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.43,
+            "longitude": 109.24,
+            "price": 0,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 0,
+            "rating_count": 0,
+            "is_popular": true,
+            "status": "published",
+            "created_at": "2026-11-23T12:15:18.000000Z",
+            "updated_at": "2026-11-23T20:15:38.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 2,
+                "name": "Kuliner",
+                "slug": "kuliner",
+                "icon": "restaurant",
+                "description": null,
+                "created_at": "2026-11-23T12:15:13.000000Z",
+                "updated_at": "2026-11-23T12:15:13.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 2,
+                    "name": "Toilet",
+                    "icon": "toilet",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 8,
+                        "facility_id": 2,
+                        "created_at": "2026-11-23T12:15:18.000000Z",
+                        "updated_at": "2026-11-23T12:15:18.000000Z"
+                    }
+                },
+                {
+                    "id": 3,
+                    "name": "Musholla",
+                    "icon": "musholla",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 8,
+                        "facility_id": 3,
+                        "created_at": "2026-11-23T12:15:18.000000Z",
+                        "updated_at": "2026-11-23T12:15:18.000000Z"
+                    }
+                },
+                {
+                    "id": 5,
+                    "name": "Spot Foto",
+                    "icon": "spot-foto",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 8,
+                        "facility_id": 5,
+                        "created_at": "2026-11-23T12:15:18.000000Z",
+                        "updated_at": "2026-11-23T12:15:18.000000Z"
+                    }
+                },
+                {
+                    "id": 6,
+                    "name": "Area Bermain Anak",
+                    "icon": "area-bermain-anak",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 8,
+                        "facility_id": 6,
+                        "created_at": "2026-11-23T12:15:18.000000Z",
+                        "updated_at": "2026-11-23T12:15:18.000000Z"
+                    }
+                },
+                {
+                    "id": 7,
+                    "name": "Penginapan",
+                    "icon": "penginapan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 8,
+                        "facility_id": 7,
+                        "created_at": "2026-11-23T12:15:18.000000Z",
+                        "updated_at": "2026-11-23T12:15:18.000000Z"
+                    }
+                },
+                {
+                    "id": 8,
+                    "name": "Wifi",
+                    "icon": "wifi",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 8,
+                        "facility_id": 8,
+                        "created_at": "2026-11-23T12:15:19.000000Z",
+                        "updated_at": "2026-11-23T12:15:19.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30012,
+                    "destination_id": 8,
+                    "image_path": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Sentra Mendoan Sawangan",
+                    "created_at": "2026-11-23T20:15:38.000000Z",
+                    "updated_at": "2026-11-23T20:15:38.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": []
+        },
+        {
+            "id": 6,
+            "category_id": 3,
+            "user_id": null,
+            "name": "Museum Bank Rakyat Indonesia",
+            "slug": "museum-bank-rakyat-indonesia-Pd0lq",
+            "description": "Museum sejarah perbankan BRI, bank tertua di Indonesia, di Purwokerto.",
+            "address": "Purwokerto, Banyumas",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.4218,
+            "longitude": 109.2347,
+            "price": 5000,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 2,
+            "rating_count": 1,
+            "is_popular": false,
+            "status": "published",
+            "created_at": "2026-11-23T12:15:17.000000Z",
+            "updated_at": "2026-11-26T13:27:50.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 3,
+                "name": "Sejarah",
+                "slug": "sejarah",
+                "icon": "museum",
+                "description": null,
+                "created_at": "2026-11-23T12:15:13.000000Z",
+                "updated_at": "2026-11-23T12:15:13.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 1,
+                    "name": "Parkir",
+                    "icon": "parkir",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 6,
+                        "facility_id": 1,
+                        "created_at": "2026-11-23T12:15:17.000000Z",
+                        "updated_at": "2026-11-23T12:15:17.000000Z"
+                    }
+                },
+                {
+                    "id": 3,
+                    "name": "Musholla",
+                    "icon": "musholla",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 6,
+                        "facility_id": 3,
+                        "created_at": "2026-11-23T12:15:17.000000Z",
+                        "updated_at": "2026-11-23T12:15:17.000000Z"
+                    }
+                },
+                {
+                    "id": 4,
+                    "name": "Warung Makan",
+                    "icon": "warung-makan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 6,
+                        "facility_id": 4,
+                        "created_at": "2026-11-23T12:15:17.000000Z",
+                        "updated_at": "2026-11-23T12:15:17.000000Z"
+                    }
+                },
+                {
+                    "id": 6,
+                    "name": "Area Bermain Anak",
+                    "icon": "area-bermain-anak",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 6,
+                        "facility_id": 6,
+                        "created_at": "2026-11-23T12:15:17.000000Z",
+                        "updated_at": "2026-11-23T12:15:17.000000Z"
+                    }
+                },
+                {
+                    "id": 7,
+                    "name": "Penginapan",
+                    "icon": "penginapan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 6,
+                        "facility_id": 7,
+                        "created_at": "2026-11-23T12:15:17.000000Z",
+                        "updated_at": "2026-11-23T12:15:17.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30010,
+                    "destination_id": 6,
+                    "image_path": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Museum Bank Rakyat Indonesia",
+                    "created_at": "2026-11-23T20:15:37.000000Z",
+                    "updated_at": "2026-11-23T20:15:37.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": [
+                {
+                    "id": 2,
+                    "user_id": 5,
+                    "destination_id": 6,
+                    "rating": 2,
+                    "comment": "Tempatnya kurang terawat, banyak sampah di area pinggir.",
+                    "reply": null,
+                    "replied_at": null,
+                    "status": "public",
+                    "flag_count": 0,
+                    "flag_reason": null,
+                    "created_at": "2026-11-13T12:15:23.000000Z",
+                    "updated_at": "2026-11-26T13:27:48.000000Z",
+                    "user": {
+                        "id": 5,
+                        "name": "Agus Pratama",
+                        "avatar": null,
+                        "avatar_url": null
+                    }
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "category_id": 5,
+            "user_id": null,
+            "name": "Pratistha Harsa",
+            "slug": "pratistha-harsa-g3nCa",
+            "description": "Wisata edukasi dan outbound dengan area kemah dan taman.",
+            "address": "Baturraden, Banyumas",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.315,
+            "longitude": 109.228,
+            "price": 30000,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 0,
+            "rating_count": 0,
+            "is_popular": false,
+            "status": "published",
+            "created_at": "2026-11-23T12:15:17.000000Z",
+            "updated_at": "2026-11-23T20:15:37.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 5,
+                "name": "Keluarga",
+                "slug": "keluarga",
+                "icon": "family_restroom",
+                "description": null,
+                "created_at": "2026-11-23T12:15:14.000000Z",
+                "updated_at": "2026-11-23T12:15:14.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 3,
+                    "name": "Musholla",
+                    "icon": "musholla",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 7,
+                        "facility_id": 3,
+                        "created_at": "2026-11-23T12:15:18.000000Z",
+                        "updated_at": "2026-11-23T12:15:18.000000Z"
+                    }
+                },
+                {
+                    "id": 7,
+                    "name": "Penginapan",
+                    "icon": "penginapan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 7,
+                        "facility_id": 7,
+                        "created_at": "2026-11-23T12:15:18.000000Z",
+                        "updated_at": "2026-11-23T12:15:18.000000Z"
+                    }
+                },
+                {
+                    "id": 8,
+                    "name": "Wifi",
+                    "icon": "wifi",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 7,
+                        "facility_id": 8,
+                        "created_at": "2026-11-23T12:15:18.000000Z",
+                        "updated_at": "2026-11-23T12:15:18.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30011,
+                    "destination_id": 7,
+                    "image_path": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Pratistha Harsa",
+                    "created_at": "2026-11-23T20:15:37.000000Z",
+                    "updated_at": "2026-11-23T20:15:37.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": []
+        },
+        {
+            "id": 5,
+            "category_id": 4,
+            "user_id": null,
+            "name": "Masjid Agung Baitussalam",
+            "slug": "masjid-agung-baitussalam-QK5Lo",
+            "description": "Masjid agung pusat kegiatan keagamaan di alun-alun Purwokerto.",
+            "address": "Purwokerto, Banyumas",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.4256,
+            "longitude": 109.239,
+            "price": 0,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 0,
+            "rating_count": 0,
+            "is_popular": false,
+            "status": "published",
+            "created_at": "2026-11-23T12:15:16.000000Z",
+            "updated_at": "2026-11-23T20:15:37.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 4,
+                "name": "Religi",
+                "slug": "religi",
+                "icon": "mosque",
+                "description": null,
+                "created_at": "2026-11-23T12:15:14.000000Z",
+                "updated_at": "2026-11-23T12:15:14.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 1,
+                    "name": "Parkir",
+                    "icon": "parkir",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 5,
+                        "facility_id": 1,
+                        "created_at": "2026-11-23T12:15:16.000000Z",
+                        "updated_at": "2026-11-23T12:15:16.000000Z"
+                    }
+                },
+                {
+                    "id": 3,
+                    "name": "Musholla",
+                    "icon": "musholla",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 5,
+                        "facility_id": 3,
+                        "created_at": "2026-11-23T12:15:17.000000Z",
+                        "updated_at": "2026-11-23T12:15:17.000000Z"
+                    }
+                },
+                {
+                    "id": 4,
+                    "name": "Warung Makan",
+                    "icon": "warung-makan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 5,
+                        "facility_id": 4,
+                        "created_at": "2026-11-23T12:15:17.000000Z",
+                        "updated_at": "2026-11-23T12:15:17.000000Z"
+                    }
+                },
+                {
+                    "id": 5,
+                    "name": "Spot Foto",
+                    "icon": "spot-foto",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 5,
+                        "facility_id": 5,
+                        "created_at": "2026-11-23T12:15:17.000000Z",
+                        "updated_at": "2026-11-23T12:15:17.000000Z"
+                    }
+                },
+                {
+                    "id": 8,
+                    "name": "Wifi",
+                    "icon": "wifi",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 5,
+                        "facility_id": 8,
+                        "created_at": "2026-11-23T12:15:17.000000Z",
+                        "updated_at": "2026-11-23T12:15:17.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30009,
+                    "destination_id": 5,
+                    "image_path": "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Masjid Agung Baitussalam",
+                    "created_at": "2026-11-23T20:15:37.000000Z",
+                    "updated_at": "2026-11-23T20:15:37.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": []
+        },
+        {
+            "id": 4,
+            "category_id": 1,
+            "user_id": null,
+            "name": "Telaga Sunyi",
+            "slug": "telaga-sunyi-k8ozU",
+            "description": "Telaga jernih berair sejuk di kawasan Baturraden, cocok untuk bersantai.",
+            "address": "Baturraden, Banyumas",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.307,
+            "longitude": 109.235,
+            "price": 10000,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 4,
+            "rating_count": 1,
+            "is_popular": false,
+            "status": "published",
+            "created_at": "2026-11-23T12:15:16.000000Z",
+            "updated_at": "2026-11-23T20:15:37.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 1,
+                "name": "Alam",
+                "slug": "alam",
+                "icon": "forest",
+                "description": null,
+                "created_at": "2026-11-23T12:15:13.000000Z",
+                "updated_at": "2026-11-23T12:15:13.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 2,
+                    "name": "Toilet",
+                    "icon": "toilet",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 4,
+                        "facility_id": 2,
+                        "created_at": "2026-11-23T12:15:16.000000Z",
+                        "updated_at": "2026-11-23T12:15:16.000000Z"
+                    }
+                },
+                {
+                    "id": 4,
+                    "name": "Warung Makan",
+                    "icon": "warung-makan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 4,
+                        "facility_id": 4,
+                        "created_at": "2026-11-23T12:15:16.000000Z",
+                        "updated_at": "2026-11-23T12:15:16.000000Z"
+                    }
+                },
+                {
+                    "id": 6,
+                    "name": "Area Bermain Anak",
+                    "icon": "area-bermain-anak",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 4,
+                        "facility_id": 6,
+                        "created_at": "2026-11-23T12:15:16.000000Z",
+                        "updated_at": "2026-11-23T12:15:16.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30007,
+                    "destination_id": 4,
+                    "image_path": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Telaga Sunyi",
+                    "created_at": "2026-11-23T20:15:37.000000Z",
+                    "updated_at": "2026-11-23T20:15:37.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                    "id": 30008,
+                    "destination_id": 4,
+                    "image_path": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Telaga Sunyi",
+                    "created_at": "2026-11-23T20:15:37.000000Z",
+                    "updated_at": "2026-11-23T20:15:37.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": [
+                {
+                    "id": 5,
+                    "user_id": 7,
+                    "destination_id": 4,
+                    "rating": 4,
+                    "comment": "Great place for family photos! The miniatures are quite detailed. Only giving 4 stars because it gets very hot in the afternoon with limited shade.",
+                    "reply": null,
+                    "replied_at": null,
+                    "status": "public",
+                    "flag_count": 0,
+                    "flag_reason": null,
+                    "created_at": "2026-11-20T12:15:23.000000Z",
+                    "updated_at": "2026-11-21T12:15:23.000000Z",
+                    "user": {
+                        "id": 7,
+                        "name": "Siti Rahma",
+                        "avatar": null,
+                        "avatar_url": null
+                    }
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "category_id": 1,
+            "user_id": null,
+            "name": "Curug Cipendok",
+            "slug": "curug-cipendok-rXaIJ",
+            "description": "Air terjun setinggi 92 meter di kaki Gunung Slamet, dikelilingi hutan pinus.",
+            "address": "Cilongok, Banyumas",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.345,
+            "longitude": 109.118,
+            "price": 15000,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 0,
+            "rating_count": 0,
+            "is_popular": true,
+            "status": "published",
+            "created_at": "2026-11-23T12:15:15.000000Z",
+            "updated_at": "2026-11-23T20:15:36.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 1,
+                "name": "Alam",
+                "slug": "alam",
+                "icon": "forest",
+                "description": null,
+                "created_at": "2026-11-23T12:15:13.000000Z",
+                "updated_at": "2026-11-23T12:15:13.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 1,
+                    "name": "Parkir",
+                    "icon": "parkir",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 3,
+                        "facility_id": 1,
+                        "created_at": "2026-11-23T12:15:16.000000Z",
+                        "updated_at": "2026-11-23T12:15:16.000000Z"
+                    }
+                },
+                {
+                    "id": 2,
+                    "name": "Toilet",
+                    "icon": "toilet",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 3,
+                        "facility_id": 2,
+                        "created_at": "2026-11-23T12:15:16.000000Z",
+                        "updated_at": "2026-11-23T12:15:16.000000Z"
+                    }
+                },
+                {
+                    "id": 5,
+                    "name": "Spot Foto",
+                    "icon": "spot-foto",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 3,
+                        "facility_id": 5,
+                        "created_at": "2026-11-23T12:15:16.000000Z",
+                        "updated_at": "2026-11-23T12:15:16.000000Z"
+                    }
+                },
+                {
+                    "id": 8,
+                    "name": "Wifi",
+                    "icon": "wifi",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 3,
+                        "facility_id": 8,
+                        "created_at": "2026-11-23T12:15:16.000000Z",
+                        "updated_at": "2026-11-23T12:15:16.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30005,
+                    "destination_id": 3,
+                    "image_path": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Curug Cipendok",
+                    "created_at": "2026-11-23T20:15:36.000000Z",
+                    "updated_at": "2026-11-23T20:15:36.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                    "id": 30006,
+                    "destination_id": 3,
+                    "image_path": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Curug Cipendok",
+                    "created_at": "2026-11-23T20:15:37.000000Z",
+                    "updated_at": "2026-11-23T20:15:37.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": [
+                {
+                    "id": 6,
+                    "user_id": 8,
+                    "destination_id": 3,
+                    "rating": 3,
+                    "comment": "Review temporarily hidden by admin.",
+                    "reply": null,
+                    "replied_at": null,
+                    "status": "hidden",
+                    "flag_count": 0,
+                    "flag_reason": null,
+                    "created_at": "2026-11-21T12:15:23.000000Z",
+                    "updated_at": "2026-11-20T12:15:23.000000Z",
+                    "user": {
+                        "id": 8,
+                        "name": "Deni W.",
+                        "avatar": null,
+                        "avatar_url": null
+                    }
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "category_id": 5,
+            "user_id": null,
+            "name": "Lokawisata Baturraden",
+            "slug": "lokawisata-baturraden-b6yvT",
+            "description": "Taman rekreasi keluarga dengan kolam renang, taman, dan wahana permainan.",
+            "address": "Baturraden, Banyumas",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.3092,
+            "longitude": 109.225,
+            "price": 20000,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 5,
+            "rating_count": 1,
+            "is_popular": true,
+            "status": "published",
+            "created_at": "2026-11-23T12:15:15.000000Z",
+            "updated_at": "2026-11-23T20:15:36.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 5,
+                "name": "Keluarga",
+                "slug": "keluarga",
+                "icon": "family_restroom",
+                "description": null,
+                "created_at": "2026-11-23T12:15:14.000000Z",
+                "updated_at": "2026-11-23T12:15:14.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 1,
+                    "name": "Parkir",
+                    "icon": "parkir",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 2,
+                        "facility_id": 1,
+                        "created_at": "2026-11-23T12:15:15.000000Z",
+                        "updated_at": "2026-11-23T12:15:15.000000Z"
+                    }
+                },
+                {
+                    "id": 3,
+                    "name": "Musholla",
+                    "icon": "musholla",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 2,
+                        "facility_id": 3,
+                        "created_at": "2026-11-23T12:15:15.000000Z",
+                        "updated_at": "2026-11-23T12:15:15.000000Z"
+                    }
+                },
+                {
+                    "id": 5,
+                    "name": "Spot Foto",
+                    "icon": "spot-foto",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 2,
+                        "facility_id": 5,
+                        "created_at": "2026-11-23T12:15:15.000000Z",
+                        "updated_at": "2026-11-23T12:15:15.000000Z"
+                    }
+                },
+                {
+                    "id": 8,
+                    "name": "Wifi",
+                    "icon": "wifi",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 2,
+                        "facility_id": 8,
+                        "created_at": "2026-11-23T12:15:15.000000Z",
+                        "updated_at": "2026-11-23T12:15:15.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30003,
+                    "destination_id": 2,
+                    "image_path": "https://images.unsplash.com/photo-1439853949127-fa647821eea0?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Lokawisata Baturraden",
+                    "created_at": "2026-11-23T20:15:36.000000Z",
+                    "updated_at": "2026-11-23T20:15:36.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1439853949127-fa647821eea0?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1439853949127-fa647821eea0?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1439853949127-fa647821eea0?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                    "id": 30004,
+                    "destination_id": 2,
+                    "image_path": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Lokawisata Baturraden",
+                    "created_at": "2026-11-23T20:15:36.000000Z",
+                    "updated_at": "2026-11-23T20:15:36.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": [
+                {
+                    "id": 3,
+                    "user_id": 6,
+                    "destination_id": 2,
+                    "rating": 5,
+                    "comment": "Absolutely breathtaking experience! The path was well maintained and the views at the top were worth the hike. Highly recommend going.",
+                    "reply": null,
+                    "replied_at": null,
+                    "status": "public",
+                    "flag_count": 0,
+                    "flag_reason": null,
+                    "created_at": "2026-11-20T12:15:23.000000Z",
+                    "updated_at": "2026-11-15T12:15:23.000000Z",
+                    "user": {
+                        "id": 6,
+                        "name": "Budi Santoso",
+                        "avatar": null,
+                        "avatar_url": null
+                    }
+                },
+                {
+                    "id": 4,
+                    "user_id": 9,
+                    "destination_id": 2,
+                    "rating": 1,
+                    "comment": "[Hidden due to inappropriate content] The facilities were terrible and the staff was unhelpful.",
+                    "reply": null,
+                    "replied_at": null,
+                    "status": "reported",
+                    "flag_count": 3,
+                    "flag_reason": "inappropriate language",
+                    "created_at": "2026-11-19T12:15:23.000000Z",
+                    "updated_at": "2026-11-19T12:15:23.000000Z",
+                    "user": {
+                        "id": 9,
+                        "name": "Anonymous User",
+                        "avatar": null,
+                        "avatar_url": null
+                    }
+                }
+            ]
+        },
+        {
+            "id": 1,
+            "category_id": 1,
+            "user_id": 60001,
+            "name": "Baturraden",
+            "slug": "baturraden-FDoZ5",
+            "description": "Kawasan wisata pegunungan di lereng Gunung Slamet dengan udara sejuk, pemandian air panas, dan air terjun.",
+            "address": "Baturraden, Banyumas",
+            "district": null,
+            "access_directions": null,
+            "maps_url": null,
+            "latitude": -7.3119,
+            "longitude": 109.223,
+            "price": 25000,
+            "opening_hours": "08:00 - 17:00",
+            "is_24_hours": false,
+            "phone": null,
+            "cs_phone": null,
+            "thumbnail": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "rating_avg": 4,
+            "rating_count": 1,
+            "is_popular": true,
+            "status": "published",
+            "created_at": "2026-11-23T12:15:14.000000Z",
+            "updated_at": "2026-11-26T13:27:49.000000Z",
+            "thumbnail_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "cover_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+            "category": {
+                "id": 1,
+                "name": "Alam",
+                "slug": "alam",
+                "icon": "forest",
+                "description": null,
+                "created_at": "2026-11-23T12:15:13.000000Z",
+                "updated_at": "2026-11-23T12:15:13.000000Z"
+            },
+            "facilities": [
+                {
+                    "id": 1,
+                    "name": "Parkir",
+                    "icon": "parkir",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 1,
+                        "facility_id": 1,
+                        "created_at": "2026-11-23T12:15:15.000000Z",
+                        "updated_at": "2026-11-23T12:15:15.000000Z"
+                    }
+                },
+                {
+                    "id": 5,
+                    "name": "Spot Foto",
+                    "icon": "spot-foto",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 1,
+                        "facility_id": 5,
+                        "created_at": "2026-11-23T12:15:15.000000Z",
+                        "updated_at": "2026-11-23T12:15:15.000000Z"
+                    }
+                },
+                {
+                    "id": 7,
+                    "name": "Penginapan",
+                    "icon": "penginapan",
+                    "created_at": "2026-11-23T12:15:14.000000Z",
+                    "updated_at": "2026-11-23T12:15:14.000000Z",
+                    "pivot": {
+                        "destination_id": 1,
+                        "facility_id": 7,
+                        "created_at": "2026-11-23T12:15:15.000000Z",
+                        "updated_at": "2026-11-23T12:15:15.000000Z"
+                    }
+                }
+            ],
+            "images": [
+                {
+                    "id": 30001,
+                    "destination_id": 1,
+                    "image_path": "https://images.unsplash.com/photo-1439853949127-fa647821eea0?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Baturraden",
+                    "created_at": "2026-11-23T20:15:36.000000Z",
+                    "updated_at": "2026-11-23T20:15:36.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1439853949127-fa647821eea0?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1439853949127-fa647821eea0?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1439853949127-fa647821eea0?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                    "id": 30002,
+                    "destination_id": 1,
+                    "image_path": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80",
+                    "caption": "Baturraden",
+                    "created_at": "2026-11-23T20:15:36.000000Z",
+                    "updated_at": "2026-11-23T20:15:36.000000Z",
+                    "image_url": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80",
+                    "image": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80",
+                    "url": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80"
+                }
+            ],
+            "reviews": [
+                {
+                    "id": 1,
+                    "user_id": 4,
+                    "destination_id": 1,
+                    "rating": 4,
+                    "comment": "Air terjunnya tinggi banget dan airnya seger. Akses jalan agak licin pas musim hujan, hati-hati.",
+                    "reply": null,
+                    "replied_at": null,
+                    "status": "public",
+                    "flag_count": 0,
+                    "flag_reason": null,
+                    "created_at": "2026-11-16T12:15:22.000000Z",
+                    "updated_at": "2026-11-26T13:27:48.000000Z",
+                    "user": {
+                        "id": 4,
+                        "name": "Rina Marlina",
+                        "avatar": null,
+                        "avatar_url": null
+                    }
+                }
+            ]
+        }
+    ]
+}
