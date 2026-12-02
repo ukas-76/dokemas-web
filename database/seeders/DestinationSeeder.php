@@ -169,6 +169,16 @@ class DestinationSeeder extends Seeder
                     }
                 }
 
+                $lat = $item['latitude'] ?? null;
+                $lng = $item['longitude'] ?? null;
+                $mapsUrl = $item['maps_url'] ?? null;
+                if (!empty($mapsUrl)) {
+                    if ($resolvedCoords = Destination::extractCoordinatesFromUrl($mapsUrl, true)) {
+                        $lat = $resolvedCoords['lat'];
+                        $lng = $resolvedCoords['lng'];
+                    }
+                }
+
                 $localDest = Destination::updateOrCreate(
                     ['id' => $destId],
                     [
@@ -196,9 +206,9 @@ class DestinationSeeder extends Seeder
                         'is_24_hours' => (bool) ($item['is_24_hours'] ?? false),
                         'phone' => $item['phone'] ?? null,
                         'cs_phone' => $item['cs_phone'] ?? null,
-                        'latitude' => $item['latitude'] ?? null,
-                        'longitude' => $item['longitude'] ?? null,
-                        'maps_url' => $item['maps_url'] ?? null,
+                        'latitude' => $lat,
+                        'longitude' => $lng,
+                        'maps_url' => $mapsUrl,
                         'remote_destination_id' => $destId,
                     ]
                 );

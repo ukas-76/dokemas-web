@@ -297,6 +297,22 @@ class DestinationController extends Controller
             }
         }
 
+        // Sinkronisasi koordinat akurat dari maps_url jika tersedia
+        if (!empty($destination->maps_url)) {
+            $resolvedCoords = Destination::extractCoordinatesFromUrl($destination->maps_url, !$this->isCurlRestrictedHost());
+            if ($resolvedCoords) {
+                $needsCoordUpdate = empty($destination->latitude)
+                    || empty($destination->longitude)
+                    || abs((float) $destination->latitude - $resolvedCoords['lat']) > 0.002
+                    || abs((float) $destination->longitude - $resolvedCoords['lng']) > 0.002;
+                if ($needsCoordUpdate) {
+                    $destination->latitude = $resolvedCoords['lat'];
+                    $destination->longitude = $resolvedCoords['lng'];
+                    $destination->save();
+                }
+            }
+        }
+
         // 2. Ambil ulasan dari database dan hitung statistik rating dinamis
         $reviews = $destination->reviews;
         $totalReviews = $reviews->count();

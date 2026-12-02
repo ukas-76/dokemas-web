@@ -346,9 +346,20 @@
                 <!-- CARD 3: RUTE & PANDUAN AKSES LOKASI -->
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4" id="rute">
                     @php
-                        $mapQuery = !empty($destination->latitude) && !empty($destination->longitude)
-                            ? $destination->latitude . ',' . $destination->longitude
+                        $resolvedCoords = !empty($destination->maps_url)
+                            ? \App\Models\Destination::extractCoordinatesFromUrl($destination->maps_url, false)
+                            : null;
+                        $mapLat = $resolvedCoords['lat'] ?? (is_numeric($destination->latitude) ? $destination->latitude : null);
+                        $mapLng = $resolvedCoords['lng'] ?? (is_numeric($destination->longitude) ? $destination->longitude : null);
+                        $hasCoords = $mapLat !== null && $mapLng !== null;
+
+                        $mapQuery = $hasCoords
+                            ? $mapLat . ',' . $mapLng
                             : urlencode($destination->name . ', ' . ($destination->address_full ?? $destination->location) . ', Banyumas');
+                        $mapOpenUrl = !empty($destination->maps_url)
+                            ? $destination->maps_url
+                            : 'https://maps.google.com/?q=' . $mapQuery;
+                        $mapDirectionsUrl = 'https://maps.google.com/maps/dir/?api=1&destination=' . $mapQuery;
                     @endphp
 
                     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
@@ -358,7 +369,7 @@
                             </h3>
                             <p class="text-muted small mb-0 mt-1">Berlokasi di kawasan strategis {{ $destination->location }}, Kabupaten Banyumas.</p>
                         </div>
-                        <a href="https://maps.google.com/?q={{ $mapQuery }}" target="_blank" class="btn btn-sm btn-green text-white rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-xs text-nowrap align-self-start align-self-sm-center" title="Buka aplikasi Google Maps untuk navigasi GPS">
+                        <a href="{{ $mapOpenUrl }}" target="_blank" class="btn btn-sm btn-green text-white rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-xs text-nowrap align-self-start align-self-sm-center" title="Buka aplikasi Google Maps untuk navigasi GPS">
                             <i class="bi bi-geo-alt-fill"></i> Buka di Google Maps ↗
                         </a>
                     </div>
@@ -371,7 +382,7 @@
                             loading="lazy" 
                             allowfullscreen 
                             referrerpolicy="no-referrer-when-downgrade" 
-                            src="https://maps.google.com/maps?q={{ $mapQuery }}&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            src="https://maps.google.com/maps?q={{ $mapQuery }}&t=&z=16&ie=UTF8&iwloc=&output=embed"
                             title="Peta Lokasi Google Maps {{ $destination->name }}">
                         </iframe>
                     </div>
@@ -385,7 +396,7 @@
                                 <span class="text-secondary" style="font-size: 0.78rem;">{{ $destination->address_full ?? ($destination->location . ', Kabupaten Banyumas, Jawa Tengah') }}</span>
                             </div>
                         </div>
-                        <a href="https://maps.google.com/maps/dir/?api=1&destination={{ $mapQuery }}" target="_blank" class="btn btn-sm btn-white bg-white border border-slate-200 text-primary rounded-pill px-3 py-1-5 fw-bold text-nowrap d-inline-flex align-items-center gap-1 shadow-2xs hover-green align-self-start align-self-sm-center">
+                        <a href="{{ $mapDirectionsUrl }}" target="_blank" class="btn btn-sm btn-white bg-white border border-slate-200 text-primary rounded-pill px-3 py-1-5 fw-bold text-nowrap d-inline-flex align-items-center gap-1 shadow-2xs hover-green align-self-start align-self-sm-center">
                             <i class="bi bi-sign-turn-right-fill text-primary"></i> Petunjuk Arah Navigasi
                         </a>
                     </div>
@@ -707,7 +718,7 @@
 
                     <!-- Action Buttons -->
                     <div class="d-flex flex-column gap-2">
-                        <a href="https://maps.google.com/?q={{ urlencode($destination->name . ' ' . $destination->location . ' Banyumas') }}" target="_blank" class="btn btn-green w-100 rounded-3 py-3 fw-bold d-flex align-items-center justify-content-center gap-2 shadow-sm text-decoration-none">
+                        <a href="{{ $mapDirectionsUrl ?? ('https://maps.google.com/?q=' . urlencode($destination->name . ' ' . $destination->location . ' Banyumas')) }}" target="_blank" class="btn btn-green w-100 rounded-3 py-3 fw-bold d-flex align-items-center justify-content-center gap-2 shadow-sm text-decoration-none">
                             <i class="bi bi-geo-alt-fill"></i> Petunjuk Arah Google Maps
                         </a>
 

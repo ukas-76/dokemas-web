@@ -235,6 +235,12 @@ class MitraController extends Controller
         $destination->maps_url = $request->input('maps_link');
         $destination->latitude = $request->input('latitude');
         $destination->longitude = $request->input('longitude');
+        if ((!is_numeric($destination->latitude) || !is_numeric($destination->longitude)) && !empty($destination->maps_url)) {
+            if ($coords = Destination::extractCoordinatesFromUrl($destination->maps_url, true)) {
+                $destination->latitude = $coords['lat'];
+                $destination->longitude = $coords['lng'];
+            }
+        }
         $destination->price = $price;
         $destination->price_label = $priceLabel;
         $destination->price_type_title = $priceTypeTitle;
@@ -674,6 +680,12 @@ class MitraController extends Controller
         $destination->maps_url = $request->input('maps_url', $destination->maps_url);
         $destination->latitude = $request->input('latitude', $destination->latitude);
         $destination->longitude = $request->input('longitude', $destination->longitude);
+        if ((!is_numeric($destination->latitude) || !is_numeric($destination->longitude)) && !empty($destination->maps_url)) {
+            if ($coords = Destination::extractCoordinatesFromUrl($destination->maps_url, true)) {
+                $destination->latitude = $coords['lat'];
+                $destination->longitude = $coords['lng'];
+            }
+        }
         $destination->is_24_hours = $request->boolean('is_24_hours', $destination->is_24_hours);
         $destination->phone = $request->input('phone', $destination->phone);
         $destination->cs_phone = $request->input('cs_phone', $destination->cs_phone);
