@@ -167,10 +167,6 @@
                 <span class="badge bg-navy-main text-white position-absolute top-0 start-0 m-3 px-2 py-1 rounded-pill small" style="font-size: 0.65rem;">
                     {{ $item['category']['name'] ?? 'Wisata' }}
                 </span>
-
-                <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-3 p-1 d-flex align-items-center justify-content-center shadow-sm" style="width: 28px; height: 28px;">
-                    <i class="bi bi-heart text-secondary" style="font-size: 0.8rem;"></i>
-                </button>
             </div>
             
             <div class="card-body p-3 d-flex flex-column justify-content-between">
